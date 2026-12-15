@@ -1,0 +1,3860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LYN'S FLIPPER // HYPIXEL BAZAAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #090a0f;
+            --sidebar-bg: #0c0e14;
+            --surface: #10131a;
+            --surface-hover: #161b24;
+            --surface-alt: #0c0e14;
+            --border: #232a36;
+            --border-bright: #3b4557;
+            --text: #e6edf3;
+            --text-dim: #7d8590;
+            --green: #3fb950;
+            --green-dim: rgba(63, 185, 80, 0.15);
+            --blue: #58a6ff;
+            --purple: #bc8cff;
+            --yellow: #d29922;
+            --red: #f85149;
+            --orange: #f0883e;
+            --mono: 'JetBrains Mono', 'Consolas', monospace;
+            --sans: 'Inter', system-ui, sans-serif;
+        }
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #2a3342 #090a0f;
+        }
+
+        /* ─── Custom Barebones Terminal Scrollbar ──────────────────── */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a0f;
+            border-left: 1px solid #1c222d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262e3d;
+            border: 1px solid #384357;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b475c;
+            border-color: #58a6ff;
+        }
+        ::-webkit-scrollbar-corner {
+            background: #090a0f;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.45;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ─── Left Sidebar ────────────────────────────────────────── */
+        .app-sidebar {
+            width: 230px;
+            min-width: 230px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 14px 10px;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            user-select: none;
+        }
+
+        .sidebar-brand {
+            padding: 4px 8px 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-icon {
+            font-size: 16px;
+            color: var(--yellow);
+        }
+        .brand-text {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .03em;
+            color: #fff;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .sidebar-nav-lbl {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 6px 8px 2px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 8px 10px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all .12s;
+        }
+        .nav-btn:hover:not(.active) {
+            background: var(--surface-hover);
+            color: var(--text);
+            border-color: var(--border);
+        }
+        .nav-btn.active {
+            background: #1f6feb22;
+            border-color: #388bfd;
+            color: #fff;
+            font-weight: 700;
+        }
+        .nav-btn-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn-badge {
+            font-size: 10px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 1px 5px;
+            color: var(--text-dim);
+        }
+        .nav-btn.active .nav-btn-badge {
+            border-color: #388bfd55;
+            color: var(--blue);
+        }
+
+        .sidebar-foot {
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            font-size: 10px;
+            color: var(--text-dim);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 6px;
+        }
+
+        /* ─── Main Content Area ───────────────────────────────────── */
+        .main-wrapper {
+            flex: 1;
+            padding: 12px 16px;
+            max-width: 1600px;
+            overflow-x: hidden;
+        }
+
+        /* ─── Startup / API Key Modal ─────────────────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .modal-box {
+            background: #10131a;
+            border: 1px solid #3b4557;
+            padding: 22px 24px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            font-family: var(--mono);
+        }
+        .modal-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #fff;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            letter-spacing: .03em;
+        }
+        .modal-text {
+            font-size: 12px;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        .modal-link {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        .modal-link:hover { color: #fff; }
+        .modal-privacy {
+            display: block;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #86efac;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            padding: 4px 8px;
+        }
+        .modal-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .modal-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .modal-input {
+            flex: 1;
+            background: #090a0f;
+            border: 1px solid #3b4557;
+            color: var(--green);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 10px;
+            outline: none;
+        }
+        .modal-input:focus { border-color: var(--blue); }
+        .modal-btn {
+            background: #1f6feb;
+            border: 1px solid #388bfd;
+            color: #fff;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .modal-btn:hover { background: #388bfd; }
+        .modal-btn-secondary {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            background: transparent;
+            border: 1px solid var(--border-bright);
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            cursor: pointer;
+        }
+        .modal-btn-secondary:hover { color: #fff; border-color: var(--text-dim); }
+        .modal-err {
+            color: var(--red);
+            font-size: 11px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* ─── Top Terminal Banner ─────────────────────────────────── */
+        .banner {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .banner-title {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .02em;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .banner-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-dim);
+            flex-wrap: wrap;
+        }
+        .banner-meta b { color: var(--text); font-weight: 600; }
+        
+        .key-btn {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-bright);
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 10.5px;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+        .key-btn:hover { color: var(--blue); border-color: var(--blue); }
+
+        .star-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .github-star-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(218, 165, 32, 0.12);
+            border: 1px solid rgba(218, 165, 32, 0.4);
+            color: #f6e05e;
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all .12s ease;
+        }
+        .github-star-btn:hover {
+            background: rgba(218, 165, 32, 0.25);
+            border-color: #ecc94b;
+            color: #fff;
+            box-shadow: 0 0 8px rgba(236, 201, 75, 0.25);
+        }
+
+        /* Star Callout Popup */
+        .star-callout {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 290px;
+            background: #111520;
+            border: 1px solid #ecc94b;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.85);
+            padding: 10px 12px;
+            z-index: 1000;
+            font-family: var(--mono);
+        }
+        .sc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: #f6e05e;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+        .sc-close {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0 3px;
+        }
+        .sc-close:hover { color: #fff; }
+        .sc-text {
+            font-size: 10.5px;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        .sc-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sc-btn-star {
+            flex: 1;
+            background: rgba(218, 165, 32, 0.18);
+            border: 1px solid #f6e05e;
+            color: #f6e05e;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 8px;
+            text-decoration: none;
+            text-align: center;
+        }
+        .sc-btn-star:hover {
+            background: rgba(218, 165, 32, 0.35);
+            color: #fff;
+        }
+        .sc-btn-dismiss {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 10.5px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-family: var(--mono);
+        }
+        .sc-btn-dismiss:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        /* ─── Config Bar ─────────────────────────────────────────── */
+        .ctrl-panel {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .ctrl-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ctrl-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+        .btn-group {
+            display: flex;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+        .btn {
+            background: transparent;
+            border: none;
+            border-right: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 4px 9px;
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:last-child { border-right: none; }
+        .btn:hover:not(.active) { background: var(--surface-hover); color: var(--text); }
+        .btn.active {
+            background: #1f6feb;
+            color: #fff;
+            font-weight: 700;
+        }
+        .btn.active.g { background: #238636; }
+        .btn.active.p { background: #8957e5; }
+        .btn.active.b { background: #1f6feb; }
+
+        .qty-input {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-bright);
+            color: var(--green);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 8px;
+            width: 80px;
+            outline: none;
+        }
+        .qty-input:focus { border-color: var(--green); }
+
+        .select-input {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-bright);
+            color: var(--yellow);
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 6px;
+            outline: none;
+            cursor: pointer;
+        }
+        .select-input:focus { border-color: var(--blue); }
+
+        .search-input {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 11.5px;
+            padding: 4px 10px;
+            width: 190px;
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--blue); }
+
+        .refresh-btn {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-bright);
+            color: var(--blue);
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        .refresh-btn:hover { background: #1f6feb22; border-color: var(--blue); }
+
+        /* ─── Status Row ─────────────────────────────────────────── */
+        .status-row {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-dim);
+        }
+        .data-warning {
+            border: 1px solid #d2992266;
+            background: rgba(210, 153, 34, 0.08);
+            color: var(--yellow);
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        .status-text b { color: var(--text); }
+        .status-text .g { color: var(--green); font-weight: 700; }
+        .status-text .r { color: var(--red); font-weight: 700; }
+        .status-text .y { color: var(--yellow); font-weight: 700; }
+
+        /* ─── Portfolio Summary Banner (Exact layout from bazaar_gui.py) ── */
+        .pf-summary-box {
+            border: 1px solid var(--border-bright);
+            background: #10141e;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .pf-summary-box .pf-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pf-summary-box b { color: #fff; font-weight: 700; }
+        .pf-summary-box .g { color: var(--green); font-weight: 800; }
+        .pf-summary-box .y { color: var(--yellow); font-weight: 800; }
+        .pf-summary-box .p { color: var(--purple); font-weight: 800; }
+
+        /* ─── Cards Grid ─────────────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+            gap: 8px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .card:hover { border-color: var(--border-bright); background: var(--surface-hover); }
+
+        /* Card Header */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .rank-num { color: var(--text-dim); font-size: 11px; }
+        .shard-icon { width: 18px; height: 18px; image-rendering: pixelated; vertical-align: middle; }
+        .mod-icon { font-size: 14px; vertical-align: middle; }
+        
+        .rar-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border: 1px solid var(--border);
+            text-transform: uppercase;
+        }
+        .rar-tag.legendary, .rar-tag.ultimate, .rar-tag.slayer, .rar-tag.wither { color: var(--orange); border-color: #f0883e55; }
+        .rar-tag.epic, .rar-tag.undead { color: var(--purple); border-color: #bc8cff55; }
+        .rar-tag.rare, .rar-tag.special, .rar-tag.ice, .rar-tag.diamond { color: var(--blue); border-color: #58a6ff55; }
+        .rar-tag.uncommon, .rar-tag.turbo, .rar-tag.collection, .rar-tag.forest { color: var(--green); border-color: #3fb95055; }
+        .rar-tag.common, .rar-tag.regular { color: var(--text-dim); border-color: #7d859055; }
+        .rar-tag.mythic { color: #f178d8; border-color: #f178d855; }
+        .rar-tag.fossil { color: var(--yellow); border-color: #d2992255; }
+        .rar-tag.safari { color: var(--green); border-color: #3fb95055; }
+
+        .shard-name { font-weight: 700; }
+        .shard-name.legendary, .shard-name.ultimate, .shard-name.slayer, .shard-name.wither { color: var(--orange); }
+        .shard-name.epic, .shard-name.undead { color: var(--purple); }
+        .shard-name.rare, .shard-name.special, .shard-name.ice, .shard-name.diamond { color: var(--blue); }
+        .shard-name.uncommon, .shard-name.turbo, .shard-name.collection, .shard-name.forest { color: var(--green); }
+        .shard-name.common, .shard-name.regular { color: #cbd5e1; }
+        .shard-name.mythic { color: #f178d8; }
+        .shard-name.fossil { color: var(--yellow); }
+        .shard-name.safari { color: var(--green); }
+
+        .vol-stat { margin-left: auto; font-size: 10.5px; color: var(--text-dim); font-weight: 400; }
+
+        /* Copy Buttons Row (bazaar_gui.py feature) */
+        .copy-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+        .copy-btn {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 10px;
+            padding: 2px 6px;
+            cursor: pointer;
+            transition: all .12s;
+        }
+        .copy-btn:hover {
+            color: var(--blue);
+            border-color: var(--blue);
+            background: #1f6feb15;
+        }
+        .copy-btn.copied {
+            color: var(--green) !important;
+            border-color: var(--green) !important;
+        }
+
+        /* Order Book Pill */
+        .ob-badge {
+            font-size: 10.5px;
+            padding: 3px 6px;
+            border: 1px solid;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .ob-badge.ok {
+            background: var(--green-dim);
+            border-color: #3fb95055;
+            color: var(--green);
+        }
+        .ob-badge.warn {
+            background: rgba(210, 153, 34, 0.12);
+            border-color: #d2992255;
+            color: var(--yellow);
+        }
+
+        /* Batch Metrics Box */
+        .metrics-block {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            padding: 6px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 11px;
+        }
+        .mb-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mb-profit {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--green);
+        }
+        .mb-roi {
+            font-weight: 700;
+            color: var(--green);
+            background: #23863628;
+            padding: 1px 5px;
+            border: 1px solid #23863655;
+        }
+
+        /* Timers Row */
+        .timers-block {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            padding: 4px 8px;
+            font-size: 10.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            color: var(--text-dim);
+        }
+        .timers-block b { color: var(--text); }
+        .timers-block .hl { color: var(--yellow); }
+
+        /* Craft Tree */
+        .tree-block {
+            border: 1px solid var(--border);
+            background: #08090d;
+            padding: 6px 9px;
+            font-size: 11px;
+        }
+        .tree-title {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 3px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .tree-row {
+            padding: 1px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .tree-node {
+            position: relative;
+            padding-left: 12px;
+        }
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 0;
+            bottom: 4px;
+            width: 1px;
+            background: #2e3646;
+        }
+        .tree-node::after {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 9px;
+            width: 7px;
+            height: 1px;
+            background: #2e3646;
+        }
+        .tree-node.root { padding-left: 0; }
+        .tree-node.root::before, .tree-node.root::after { display: none; }
+
+        .tag-fuse { color: #bc8cff; font-weight: 700; font-size: 9.5px; }
+        .tag-combine { color: #d29922; font-weight: 700; font-size: 9.5px; }
+        .tag-craft { color: #58a6ff; font-weight: 700; font-size: 9.5px; }
+        .tag-essence { color: #bc8cff; font-weight: 700; font-size: 9.5px; }
+        .tag-buy { color: #3fb950; font-weight: 700; font-size: 9.5px; }
+        .tag-insta { color: #58a6ff; font-weight: 700; font-size: 9.5px; }
+
+        /* Shopping List */
+        .mats-list {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            padding: 5px 8px;
+            font-size: 10.5px;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+        .mats-list b { color: var(--text); }
+
+        /* Unit Breakdown Bar */
+        .unit-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10.5px;
+            color: var(--text-dim);
+            padding-top: 3px;
+            border-top: 1px solid var(--border);
+        }
+        .unit-bar b { color: var(--text); }
+        .unit-bar .p { color: var(--green); font-weight: 700; }
+        .unit-bar .req-tag { color: var(--orange); font-size: 10px; }
+    </style>
+</head>
+
+<body>
+    <!-- Left Sidebar -->
+    <aside class="app-sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">LYN'S FLIPPER</span>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="sidebar-nav-lbl">FLIP MODULES</div>
+            
+            <button class="nav-btn active" id="nav-shards" onclick="switchModule('shards')">
+                <div class="nav-btn-main">
+                    <span>⚡</span>
+                    <span>Shard Flipper</span>
+                </div>
+                <span class="nav-btn-badge" id="sb-badge-shards">321</span>
+            </button>
+
+            <button class="nav-btn" id="nav-books" onclick="switchModule('books')">
+                <div class="nav-btn-main">
+                    <span>📖</span>
+                    <span>Book Flipper</span>
+                </div>
+                <span class="nav-btn-badge" id="sb-badge-books">155</span>
+            </button>
+
+            <button class="nav-btn" id="nav-portfolio" onclick="switchModule('portfolio')">
+                <div class="nav-btn-main">
+                    <span>💼</span>
+                    <span>Portfolio Flipper</span>
+                </div>
+                <span class="nav-btn-badge" id="sb-badge-portfolio">12</span>
+            </button>
+
+            <button class="nav-btn" id="nav-crafts" onclick="switchModule('crafts')">
+                <div class="nav-btn-main">
+                    <span>🔨</span>
+                    <span>Craft Flipper</span>
+                </div>
+                <span class="nav-btn-badge" id="sb-badge-crafts">160</span>
+            </button>
+
+            <button class="nav-btn" id="nav-essence" onclick="switchModule('essence')">
+                <div class="nav-btn-main">
+                    <span>🔮</span>
+                    <span>Essence Flipper</span>
+                </div>
+                <span class="nav-btn-badge" id="sb-badge-essence">5</span>
+            </button>
+        </div>
+
+        <div class="sidebar-foot">
+            <div>HYPIXEL BAZAAR</div>
+            <div id="sb-time">--:--:--</div>
+            <div id="sb-data">RECIPES SYNCED: --</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <!-- Modal for API Key (only needed for player profile lookups) -->
+        <div id="api-key-modal" class="modal-overlay" style="display:none">
+            <div class="modal-box">
+                <div class="modal-title">[ HYPIXEL API KEY ]</div>
+                <p class="modal-text">
+                    you need a hypixel API key to look up player profiles, you can get one for free at
+                    <a href="https://developer.hypixel.net" target="_blank" class="modal-link">https://developer.hypixel.net</a>,
+                    copy paste the key in the box below:
+                    <span class="modal-privacy">the api key is saved in your local browsers storage. it is not shared.</span>
+                </p>
+                <div class="modal-label">HYPIXEL API KEY:</div>
+                <div class="modal-input-row">
+                    <input type="text" id="api-key-input" class="modal-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false" />
+                    <button class="modal-btn" onclick="saveApiKey()">[ SAVE & CONTINUE ]</button>
+                </div>
+                <div id="modal-err" class="modal-err"></div>
+                <button class="modal-btn-secondary" onclick="closeApiKeyModal()">[ CANCEL ]</button>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="banner">
+            <div class="banner-title">
+                <span id="banner-icon">⚡</span>
+                <span id="banner-title-text">LYN'S FLIPPER // SHARD OPTIMIZER</span>
+            </div>
+            <div class="banner-meta">
+                <span id="stat-meta1">Items: <b>Loading...</b></span>
+                <span>|</span>
+                <span id="stat-meta2">Combinations: <b>Loading...</b></span>
+                <span>|</span>
+                <span id="stat-batch">Target: <b id="stat-batch-val">10 units</b></span>
+                <span>|</span>
+                <button class="key-btn" onclick="openApiKeyModal()">🔑 API KEY</button>
+                <span>|</span>
+                <div class="star-container">
+                    <a href="https://github.com/Lyn1dev/lyns-flipper" target="_blank" rel="noopener noreferrer" class="github-star-btn">★ Star this repo on GitHub</a>
+                    
+                    <!-- Star Callout Popup -->
+                    <div id="star-popup" class="star-callout" style="display:none">
+                        <div class="sc-header">
+                            <span>⭐ STAR ON GITHUB</span>
+                            <button class="sc-close" onclick="closeStarPopup()">✕</button>
+                        </div>
+                        <p class="sc-text">
+                            if this tracker helps you make coins, drop a quick star on github to support the project!
+                        </p>
+                        <div class="sc-actions">
+                            <a href="https://github.com/Lyn1dev/lyns-flipper" target="_blank" rel="noopener noreferrer" class="sc-btn-star" onclick="closeStarPopup()">★ Star on GitHub</a>
+                            <button class="sc-btn-dismiss" onclick="closeStarPopup()">[ Dismiss ]</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="ctrl-panel">
+            <!-- Standard Mode Preset (Shards, Books, Crafts, Essence) -->
+            <div class="ctrl-group" id="ctrl-group-presets">
+                <span class="ctrl-lbl">Preset:</span>
+                <div class="btn-group">
+                    <button class="btn active g" id="preset-buyorder" onclick="applyPreset('buy_order')">💰 Max Profit</button>
+                    <button class="btn" id="preset-insta" onclick="applyPreset('insta')">⚡ Instant Flip</button>
+                </div>
+            </div>
+
+            <!-- Standard Batch Qty -->
+            <div class="ctrl-group" id="ctrl-group-qty">
+                <span class="ctrl-lbl" id="lbl-batch-qty">Target Units:</span>
+                <input type="number" id="batch-qty" class="qty-input" min="1" max="100000" value="10" oninput="setBatchQty(this.value)" />
+            </div>
+
+            <!-- Global Max Total Time Input (For Shards, Books, Crafts, Essence) -->
+            <div class="ctrl-group" id="ctrl-group-maxtime">
+                <span class="ctrl-lbl">Max Time:</span>
+                <input type="text" id="max-time-input" class="qty-input" style="width:65px" placeholder="All" value="" title="Filter flips by max duration (e.g. 30m, 2h, 1d, all)" oninput="setMaxTime(this.value)" />
+            </div>
+
+            <!-- Craft Flipper Player Profile & Unlock Controls -->
+            <div class="ctrl-group" id="ctrl-group-craft-user" style="display:none">
+                <span class="ctrl-lbl">Player:</span>
+                <input type="text" id="craft-username" class="search-input" style="width:115px" placeholder="Username" onkeydown="if(event.key==='Enter') loadPlayerProfiles()" />
+                <button class="btn active b" id="craft-load-btn" onclick="loadPlayerProfiles()">Load</button>
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-craft-prof" style="display:none">
+                <span class="ctrl-lbl">Profile:</span>
+                <select id="craft-profile-select" class="select-input" onchange="onProfileChanged()"></select>
+                <button class="btn" id="craft-unlock-filter-btn" onclick="toggleUnlockedOnlyFilter()">🔒 Unlocked: ON</button>
+                <button class="btn" style="color:var(--red)" onclick="clearPlayerProfile()" title="Clear player profile">✕</button>
+            </div>
+
+            <!-- Portfolio Controls (Matching bazaar_gui.py exactly) -->
+            <div class="ctrl-group" id="ctrl-group-portfolio-cap" style="display:none">
+                <span class="ctrl-lbl">Capital:</span>
+                <input type="text" id="pf-capital" class="qty-input" style="width:80px" value="220m" />
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-portfolio-slots" style="display:none">
+                <span class="ctrl-lbl">Max Slots:</span>
+                <input type="number" id="pf-slots" class="qty-input" style="width:50px" min="1" max="24" value="12" />
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-portfolio-time" style="display:none">
+                <span class="ctrl-lbl">Come Back In:</span>
+                <input type="text" id="pf-time" class="qty-input" style="width:65px" value="5h" />
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-portfolio-auto" style="display:none">
+                <button class="btn active b" id="pf-btn-auto" onclick="toggleAutoTime()">⏱️ Auto-Time: ON</button>
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-portfolio-bot" style="display:none">
+                <button class="btn" id="pf-btn-bot" onclick="toggleGoldilocks()">🛡️ Anti-Bot: OFF</button>
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-portfolio-action" style="display:none">
+                <button class="btn active g" onclick="runPortfolioOptimizer()">🔍 Find Flips</button>
+            </div>
+
+            <!-- Input/Output Order Toggles (Standard) -->
+            <div class="ctrl-group" id="ctrl-group-inputs">
+                <span class="ctrl-lbl">Inputs:</span>
+                <div class="btn-group">
+                    <button class="btn active g" id="btn-buyorder" onclick="setInputMode('buy_order')">Buy Order</button>
+                    <button class="btn" id="btn-instabuy" onclick="setInputMode('instabuy')">InstaBuy</button>
+                </div>
+            </div>
+
+            <div class="ctrl-group" id="ctrl-group-outputs">
+                <span class="ctrl-lbl">Output:</span>
+                <div class="btn-group">
+                    <button class="btn active p" id="btn-sellorder" onclick="setOutputMode('sell_order')">Sell Order</button>
+                    <button class="btn" id="btn-instasell" onclick="setOutputMode('instasell')">InstaSell</button>
+                </div>
+            </div>
+
+            <!-- Sort Controls -->
+            <div class="ctrl-group" id="ctrl-group-sort">
+                <span class="ctrl-lbl">Sort:</span>
+                <div class="btn-group" id="sort-btn-group">
+                    <button class="btn active" id="btn-percent" onclick="setSortBy('percent')">ROI%</button>
+                    <button class="btn" id="btn-profit" onclick="setSortBy('profit')">Profit</button>
+                    <button class="btn" id="btn-fusions" onclick="setSortBy('fusions')">Fewest Steps</button>
+                    <button class="btn" id="btn-time" onclick="setSortBy('time')">Fastest</button>
+                </div>
+            </div>
+
+            <!-- Filter Categories -->
+            <div class="ctrl-group" id="filter-group-shards">
+                <span class="ctrl-lbl">Rarity:</span>
+                <div class="btn-group">
+                    <button class="btn active" onclick="setFilterCategory('all', this)">All</button>
+                    <button class="btn" onclick="setFilterCategory('legendary', this)">Leg</button>
+                    <button class="btn" onclick="setFilterCategory('epic', this)">Epic</button>
+                    <button class="btn" onclick="setFilterCategory('rare', this)">Rare</button>
+                </div>
+            </div>
+
+            <div class="ctrl-group" id="filter-group-books" style="display:none">
+                <span class="ctrl-lbl">Category:</span>
+                <div class="btn-group">
+                    <button class="btn active" onclick="setFilterCategory('all', this)">All</button>
+                    <button class="btn" onclick="setFilterCategory('ultimate', this)">Ultimate</button>
+                    <button class="btn" onclick="setFilterCategory('turbo', this)">Turbo</button>
+                    <button class="btn" onclick="setFilterCategory('regular', this)">Regular</button>
+                </div>
+            </div>
+
+            <div class="ctrl-group" id="filter-group-crafts" style="display:none">
+                <span class="ctrl-lbl">Rarity:</span>
+                <div class="btn-group">
+                    <button class="btn active" onclick="setFilterCategory('all', this)">All</button>
+                    <button class="btn" onclick="setFilterCategory('mythic', this)">Mythic</button>
+                    <button class="btn" onclick="setFilterCategory('legendary', this)">Leg</button>
+                    <button class="btn" onclick="setFilterCategory('epic', this)">Epic</button>
+                    <button class="btn" onclick="setFilterCategory('rare', this)">Rare</button>
+                    <button class="btn" onclick="setFilterCategory('uncommon', this)">Uncommon</button>
+                </div>
+            </div>
+
+            <div class="ctrl-group" id="filter-group-essence" style="display:none">
+                <span class="ctrl-lbl">Essence:</span>
+                <div class="btn-group" id="essence-filter-btns">
+                    <button class="btn active" onclick="setFilterCategory('all', this)">All</button>
+                </div>
+            </div>
+
+            <div class="ctrl-group" title="Bazaar tax on what you sell. 1.25% by default, 1.125% with the free Bazaar Flipper upgrade from the Community Shop.">
+                <span class="ctrl-lbl">Tax %:</span>
+                <input type="number" id="tax-pct" class="qty-input" style="width:85px" min="0" max="100" step="0.025" value="1.125" oninput="setBazaarTax(this.value)" />
+            </div>
+
+            <div class="ctrl-group">
+                <input type="text" id="fi" class="search-input" placeholder="Filter by name..." oninput="renderCurrentModule()" />
+            </div>
+
+            <button class="refresh-btn" id="rbtn" onclick="refreshPrices()">[ ↻ REFRESH BAZAAR ]</button>
+        </div>
+
+        <!-- Portfolio Summary Header (Exact layout from bazaar_gui.py) -->
+        <div id="pf-summary-banner" class="pf-summary-box" style="display:none">
+            <div class="pf-line">💰 Capital Allocated: <b id="pf-stat-spent">0 coins (0%)</b></div>
+            <div class="pf-line">🔥 Expected Batch Profit: <b class="g" id="pf-stat-profit">+0 coins</b></div>
+            <div class="pf-line">⚡ Combined Hourly Velocity: <b class="y" id="pf-stat-hourly">+0 coins/hr</b></div>
+            <div class="pf-line">⏳ Est. Check-Back Time: <b class="p" id="pf-stat-time">~0 mins</b> to flip all buy orders into sell orders!</div>
+        </div>
+
+        <!-- Status Row -->
+        <div class="status-row">
+            <div class="status-text" id="stext">Initializing data...</div>
+            <div id="sts">--:--:--</div>
+        </div>
+        <div id="data-warning" class="data-warning" style="display:none"></div>
+
+        <!-- Results Grid -->
+        <div id="area">
+            <div style="padding:40px;text-align:center;color:var(--text-dim)">
+                [ LOADING DATA & ORDER BOOKS... ]
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentModule = 'shards'; // 'shards' | 'books' | 'portfolio' | 'crafts' | 'essence'
+        let fusionData = null;
+        let enchantsData = null;
+        let craftRecipesData = null;
+        let essenceRecipes = {};
+        let itemNames = {};
+        let slayerXp = {};
+        let dataManifest = null;
+        let productsData = {};
+        let shardPrices = {};
+        let bookPrices = {};
+        
+        let allShardResults = [];
+        let allBookResults = [];
+        let allPortfolioResults = [];
+        let allCraftResults = [];
+        let allEssenceResults = [];
+        let portfolioSummaryData = {};
+        
+        let lastUpdated = null;
+        let activeFilterCategory = 'all';
+        let autoTimeEnabled = true;
+        let goldilocksFilter = false;
+
+        // Player & Profile Unlocks Data for Craft Flipper
+        let playerUuid = null;
+        let playerProfiles = [];
+        let activeProfileId = null;
+        let activeMemberData = null;
+        let unlockedOnlyFilter = true;
+
+        let BAZAAR_TAX = 0.01125;
+        const DATA_STALE_HOURS = 48;
+
+        // Specific Skyblock Enchantment Exceptions
+        const EXPLICIT_LIMITS = {
+            'dedication': 3,
+            'small_brain': 5,
+            'transylvanian': 5,
+            'the_one': 5,
+            'habanero_tactics': 5,
+            'big_brain': 5,
+            'vicious': 5,
+            'bobbin_time': 5,
+            'tabasco': 3,
+            'divine_gift': 3,
+            'mana_steal': 3,
+            'sugar_rush': 3,
+            'champion': 1,
+            'hecatomb': 1,
+            'compact': 1,
+            'cultivating': 1,
+            'expertise': 1,
+            'toxophilite': 1
+        };
+
+        const EXPLICIT_BASE_LEVELS = {
+            'big_brain': 3,
+            'vicious': 3,
+            'bobbin_time': 3,
+            'small_brain': 3,
+            'habanero_tactics': 4,
+            'transylvanian': 4,
+            'the_one': 4,
+            'tabasco': 2
+        };
+
+        // In-game Item Order Limits (from bazaar_flipper.py)
+        const ITEM_LIMITS = {
+            "BOOSTER_COOKIE": 128,
+            "RECOMBOBULATOR_3000": 128,
+            "STOCK_OF_STONKS": 128,
+            "HOT_POTATO_BOOK": 128,
+            "FUMING_POTATO_BOOK": 128,
+            "SUMMONING_EYE": 128,
+            "SUPER_COMPACTOR_3000": 128,
+            "DWARVEN_COMPACTOR": 128,
+            "AUTO_RECOMBOBULATOR": 128,
+            "JACOBS_TICKET": 256,
+            "REFINED_TITANIUM": 128,
+            "REFINED_MITHRIL": 128,
+            "TITANIUM_DRILL_ENGINE": 128,
+            "FUEL_TANK": 128,
+            "GEMSTONE_CHAMBER": 128,
+            "CONDENSED_FERMENTO": 128,
+            "CRAFTERS_ARMOR": 128,
+            "DEFAULT": 71680
+        };
+
+        const cfg = {
+            inputMode: 'instabuy',
+            outputMode: 'instasell',
+            sortBy: 'percent',
+            topN: 50,
+            batchQty: 10,
+            maxTotalTime: null // in hours (null = no filter)
+        };
+
+        function getApiKey() {
+            return (localStorage.getItem('hypixel_api_key') || '').trim();
+        }
+
+        function openApiKeyModal(errorMsg = '') {
+            const modal = document.getElementById('api-key-modal');
+            const input = document.getElementById('api-key-input');
+            const errEl = document.getElementById('modal-err');
+            input.value = getApiKey();
+            if (errorMsg) {
+                errEl.textContent = errorMsg;
+                errEl.style.display = 'block';
+            } else {
+                errEl.style.display = 'none';
+            }
+            modal.style.display = 'flex';
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeApiKeyModal() {
+            document.getElementById('api-key-modal').style.display = 'none';
+        }
+
+        function saveApiKey() {
+            const input = document.getElementById('api-key-input');
+            const key = (input.value || '').trim();
+            const errEl = document.getElementById('modal-err');
+
+            if (!key) {
+                errEl.textContent = '[!] Please enter a valid Hypixel API key.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            localStorage.setItem('hypixel_api_key', key);
+            closeApiKeyModal();
+            // Carry on with the lookup that asked for the key
+            if (document.getElementById('craft-username').value.trim()) {
+                loadPlayerProfiles();
+            }
+        }
+
+        function triggerStarPopupIfNeeded() {
+            if (localStorage.getItem('has_dismissed_star_popup') === 'true') return;
+            const popup = document.getElementById('star-popup');
+            if (popup) {
+                setTimeout(() => {
+                    popup.style.display = 'block';
+                }, 600);
+            }
+        }
+
+        function closeStarPopup() {
+            const popup = document.getElementById('star-popup');
+            if (popup) popup.style.display = 'none';
+            localStorage.setItem('has_dismissed_star_popup', 'true');
+        }
+
+        function switchModule(mod) {
+            currentModule = mod;
+            activeFilterCategory = 'all';
+            document.getElementById('fi').value = '';
+
+            ['shards', 'books', 'portfolio', 'crafts', 'essence'].forEach(m => {
+                const btn = document.getElementById(`nav-${m}`);
+                if (btn) btn.className = 'nav-btn' + (mod === m ? ' active' : '');
+            });
+
+            // Toggle filter groups
+            document.getElementById('filter-group-shards').style.display = (mod === 'shards' ? 'flex' : 'none');
+            document.getElementById('filter-group-books').style.display = (mod === 'books' ? 'flex' : 'none');
+            document.getElementById('filter-group-crafts').style.display = (mod === 'crafts' ? 'flex' : 'none');
+            document.getElementById('filter-group-essence').style.display = (mod === 'essence' ? 'flex' : 'none');
+
+            // Craft profile inputs
+            const isCrafts = (mod === 'crafts');
+            document.getElementById('ctrl-group-craft-user').style.display = isCrafts ? 'flex' : 'none';
+            document.getElementById('ctrl-group-craft-prof').style.display = (isCrafts && playerProfiles.length > 0) ? 'flex' : 'none';
+
+            // Toggle portfolio specific vs general controls
+            const isPf = (mod === 'portfolio');
+            document.getElementById('ctrl-group-presets').style.display = isPf ? 'none' : 'flex';
+            document.getElementById('ctrl-group-qty').style.display = isPf ? 'none' : 'flex';
+            document.getElementById('ctrl-group-maxtime').style.display = isPf ? 'none' : 'flex';
+            document.getElementById('ctrl-group-inputs').style.display = isPf ? 'none' : 'flex';
+            document.getElementById('ctrl-group-outputs').style.display = isPf ? 'none' : 'flex';
+            document.getElementById('ctrl-group-sort').style.display = isPf ? 'none' : 'flex';
+
+            document.getElementById('ctrl-group-portfolio-cap').style.display = isPf ? 'flex' : 'none';
+            document.getElementById('ctrl-group-portfolio-slots').style.display = isPf ? 'flex' : 'none';
+            document.getElementById('ctrl-group-portfolio-time').style.display = isPf ? 'flex' : 'none';
+            document.getElementById('ctrl-group-portfolio-auto').style.display = isPf ? 'flex' : 'none';
+            document.getElementById('ctrl-group-portfolio-bot').style.display = isPf ? 'flex' : 'none';
+            document.getElementById('ctrl-group-portfolio-action').style.display = isPf ? 'flex' : 'none';
+            document.getElementById('pf-summary-banner').style.display = isPf ? 'flex' : 'none';
+
+            // Reset filter buttons
+            document.querySelectorAll('.ctrl-group .btn').forEach(btn => {
+                if (btn.textContent === 'All') btn.classList.add('active');
+                else if (btn.closest('[id^="filter-group-"]')) btn.classList.remove('active');
+            });
+
+            const bannerIcon = document.getElementById('banner-icon');
+            const bannerText = document.getElementById('banner-title-text');
+            const fi = document.getElementById('fi');
+
+            if (mod === 'shards') {
+                bannerIcon.textContent = '⚡';
+                bannerText.textContent = "LYN'S FLIPPER // SHARD OPTIMIZER";
+                fi.placeholder = "Filter shard name (e.g. Starborn)...";
+                updateShardStats();
+            } else if (mod === 'books') {
+                bannerIcon.textContent = '📖';
+                bannerText.textContent = "LYN'S FLIPPER // ENCHANTED BOOK OPTIMIZER";
+                fi.placeholder = "Filter book name (e.g. Ultimate Wise, Sharpness)...";
+                updateBookStats();
+            } else if (mod === 'portfolio') {
+                bannerIcon.textContent = '💼';
+                bannerText.textContent = "LYN'S FLIPPER // BAZAAR PORTFOLIO OPTIMIZER";
+                fi.placeholder = "Filter portfolio item name...";
+                updatePortfolioStats();
+            } else if (mod === 'crafts') {
+                bannerIcon.textContent = '🔨';
+                bannerText.textContent = "LYN'S FLIPPER // CRAFT FLIP OPTIMIZER";
+                fi.placeholder = "Filter craft name (e.g. Viscera, Hot Potato Book)...";
+                updateCraftStats();
+            } else if (mod === 'essence') {
+                bannerIcon.textContent = '🔮';
+                bannerText.textContent = "LYN'S FLIPPER // ESSENCE SHOP ARBITRAGE";
+                fi.placeholder = "Filter essence conversion...";
+                updateEssenceStats();
+            }
+
+            renderCurrentModule();
+            setStatus(statusText());
+        }
+
+        function updateShardStats() {
+            if (!fusionData) return;
+            const ns = Object.keys(fusionData.shards).length;
+            const totalCombos = Object.values(fusionData.recipes).reduce((acc, q) => 
+                acc + Object.values(q).reduce((a2, p) => a2 + p.length, 0), 0);
+            document.getElementById('stat-meta1').innerHTML = `Shards: <b>${ns}</b>`;
+            document.getElementById('stat-meta2').innerHTML = `Recipes: <b>${totalCombos.toLocaleString()}</b>`;
+        }
+
+        function updateBookStats() {
+            const nb = Object.keys(bookPrices).length;
+            document.getElementById('stat-meta1').innerHTML = `Enchants: <b>${nb || '155'}</b>`;
+            document.getElementById('stat-meta2').innerHTML = `Type: <b>Anvil Combiner</b>`;
+        }
+
+        function updatePortfolioStats() {
+            document.getElementById('stat-meta1').innerHTML = `Algorithm: <b>Beam Search + Marginal Gain</b>`;
+            document.getElementById('stat-meta2').innerHTML = `Friction: <b>Queue Delay & Hard Caps</b>`;
+        }
+
+        function updateCraftStats() {
+            const nc = craftRecipesData ? Object.keys(craftRecipesData).length : 1852;
+            const profStr = activeMemberData ? `Profile: <b>${getActiveProfileCuteName()}</b>` : `Database: <b>${nc} Recipes</b>`;
+            document.getElementById('stat-meta1').innerHTML = profStr;
+            document.getElementById('stat-meta2').innerHTML = activeMemberData ? `Unlocks: <b>Filter Active</b>` : `Type: <b>Synced Recipes</b>`;
+        }
+
+        function updateEssenceStats() {
+            const shops = new Set(Object.values(essenceRecipes).map(r => r.shop));
+            document.getElementById('stat-meta1').innerHTML = `Shops: <b>${shops.size}</b>`;
+            document.getElementById('stat-meta2').innerHTML = `Type: <b>Essence Arbitrage</b>`;
+        }
+
+        async function init() {
+            // Restore stored username if any
+            const storedUser = localStorage.getItem('craft_username') || '';
+            const userInput = document.getElementById('craft-username');
+            if (userInput && storedUser) userInput.value = storedUser;
+
+            const storedTax = localStorage.getItem('bazaar_tax_pct');
+            if (storedTax !== null) {
+                document.getElementById('tax-pct').value = storedTax;
+                BAZAAR_TAX = parseFloat(storedTax) / 100;
+            }
+
+            setStatus('Loading fusion-data.json, enchants.json, and craft-recipes.json...');
+            try {
+                const [fResp, eResp, cResp, gResp, mResp] = await Promise.all([
+                    fetch('./fusion-data.json'),
+                    fetch('./enchants.json'),
+                    fetch('./craft-recipes.json'),
+                    fetch('./game-data.json'),
+                    fetch('./data-manifest.json')
+                ]);
+
+                if (!fResp.ok) throw new Error('Could not load fusion-data.json');
+                fusionData = await fResp.json();
+
+                if (eResp.ok) enchantsData = await eResp.json();
+                if (cResp.ok) craftRecipesData = await cResp.json();
+                if (gResp.ok) {
+                    const gameData = await gResp.json();
+                    essenceRecipes = gameData.essenceRecipes;
+                    itemNames = gameData.itemNames;
+                    slayerXp = gameData.slayerXp;
+                }
+                if (mResp.ok) dataManifest = await mResp.json();
+
+                updateShardStats();
+                updateDataStatus();
+                applyPreset('insta');
+                setBatchQty(10);
+
+                if (storedUser && getApiKey()) {
+                    loadPlayerProfiles(false);
+                }
+
+                setStatus(`Loaded static databases · Fetching live Bazaar order books...`);
+                await refreshPrices();
+            } catch (e) {
+                setStatus(`<span class="r">ERROR: Could not load data files (${esc(e.message)})</span>`);
+                document.getElementById('area').innerHTML = `<div style="padding:30px;color:var(--red);border:1px solid var(--border)">
+                    [!] FAILED TO LOAD DATA: Ensure this folder is served via http.server (e.g. python -m http.server 8000)
+                </div>`;
+            }
+        }
+
+        /* ─── Player Profiles & Unlock Verification Engine ─────────── */
+        async function loadPlayerProfiles(showStatusAlert = true) {
+            const userInput = document.getElementById('craft-username');
+            const username = (userInput?.value || '').trim();
+            const apiKey = getApiKey();
+
+            if (!username) {
+                clearPlayerProfile();
+                return;
+            }
+
+            if (!apiKey) {
+                openApiKeyModal('A Hypixel API key is required to look up player profiles.');
+                return;
+            }
+
+            if (showStatusAlert) setStatus(`Looking up player <b>${esc(username)}</b>...`);
+
+            try {
+                // 1. Resolve UUID using PlayerDB or Mojang API
+                let uuid = null;
+                try {
+                    const mojangResp = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(username)}`);
+                    if (mojangResp.ok) {
+                        const mData = await mojangResp.json();
+                        uuid = mData.data?.player?.raw_id || mData.data?.player?.id;
+                    }
+                } catch (_) {}
+
+                if (!uuid) {
+                    // Fallback to Hypixel player endpoint
+                    const hpResp = await fetch(`https://api.hypixel.net/v2/player?name=${encodeURIComponent(username)}`, {
+                        headers: { 'API-Key': apiKey }
+                    });
+                    if (hpResp.ok) {
+                        const hpData = await hpResp.json();
+                        uuid = hpData.player?.uuid;
+                    }
+                }
+
+                if (!uuid) {
+                    throw new Error(`Could not find Minecraft UUID for "${username}"`);
+                }
+
+                playerUuid = uuid.replace(/-/g, '');
+                localStorage.setItem('craft_username', username);
+
+                // 2. Fetch Skyblock Profiles
+                const profResp = await fetch(`https://api.hypixel.net/v2/skyblock/profiles?uuid=${playerUuid}`, {
+                    headers: { 'API-Key': apiKey }
+                });
+
+                if (!profResp.ok) {
+                    // Stay quiet on the automatic lookup at page load, only prompt when the user asked
+                    if ((profResp.status === 403 || profResp.status === 401) && showStatusAlert) {
+                        openApiKeyModal('Invalid or expired Hypixel API key. Please check your key from https://developer.hypixel.net');
+                    }
+                    throw new Error(`Hypixel Profiles API HTTP ${profResp.status}`);
+                }
+
+                const profData = await profResp.json();
+                playerProfiles = profData.profiles || [];
+
+                if (!playerProfiles.length) {
+                    throw new Error(`No Skyblock profiles found for ${username}`);
+                }
+
+                // Populate profile dropdown
+                const selectEl = document.getElementById('craft-profile-select');
+                selectEl.innerHTML = '';
+
+                let defaultProfile = playerProfiles.find(p => p.selected) || playerProfiles[0];
+                const storedProfId = localStorage.getItem('craft_profile_id');
+                if (storedProfId && playerProfiles.some(p => p.profile_id === storedProfId)) {
+                    defaultProfile = playerProfiles.find(p => p.profile_id === storedProfId);
+                }
+
+                playerProfiles.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.profile_id;
+                    const cute = p.cute_name || 'Profile';
+                    opt.textContent = `${cute}${p.selected ? ' ★' : ''}`;
+                    if (p.profile_id === defaultProfile.profile_id) opt.selected = true;
+                    selectEl.appendChild(opt);
+                });
+
+                activeProfileId = defaultProfile.profile_id;
+                localStorage.setItem('craft_profile_id', activeProfileId);
+                setActiveMemberFromProfile(defaultProfile);
+
+                document.getElementById('ctrl-group-craft-prof').style.display = 'flex';
+                updateCraftStats();
+                recompute();
+
+                setStatus(`<span class="g">[OK] Loaded ${playerProfiles.length} profiles for <b>${esc(username)}</b> (Active: ${esc(defaultProfile.cute_name || 'Profile')})</span>`);
+            } catch (err) {
+                setStatus(`<span class="r">Player Profile Error: ${esc(err.message)}</span>`);
+            }
+        }
+
+        function setActiveMemberFromProfile(profile) {
+            if (!profile || !profile.members) {
+                activeMemberData = null;
+                return;
+            }
+            const member = profile.members[playerUuid] || Object.values(profile.members)[0];
+            if (!member) {
+                activeMemberData = null;
+                return;
+            }
+
+            const unlockedCollTiers = new Set(member.unlocked_coll_tiers || []);
+            const collections = member.collection || {};
+            const slayerQuests = member.slayer?.slayer_quests || member.slayer_bosses || {};
+
+            activeMemberData = {
+                profile_id: profile.profile_id,
+                cute_name: profile.cute_name || 'Profile',
+                unlockedCollTiers,
+                collections,
+                slayerQuests
+            };
+        }
+
+        function onProfileChanged() {
+            const selectEl = document.getElementById('craft-profile-select');
+            const chosenId = selectEl.value;
+            const chosenProfile = playerProfiles.find(p => p.profile_id === chosenId);
+            if (chosenProfile) {
+                activeProfileId = chosenId;
+                localStorage.setItem('craft_profile_id', activeProfileId);
+                setActiveMemberFromProfile(chosenProfile);
+                updateCraftStats();
+                recompute();
+                setStatus(`Switched to profile: <span class="y"><b>${esc(chosenProfile.cute_name || 'Profile')}</b></span>`);
+            }
+        }
+
+        function clearPlayerProfile() {
+            playerUuid = null;
+            playerProfiles = [];
+            activeProfileId = null;
+            activeMemberData = null;
+            localStorage.removeItem('craft_username');
+            localStorage.removeItem('craft_profile_id');
+            const userInput = document.getElementById('craft-username');
+            if (userInput) userInput.value = '';
+            document.getElementById('ctrl-group-craft-prof').style.display = 'none';
+            updateCraftStats();
+            recompute();
+            setStatus(`Cleared player profile. Showing all craft recipes.`);
+        }
+
+        function toggleUnlockedOnlyFilter() {
+            unlockedOnlyFilter = !unlockedOnlyFilter;
+            const btn = document.getElementById('craft-unlock-filter-btn');
+            if (btn) {
+                btn.className = 'btn' + (unlockedOnlyFilter ? ' active b' : '');
+                btn.textContent = unlockedOnlyFilter ? '🔒 Unlocked: ON' : '🔒 Unlocked: OFF';
+            }
+            recompute();
+        }
+
+        function getActiveProfileCuteName() {
+            if (!activeMemberData) return '';
+            return activeMemberData.cute_name || 'Profile';
+        }
+
+        function isRecipeUnlocked(recipe) {
+            if (!activeMemberData || !unlockedOnlyFilter) return true;
+            const req = recipe.requirement;
+            if (!req) return true; // Default vanilla/standard crafts are unlocked
+
+            const { unlockedCollTiers, collections, slayerQuests } = activeMemberData;
+
+            if (req.type === 'collection') {
+                if (req.tier_code && unlockedCollTiers.has(req.tier_code)) return true;
+                if (req.collection_id && (collections[req.collection_id] || 0) >= (req.amount_required || 0)) return true;
+                return false;
+            }
+
+            if (req.type === 'slayer') {
+                const stype = req.slayer_type;
+                const reqLvl = req.level;
+                const sData = slayerQuests[stype] || {};
+                const claimed = sData.claimed_levels || {};
+                if (claimed[`level_${reqLvl}`] || claimed[`level_${reqLvl}_special`]) return true;
+                if (sData.xp && getSlayerLevelFromXp(stype, sData.xp) >= reqLvl) return true;
+                return false;
+            }
+
+            return true;
+        }
+
+        function getSlayerLevelFromXp(type, xp) {
+            return (slayerXp[type] || []).filter(needed => xp >= needed).length;
+        }
+
+        async function refreshPrices() {
+            setStatus('Fetching live Bazaar order books and market volume...');
+            try {
+                // The Bazaar endpoint is public, it doesn't need an API key
+                const resp = await fetch('https://api.hypixel.net/v2/skyblock/bazaar');
+                if (!resp.ok) {
+                    throw new Error('Bazaar API: HTTP ' + resp.status);
+                }
+                const data = await resp.json();
+                productsData = data.products || {};
+                
+                shardPrices = buildShardPriceMap(productsData);
+                bookPrices = buildBookPriceMap(productsData);
+
+                lastUpdated = new Date();
+                
+                computeShardFlips();
+                computeBookFlips();
+                computePortfolioFlips();
+                computeCraftFlips();
+                computeEssenceFlips();
+
+                renderCurrentModule();
+                setStatus(statusText());
+                updateTs();
+                updateDataStatus();
+                triggerStarPopupIfNeeded();
+            } catch (e) {
+                setStatus(`<span class="r">ERROR: Bazaar fetch failed (${esc(e.message)})</span>`);
+            }
+        }
+
+        /* ─── Data Freshness ──────────────────────────────────────── */
+        function formatDataAge(ms) {
+            const hours = ms / 3600000;
+            if (hours < 1) return 'under 1h ago';
+            if (hours < 48) return `${Math.floor(hours)}h ago`;
+            return `${Math.floor(hours / 24)}d ago`;
+        }
+
+        // Recipes come from community projects, so say so when they might be behind the game.
+        function updateDataStatus() {
+            const warnings = [];
+            const label = document.getElementById('sb-data');
+
+            if (dataManifest?.syncedAt) {
+                const syncedAt = new Date(dataManifest.syncedAt);
+                const age = Date.now() - syncedAt.getTime();
+                label.textContent = `RECIPES SYNCED ${formatDataAge(age)}`;
+                label.title = `Synced ${syncedAt.toLocaleString()} for SkyBlock ${dataManifest.gameVersion}`;
+                if (age > DATA_STALE_HOURS * 3600000) {
+                    warnings.push(`Recipe and fusion data last synced ${formatDataAge(age)}, so automatic updates may have stopped. Check recipes in-game before buying.`);
+                }
+            } else {
+                label.textContent = 'RECIPES SYNCED: UNKNOWN';
+                warnings.push("Couldn't check when recipe and fusion data last synced. Check recipes in-game before buying.");
+            }
+
+            if (fusionData) {
+                const known = new Set(Object.values(fusionData.shards).map(s => s.internal_id));
+                const unknown = Object.keys(productsData).filter(id => id.startsWith('SHARD_') && !known.has(id));
+                if (unknown.length) {
+                    const names = unknown.map(id => cleanItemName(id.replace('SHARD_', ''))).join(', ');
+                    warnings.push(`${unknown.length === 1 ? 'A shard' : `${unknown.length} shards`} on the Bazaar ${unknown.length === 1 ? 'has' : 'have'} no fusion data yet, so flips using ${unknown.length === 1 ? 'it are' : 'them are'} missing: ${names}.`);
+                }
+            }
+
+            const el = document.getElementById('data-warning');
+            el.innerHTML = warnings.map(w => `<div>[!] ${esc(w)}</div>`).join('');
+            el.style.display = warnings.length ? 'block' : 'none';
+        }
+
+        /* ─── Price Builders ──────────────────────────────────────── */
+        function parseOrderBook(prod) {
+            const qs = prod.quick_status || {};
+            const ss = prod.sell_summary || [];
+            const bs = prod.buy_summary || [];
+
+            const buy_order_p = ss.length > 0 ? ss[0].pricePerUnit : (qs.sellPrice || 0);
+            const sell_offer_p = bs.length > 0 ? bs[0].pricePerUnit : (qs.buyPrice || 0);
+
+            const buy_moving_week = qs.buyMovingWeek || 0;
+            const sell_moving_week = qs.sellMovingWeek || 0;
+
+            const hourly_instasell = sell_moving_week > 0 ? (sell_moving_week / 168.0) : 1.0;
+            const hourly_instabuy  = buy_moving_week > 0 ? (buy_moving_week / 168.0) : 1.0;
+
+            const buy_queue_depth = ss.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
+            const sell_queue_depth = bs.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
+
+            const total_buy_avail = bs.reduce((acc, o) => acc + (o.amount || 0), 0);
+            const total_sell_avail = ss.reduce((acc, o) => acc + (o.amount || 0), 0);
+
+            return {
+                buy_order_p,
+                sell_offer_p,
+                buy_summary: bs,
+                sell_summary: ss,
+                total_buy_avail,
+                total_sell_avail,
+                buy_moving_week,
+                sell_moving_week,
+                hourly_instasell,
+                hourly_instabuy,
+                buy_queue_depth,
+                sell_queue_depth,
+                volume: sell_moving_week + buy_moving_week
+            };
+        }
+
+        function buildShardPriceMap(products) {
+            const map = {};
+            for (const [id, prod] of Object.entries(products)) {
+                if (!id.startsWith('SHARD_')) continue;
+                const p = parseOrderBook(prod);
+                if (p.buy_order_p > 0 || p.sell_offer_p > 0) {
+                    map[id] = p;
+                }
+            }
+            return map;
+        }
+
+        function buildBookPriceMap(products) {
+            const map = {};
+            for (const [id, prod] of Object.entries(products)) {
+                if (!id.startsWith('ENCHANTMENT_')) continue;
+                const parts = id.replace('ENCHANTMENT_', '').split('_');
+                const lvlStr = parts[parts.length - 1];
+                if (!/^\d+$/.test(lvlStr)) continue;
+
+                const lvl = parseInt(lvlStr, 10);
+                const enchantKey = parts.slice(0, -1).join('_').toLowerCase();
+
+                if (!map[enchantKey]) map[enchantKey] = {};
+                const p = parseOrderBook(prod);
+                p.pid = id;
+                p.level = lvl;
+                map[enchantKey][lvl] = p;
+            }
+            return map;
+        }
+
+        function calculateWeightedInstaBuy(buy_summary, required_qty) {
+            if (!buy_summary || required_qty <= 0) return { avgPrice: 0, filledQty: 0 };
+            let accumCost = 0.0;
+            let accumQty = 0;
+
+            for (const order of buy_summary) {
+                const avail = order.amount || 0;
+                const price = order.pricePerUnit || 0.0;
+                const take = Math.min(avail, required_qty - accumQty);
+                accumCost += take * price;
+                accumQty += take;
+                if (accumQty >= required_qty) break;
+            }
+
+            if (accumQty === 0) return { avgPrice: 0, filledQty: 0 };
+            return {
+                avgPrice: accumCost / accumQty,
+                filledQty: accumQty,
+                totalCost: accumCost
+            };
+        }
+
+        function calculateWeightedInstaSell(sell_summary, required_qty) {
+            if (!sell_summary || required_qty <= 0) return { avgPrice: 0, filledQty: 0 };
+            let accumRev = 0.0;
+            let accumQty = 0;
+
+            for (const order of sell_summary) {
+                const avail = order.amount || 0;
+                const price = order.pricePerUnit || 0.0;
+                const take = Math.min(avail, required_qty - accumQty);
+                accumRev += take * price;
+                accumQty += take;
+                if (accumQty >= required_qty) break;
+            }
+
+            if (accumQty === 0) return { avgPrice: 0, filledQty: 0 };
+            return {
+                avgPrice: accumRev / accumQty,
+                filledQty: accumQty,
+                totalRev: accumRev
+            };
+        }
+
+        function parseNumberInput(valStr) {
+            if (!valStr) return 0;
+            const cleaned = String(valStr).trim().toLowerCase().replace(/[,$\s]/g, '').replace('coins', '');
+            let mult = 1.0;
+            let num = cleaned;
+            if (cleaned.endsWith('b')) { mult = 1e9; num = cleaned.slice(0, -1); }
+            else if (cleaned.endsWith('m')) { mult = 1e6; num = cleaned.slice(0, -1); }
+            else if (cleaned.endsWith('k')) { mult = 1e3; num = cleaned.slice(0, -1); }
+            return (parseFloat(num) || 0) * mult;
+        }
+
+        function parseTimeInput(valStr) {
+            if (!valStr) return null;
+            const cleaned = String(valStr).trim().toLowerCase();
+            if (['none', 'unlimited', 'no', '0', 'all', ''].includes(cleaned)) return null;
+
+            if (cleaned.endsWith('mins') || cleaned.endsWith('min')) {
+                return (parseFloat(cleaned.replace(/[a-z]/g, '')) || 0) / 60.0;
+            } else if (cleaned.endsWith('m')) {
+                return (parseFloat(cleaned.slice(0, -1)) || 0) / 60.0;
+            } else if (cleaned.endsWith('days') || cleaned.endsWith('day') || cleaned.endsWith('d')) {
+                return (parseFloat(cleaned.replace(/[a-z]/g, '')) || 0) * 24.0;
+            } else if (cleaned.endsWith('hrs') || cleaned.endsWith('hr') || cleaned.endsWith('h')) {
+                return parseFloat(cleaned.replace(/[a-z]/g, '')) || 0;
+            } else {
+                return parseFloat(cleaned) || 0;
+            }
+        }
+
+        function setMaxTime(val) {
+            cfg.maxTotalTime = parseTimeInput(val);
+            recompute();
+        }
+
+        function copyToClipboard(text, btn, originalText) {
+            if (!navigator.clipboard) {
+                const el = document.createElement('textarea');
+                el.value = String(text);
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+            } else {
+                navigator.clipboard.writeText(String(text));
+            }
+            btn.classList.add('copied');
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.textContent = originalText;
+            }, 1400);
+        }
+
+        /* ─── Shard Fusion Algorithms ─────────────────────────────── */
+        let optShardCost = {};
+        let optShardRecipe = {};
+
+        function computeShardOptimalCrafts() {
+            if (!fusionData || !Object.keys(shardPrices).length) return;
+            const { shards, recipes } = fusionData;
+            const isInsta = (cfg.inputMode === 'instabuy');
+
+            optShardCost = {};
+            optShardRecipe = {};
+
+            for (const [code, s] of Object.entries(shards)) {
+                const p = shardPrices[s.internal_id];
+                if (!p) continue;
+                const directCost = isInsta ? p.sell_offer_p : p.buy_order_p;
+                if (directCost > 0) {
+                    optShardCost[code] = directCost;
+                }
+                optShardRecipe[code] = null;
+            }
+
+            for (let iter = 0; iter < 10; iter++) {
+                let updated = false;
+                for (const [outCode, qtyMap] of Object.entries(recipes)) {
+                    for (const [qtyStr, pairs] of Object.entries(qtyMap)) {
+                        const outQty = parseInt(qtyStr, 10);
+                        for (const [in1Code, in2Code] of pairs) {
+                            if (optShardCost[in1Code] !== undefined && optShardCost[in2Code] !== undefined) {
+                                const q1 = shards[in1Code].fuse_amount;
+                                const q2 = shards[in2Code].fuse_amount;
+                                const fusionCost = (q1 * optShardCost[in1Code] + q2 * optShardCost[in2Code]) / outQty;
+                                const currentCost = optShardCost[outCode] !== undefined ? optShardCost[outCode] : Infinity;
+
+                                if (fusionCost < currentCost - 1e-4) {
+                                    optShardCost[outCode] = fusionCost;
+                                    optShardRecipe[outCode] = {
+                                        in1: in1Code, q1,
+                                        in2: in2Code, q2,
+                                        outQty,
+                                        unitCost: fusionCost
+                                    };
+                                    updated = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!updated) break;
+            }
+        }
+
+        function buildShardCraftTree(shardCode, depth = 0, visited = new Set()) {
+            const { shards } = fusionData;
+            const s = shards[shardCode];
+            const rec = optShardRecipe[shardCode];
+            const p = shardPrices[s.internal_id];
+            const isInsta = (cfg.inputMode === 'instabuy');
+            const directUnitCost = p ? (isInsta ? p.sell_offer_p : p.buy_order_p) : 0;
+
+            if (!rec || visited.has(shardCode) || depth >= 6) {
+                return {
+                    type: isInsta ? 'insta' : 'buy_order',
+                    code: shardCode,
+                    internal_id: s.internal_id,
+                    name: s.name,
+                    rarity: s.rarity,
+                    unit_price: directUnitCost,
+                    children: []
+                };
+            }
+
+            const newVisited = new Set(visited);
+            newVisited.add(shardCode);
+
+            const child1 = buildShardCraftTree(rec.in1, depth + 1, newVisited);
+            child1.req_qty = rec.q1;
+
+            const child2 = buildShardCraftTree(rec.in2, depth + 1, newVisited);
+            child2.req_qty = rec.q2;
+
+            return {
+                type: 'fuse',
+                code: shardCode,
+                internal_id: s.internal_id,
+                name: s.name,
+                rarity: s.rarity,
+                out_qty: rec.outQty,
+                unit_cost: rec.unitCost,
+                children: [child1, child2]
+            };
+        }
+
+        function calculateShardBatchTreeAndFusions(shardCode, neededUnits, depth = 0, visited = new Set(), accBaseMats = {}, accFusions = { total: 0, steps: {} }) {
+            const { shards } = fusionData;
+            const s = shards[shardCode];
+            const rec = optShardRecipe[shardCode];
+            const p = shardPrices[s.internal_id];
+            const isInsta = (cfg.inputMode === 'instabuy');
+            const directUnitCost = p ? (isInsta ? p.sell_offer_p : p.buy_order_p) : 0;
+
+            if (!rec || visited.has(shardCode) || depth >= 6) {
+                if (!accBaseMats[shardCode]) {
+                    accBaseMats[shardCode] = {
+                        code: shardCode,
+                        name: s.name,
+                        internal_id: s.internal_id,
+                        total_qty: 0,
+                        unit_price: directUnitCost
+                    };
+                }
+                accBaseMats[shardCode].total_qty += neededUnits;
+                return;
+            }
+
+            const newVisited = new Set(visited);
+            newVisited.add(shardCode);
+
+            const craftCycles = Math.ceil(neededUnits / rec.outQty);
+            
+            accFusions.total += craftCycles;
+            if (!accFusions.steps[shardCode]) {
+                accFusions.steps[shardCode] = { name: s.name, count: 0 };
+            }
+            accFusions.steps[shardCode].count += craftCycles;
+
+            const in1Needed = craftCycles * rec.q1;
+            const in2Needed = craftCycles * rec.q2;
+
+            calculateShardBatchTreeAndFusions(rec.in1, in1Needed, depth + 1, newVisited, accBaseMats, accFusions);
+            calculateShardBatchTreeAndFusions(rec.in2, in2Needed, depth + 1, newVisited, accBaseMats, accFusions);
+        }
+
+        function computeShardFlips() {
+            if (!fusionData || !Object.keys(shardPrices).length) return;
+            computeShardOptimalCrafts();
+            const { shards, recipes } = fusionData;
+            const userTargetQty = Math.max(1, parseInt(cfg.batchQty, 10) || 1);
+            const isInstaBuy = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+            const out = [];
+
+            for (const [outCode, qtyMap] of Object.entries(recipes)) {
+                const outShard = shards[outCode];
+                if (!outShard) continue;
+                const outId = outShard.internal_id;
+                const pOut = shardPrices[outId];
+                if (!pOut) continue;
+
+                const outVol = pOut.volume;
+
+                for (const [qtyStr, pairs] of Object.entries(qtyMap)) {
+                    const minYield = parseInt(qtyStr, 10);
+                    for (const [in1Code, in2Code] of pairs) {
+                        const s1 = shards[in1Code], s2 = shards[in2Code];
+                        if (!s1 || !s2) continue;
+
+                        const q1 = s1.fuse_amount;
+                        const q2 = s2.fuse_amount;
+                        const cost1 = optShardCost[in1Code] !== undefined ? optShardCost[in1Code] : (shardPrices[s1.internal_id] ? shardPrices[s1.internal_id].buy_order_p : Infinity);
+                        const cost2 = optShardCost[in2Code] !== undefined ? optShardCost[in2Code] : (shardPrices[s2.internal_id] ? shardPrices[s2.internal_id].buy_order_p : Infinity);
+
+                        if (!isFinite(cost1) || !isFinite(cost2)) continue;
+
+                        const craftCycles = Math.max(1, Math.ceil(userTargetQty / minYield));
+                        const actualProducedUnits = craftCycles * minYield;
+
+                        const tree = {
+                            type: 'fuse',
+                            code: outCode,
+                            internal_id: outId,
+                            name: outShard.name,
+                            rarity: outShard.rarity,
+                            out_qty: minYield,
+                            children: [
+                                { ...buildShardCraftTree(in1Code, 1, new Set([outCode])), req_qty: q1 },
+                                { ...buildShardCraftTree(in2Code, 1, new Set([outCode])), req_qty: q2 }
+                            ]
+                        };
+
+                        const baseMats = {};
+                        const accFusions = { total: craftCycles, steps: { [outCode]: { name: outShard.name, count: craftCycles } } };
+                        const in1Needed = craftCycles * q1;
+                        const in2Needed = craftCycles * q2;
+                        calculateShardBatchTreeAndFusions(in1Code, in1Needed, 1, new Set([outCode]), baseMats, accFusions);
+                        calculateShardBatchTreeAndFusions(in2Code, in2Needed, 1, new Set([outCode]), baseMats, accFusions);
+
+                        const totalFusions = accFusions.total;
+                        const fusionStepsList = Object.values(accFusions.steps);
+                        const fusionsBreakdownStr = fusionStepsList.length > 1
+                            ? fusionStepsList.map(st => `${st.count}x ${st.name}`).join(' + ')
+                            : '';
+
+                        let totalBatchMatCost = 0.0;
+                        let maxExecutableCrafts = Infinity;
+                        const batchMatBreakdown = {};
+
+                        for (const [matCode, matInfo] of Object.entries(baseMats)) {
+                            const pMat = shardPrices[matInfo.internal_id];
+                            if (!pMat) continue;
+                            const totalMatNeeded = matInfo.total_qty;
+
+                            let avgUnitMatPrice = pMat.sell_offer_p;
+                            let filledQty = totalMatNeeded;
+
+                            if (isInstaBuy) {
+                                const buyRes = calculateWeightedInstaBuy(pMat.buy_summary, totalMatNeeded);
+                                if (buyRes.filledQty > 0) {
+                                    avgUnitMatPrice = buyRes.avgPrice;
+                                    filledQty = buyRes.filledQty;
+                                }
+                                const perUnitRatio = Math.max(1, totalMatNeeded / actualProducedUnits);
+                                const craftsSupported = Math.floor(pMat.total_buy_avail / perUnitRatio);
+                                if (craftsSupported < maxExecutableCrafts) {
+                                    maxExecutableCrafts = craftsSupported;
+                                }
+                            } else {
+                                avgUnitMatPrice = pMat.buy_order_p;
+                            }
+
+                            const matTotalCost = avgUnitMatPrice * totalMatNeeded;
+                            totalBatchMatCost += matTotalCost;
+                            batchMatBreakdown[matCode] = {
+                                ...matInfo,
+                                total_qty: totalMatNeeded,
+                                avg_unit_price: avgUnitMatPrice,
+                                total_cost: matTotalCost,
+                                filled_qty: filledQty,
+                                total_avail: pMat.total_buy_avail
+                            };
+                        }
+
+                        let avgUnitSalePrice = pOut.sell_offer_p;
+                        let filledOutputQty = actualProducedUnits;
+
+                        if (isInstaSell) {
+                            const sellRes = calculateWeightedInstaSell(pOut.sell_summary, actualProducedUnits);
+                            if (sellRes.filledQty > 0) {
+                                avgUnitSalePrice = sellRes.avgPrice;
+                                filledOutputQty = sellRes.filledQty;
+                            }
+                            if (pOut.total_sell_avail < maxExecutableCrafts) {
+                                maxExecutableCrafts = pOut.total_sell_avail;
+                            }
+                        } else {
+                            avgUnitSalePrice = pOut.sell_offer_p;
+                        }
+
+                        if (maxExecutableCrafts === Infinity) maxExecutableCrafts = 999;
+
+                        const totalGrossBatchRev = avgUnitSalePrice * actualProducedUnits;
+                        const totalBatchTax = totalGrossBatchRev * BAZAAR_TAX;
+                        const totalNetBatchRev = totalGrossBatchRev - totalBatchTax;
+                        const totalBatchProfit = totalNetBatchRev - totalBatchMatCost;
+
+                        if (totalBatchProfit <= 0) continue;
+
+                        const unitCost = totalBatchMatCost / actualProducedUnits;
+                        const unitProfit = totalBatchProfit / actualProducedUnits;
+                        const roiPct = totalBatchMatCost > 0 ? (totalBatchProfit / totalBatchMatCost * 100.0) : 0;
+
+                        const durations = calculateShardDurations(baseMats, outId, actualProducedUnits);
+
+                        // Max Total Time Filter
+                        if (cfg.maxTotalTime !== null && durations.totalHours > cfg.maxTotalTime) {
+                            continue;
+                        }
+
+                        out.push({
+                            outCode,
+                            outName: outShard.name,
+                            outRarity: outShard.rarity,
+                            outInternalId: outId,
+                            outVol,
+                            in1Name: s1.name,
+                            in2Name: s2.name,
+                            minYield,
+                            craftCycles,
+                            actualProducedUnits,
+                            totalFusions,
+                            fusionsBreakdownStr,
+                            totalBatchCost: totalBatchMatCost,
+                            totalGrossBatchRev,
+                            totalBatchTax,
+                            totalBatchProfit,
+                            unitCost,
+                            avgUnitSalePrice,
+                            unitProfit,
+                            pct: roiPct,
+                            maxExecutableCrafts,
+                            isOrderBookFullyAvailable: (maxExecutableCrafts >= actualProducedUnits),
+                            tree,
+                            baseMats: batchMatBreakdown,
+                            durations
+                        });
+                    }
+                }
+            }
+
+            const bestPerShard = {};
+            for (const r of out) {
+                const existing = bestPerShard[r.outCode];
+                if (!existing || (cfg.sortBy === 'percent' ? r.pct > existing.pct : r.totalBatchProfit > existing.totalBatchProfit)) {
+                    bestPerShard[r.outCode] = r;
+                }
+            }
+
+            const deduped = Object.values(bestPerShard);
+
+            if (cfg.sortBy === 'percent') {
+                deduped.sort((a, b) => b.pct - a.pct);
+            } else if (cfg.sortBy === 'time') {
+                deduped.sort((a, b) => a.durations.totalHours - b.durations.totalHours);
+            } else if (cfg.sortBy === 'fusions') {
+                deduped.sort((a, b) => a.totalFusions - b.totalFusions);
+            } else {
+                deduped.sort((a, b) => b.totalBatchProfit - a.totalBatchProfit);
+            }
+
+            allShardResults = deduped;
+            document.getElementById('sb-badge-shards').textContent = allShardResults.length;
+        }
+
+        function calculateShardDurations(baseMats, outInternalId, outQty) {
+            const isInsta = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+
+            if (isInsta && isInstaSell) {
+                return { buyHours: 0, sellHours: 0, totalHours: 0, buyStr: 'Instant', sellStr: 'Instant', totalStr: '< 5s' };
+            }
+
+            let maxBuyHours = 0;
+            if (!isInsta) {
+                for (const mat of Object.values(baseMats)) {
+                    const p = shardPrices[mat.internal_id];
+                    if (!p) continue;
+                    const queueDelay = p.buy_queue_depth / Math.max(1.0, p.hourly_instasell);
+                    const fillHours = (mat.total_qty / Math.max(0.5, p.hourly_instasell * 0.10)) + queueDelay;
+                    if (fillHours > maxBuyHours) maxBuyHours = fillHours;
+                }
+            }
+
+            let sellHours = 0;
+            if (!isInstaSell) {
+                const p = shardPrices[outInternalId];
+                if (p) {
+                    const queueDelay = p.sell_queue_depth / Math.max(1.0, p.hourly_instabuy);
+                    sellHours = (outQty / Math.max(0.5, p.hourly_instabuy * 0.10)) + queueDelay;
+                }
+            }
+
+            const totalHours = maxBuyHours + sellHours;
+            return {
+                buyHours: maxBuyHours,
+                sellHours: sellHours,
+                totalHours: totalHours,
+                buyStr: formatDuration(maxBuyHours),
+                sellStr: formatDuration(sellHours),
+                totalStr: formatDuration(totalHours)
+            };
+        }
+
+        /* ─── Enchanted Book Flipper Algorithms ───────────────────── */
+        function getBookCombinableLimit(enchantName, bzLevels) {
+            const rawKey = enchantName.replace(/^ultimate_/, '');
+            if (EXPLICIT_LIMITS[enchantName] !== undefined) return EXPLICIT_LIMITS[enchantName];
+            if (EXPLICIT_LIMITS[rawKey] !== undefined) return EXPLICIT_LIMITS[rawKey];
+
+            if (!enchantsData) return Math.max(...Object.keys(bzLevels).map(Number));
+            const max_xp = enchantsData.max_xp_table_levels || {};
+            const xp_cost = enchantsData.enchants_xp_cost || {};
+
+            if (max_xp[enchantName] !== undefined) return max_xp[enchantName];
+            if (max_xp[rawKey] !== undefined) return max_xp[rawKey];
+            if (enchantName === 'prosecute' && max_xp['PROSECUTE'] !== undefined) return max_xp['PROSECUTE'];
+
+            if (xp_cost[enchantName] && Array.isArray(xp_cost[enchantName])) {
+                return xp_cost[enchantName].length;
+            }
+            if (xp_cost[rawKey] && Array.isArray(xp_cost[rawKey])) {
+                return xp_cost[rawKey].length;
+            }
+            if (enchantName === 'prosecute' && xp_cost['PROSECUTE'] && Array.isArray(xp_cost['PROSECUTE'])) {
+                return xp_cost['PROSECUTE'].length;
+            }
+
+            if (enchantName.startsWith('turbo_')) return 5;
+
+            return Math.max(...Object.keys(bzLevels).map(Number));
+        }
+
+        function getBookBaseLevel(enchantName, bzLevels) {
+            const rawKey = enchantName.replace(/^ultimate_/, '');
+            if (EXPLICIT_BASE_LEVELS[enchantName] !== undefined) return EXPLICIT_BASE_LEVELS[enchantName];
+            if (EXPLICIT_BASE_LEVELS[rawKey] !== undefined) return EXPLICIT_BASE_LEVELS[rawKey];
+            return Math.min(...Object.keys(bzLevels).map(Number));
+        }
+
+        function formatEnchantName(raw) {
+            return raw.split('_').map(w => /^\d+$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+        }
+
+        function cleanItemName(productId) {
+            if (itemNames[productId]) return itemNames[productId];
+            const customNames = {
+                "BOOSTER_COOKIE": "Booster Cookie",
+                "RECOMBOBULATOR_3000": "Recombobulator 3000",
+                "STOCK_OF_STONKS": "Stock of Stonks",
+                "HOT_POTATO_BOOK": "Hot Potato Book",
+                "FUMING_POTATO_BOOK": "Fuming Potato Book",
+                "SUPER_COMPACTOR_3000": "Super Compactor 3000",
+            };
+            if (customNames[productId]) return customNames[productId];
+            return productId.split('_').map(w => /^\d+$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+        }
+
+        function getEnchantCategory(enchantKey) {
+            if (enchantKey.startsWith('ultimate_')) return 'ultimate';
+            if (enchantKey.startsWith('turbo_')) return 'turbo';
+            return 'regular';
+        }
+
+        function computeBookFlips() {
+            if (!Object.keys(bookPrices).length) return;
+            const isInstaBuy = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+            const userTargetQty = Math.max(1, parseInt(cfg.batchQty, 10) || 1);
+            const out = [];
+
+            for (const [enchantKey, levels] of Object.entries(bookPrices)) {
+                const lim = getBookCombinableLimit(enchantKey, levels);
+                const baseLvl = getBookBaseLevel(enchantKey, levels);
+                const sortedLvls = Object.keys(levels).map(Number).sort((a, b) => a - b);
+                const category = getEnchantCategory(enchantKey);
+                const displayName = formatEnchantName(enchantKey);
+
+                if (lim <= 1) continue;
+
+                const optCost = {};
+                const optTree = {};
+
+                for (const lvl of sortedLvls) {
+                    const pdata = levels[lvl];
+                    const directBuyCost = isInstaBuy ? pdata.sell_offer_p : pdata.buy_order_p;
+                    
+                    let bestCost = directBuyCost > 0 ? directBuyCost : Infinity;
+                    let bestTree = {
+                        type: isInstaBuy ? 'insta' : 'buy_order',
+                        enchant: enchantKey,
+                        name: displayName,
+                        level: lvl,
+                        unit_cost: directBuyCost,
+                        pid: pdata.pid,
+                        children: []
+                    };
+
+                    if (lvl > baseLvl && lvl <= lim && optCost[lvl - 1] !== undefined) {
+                        const combineCost = 2 * optCost[lvl - 1];
+                        if (combineCost < bestCost) {
+                            bestCost = combineCost;
+                            bestTree = {
+                                type: 'combine',
+                                enchant: enchantKey,
+                                name: displayName,
+                                level: lvl,
+                                unit_cost: combineCost,
+                                pid: pdata.pid,
+                                children: [optTree[lvl - 1], optTree[lvl - 1]]
+                            };
+                        }
+                    }
+
+                    if (bestCost < Infinity) {
+                        optCost[lvl] = bestCost;
+                        optTree[lvl] = bestTree;
+
+                        if (pdata.volume >= 20) {
+                            const rawSalePrice = isInstaSell ? pdata.buy_order_p : pdata.sell_offer_p;
+                            if (rawSalePrice > 0) {
+                                const baseBooks = {};
+                                const accCombines = { total: 0, steps: {} };
+                                
+                                calculateBookBatchTree(bestTree, userTargetQty, baseBooks, accCombines);
+
+                                if (accCombines.total > 0) {
+                                    let totalBatchCost = 0.0;
+                                    let maxExecutable = Infinity;
+
+                                    for (const [matLvl, matInfo] of Object.entries(baseBooks)) {
+                                        const pMat = levels[matLvl];
+                                        if (!pMat) continue;
+                                        const neededQty = matInfo.total_qty;
+                                        let unitPrice = pMat.sell_offer_p;
+                                        let filled = neededQty;
+
+                                        if (isInstaBuy) {
+                                            const buyRes = calculateWeightedInstaBuy(pMat.buy_summary, neededQty);
+                                            if (buyRes.filledQty > 0) {
+                                                unitPrice = buyRes.avgPrice;
+                                                filled = buyRes.filledQty;
+                                            }
+                                            const ratio = Math.max(1, neededQty / userTargetQty);
+                                            const supported = Math.floor(pMat.total_buy_avail / ratio);
+                                            if (supported < maxExecutable) maxExecutable = supported;
+                                        } else {
+                                            unitPrice = pMat.buy_order_p;
+                                        }
+
+                                        const costTotal = unitPrice * neededQty;
+                                        totalBatchCost += costTotal;
+                                        matInfo.avg_unit_price = unitPrice;
+                                        matInfo.total_cost = costTotal;
+                                        matInfo.filled_qty = filled;
+                                        matInfo.total_avail = pMat.total_buy_avail;
+                                    }
+
+                                    let avgSalePrice = pdata.sell_offer_p;
+                                    if (isInstaSell) {
+                                        const sellRes = calculateWeightedInstaSell(pdata.sell_summary, userTargetQty);
+                                        if (sellRes.filledQty > 0) avgSalePrice = sellRes.avgPrice;
+                                        if (pdata.total_sell_avail < maxExecutable) maxExecutable = pdata.total_sell_avail;
+                                    } else {
+                                        avgSalePrice = pdata.sell_offer_p;
+                                    }
+
+                                    if (maxExecutable === Infinity) maxExecutable = 999;
+
+                                    const totalGrossRev = avgSalePrice * userTargetQty;
+                                    const totalTax = totalGrossRev * BAZAAR_TAX;
+                                    const totalNetRev = totalGrossRev - totalTax;
+                                    const totalProfit = totalNetRev - totalBatchCost;
+
+                                    if (totalProfit > 0) {
+                                        const unitCost = totalBatchCost / userTargetQty;
+                                        const unitProfit = totalProfit / userTargetQty;
+                                        const roiPct = totalBatchCost > 0 ? (totalProfit / totalBatchCost * 100) : 0;
+
+                                        const durations = calculateBookDurations(baseBooks, pdata, userTargetQty);
+
+                                        // Max Total Time Filter
+                                        if (cfg.maxTotalTime !== null && durations.totalHours > cfg.maxTotalTime) {
+                                            continue;
+                                        }
+
+                                        const combineStepsList = Object.values(accCombines.steps);
+                                        const combineBreakdownStr = combineStepsList.length > 1
+                                            ? combineStepsList.map(st => `${st.count}x L${st.level}`).join(' + ')
+                                            : '';
+
+                                        out.push({
+                                            enchantKey,
+                                            name: displayName,
+                                            level: lvl,
+                                            category,
+                                            baseLevel: baseLvl,
+                                            combinableLimit: lim,
+                                            volume: pdata.volume,
+                                            totalBatchCost,
+                                            totalGrossRev,
+                                            totalTax,
+                                            totalProfit,
+                                            unitCost,
+                                            avgSalePrice,
+                                            unitProfit,
+                                            pct: roiPct,
+                                            totalCombines: accCombines.total,
+                                            combineBreakdownStr,
+                                            actualProducedUnits: userTargetQty,
+                                            maxExecutable,
+                                            isOrderBookFullyAvailable: (maxExecutable >= userTargetQty),
+                                            tree: bestTree,
+                                            baseMats: baseBooks,
+                                            durations
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (cfg.sortBy === 'percent') {
+                out.sort((a, b) => b.pct - a.pct);
+            } else if (cfg.sortBy === 'time') {
+                out.sort((a, b) => a.durations.totalHours - b.durations.totalHours);
+            } else if (cfg.sortBy === 'fusions') {
+                out.sort((a, b) => a.totalCombines - b.totalCombines);
+            } else {
+                out.sort((a, b) => b.totalProfit - a.totalProfit);
+            }
+
+            allBookResults = out;
+            document.getElementById('sb-badge-books').textContent = allBookResults.length;
+        }
+
+        function calculateBookBatchTree(node, neededUnits, baseBooks, accCombines) {
+            if (node.type !== 'combine') {
+                if (!baseBooks[node.level]) {
+                    baseBooks[node.level] = {
+                        level: node.level,
+                        name: `${node.name} ${node.level}`,
+                        total_qty: 0,
+                        unit_price: node.unit_cost
+                    };
+                }
+                baseBooks[node.level].total_qty += neededUnits;
+                return;
+            }
+
+            accCombines.total += neededUnits;
+            if (!accCombines.steps[node.level]) {
+                accCombines.steps[node.level] = { level: node.level, count: 0 };
+            }
+            accCombines.steps[node.level].count += neededUnits;
+
+            const child1 = node.children[0];
+            const child2 = node.children[1];
+            calculateBookBatchTree(child1, neededUnits, baseBooks, accCombines);
+            calculateBookBatchTree(child2, neededUnits, baseBooks, accCombines);
+        }
+
+        function calculateBookDurations(baseBooks, outProd, outQty) {
+            const isInsta = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+
+            if (isInsta && isInstaSell) {
+                return { buyHours: 0, sellHours: 0, totalHours: 0, buyStr: 'Instant', sellStr: 'Instant', totalStr: '< 5s' };
+            }
+
+            let maxBuyHours = 0;
+            if (!isInsta) {
+                for (const [lvl, mat] of Object.entries(baseBooks)) {
+                    const queueDelay = (outProd.buy_queue_depth || 0) / Math.max(1.0, outProd.hourly_instasell);
+                    const fillHours = (mat.total_qty / Math.max(0.5, outProd.hourly_instasell * 0.10)) + queueDelay;
+                    if (fillHours > maxBuyHours) maxBuyHours = fillHours;
+                }
+            }
+
+            let sellHours = 0;
+            if (!isInstaSell) {
+                const queueDelay = (outProd.sell_queue_depth || 0) / Math.max(1.0, outProd.hourly_instabuy);
+                sellHours = (outQty / Math.max(0.5, outProd.hourly_instabuy * 0.10)) + queueDelay;
+            }
+
+            const totalHours = maxBuyHours + sellHours;
+            return {
+                buyHours: maxBuyHours,
+                sellHours: sellHours,
+                totalHours: totalHours,
+                buyStr: formatDuration(maxBuyHours),
+                sellStr: formatDuration(sellHours),
+                totalStr: formatDuration(totalHours)
+            };
+        }
+
+        /* ─── Portfolio Optimizer (Exact Port of bazaar_flipper.py & bazaar_gui.py) ── */
+        function getItemLimit(productId) {
+            if (ITEM_LIMITS[productId]) return ITEM_LIMITS[productId];
+            if (productId.startsWith("PERFECT_") || productId.startsWith("FLAWLESS_")) return 128;
+            if (productId.startsWith("ENCHANTMENT_")) return 128;
+            return ITEM_LIMITS["DEFAULT"] || 71680;
+        }
+
+        function toggleAutoTime() {
+            autoTimeEnabled = !autoTimeEnabled;
+            const btn = document.getElementById('pf-btn-auto');
+            if (btn) {
+                btn.className = 'btn' + (autoTimeEnabled ? ' active b' : '');
+                btn.textContent = autoTimeEnabled ? '⏱️ Auto-Time: ON' : '⏱️ Auto-Time: OFF';
+            }
+        }
+
+        function toggleGoldilocks() {
+            goldilocksFilter = !goldilocksFilter;
+            const btn = document.getElementById('pf-btn-bot');
+            if (btn) {
+                btn.className = 'btn' + (goldilocksFilter ? ' active g' : '');
+                btn.textContent = goldilocksFilter ? '🛡️ Anti-Bot: ON' : '🛡️ Anti-Bot: OFF';
+            }
+        }
+
+        function runPortfolioOptimizer() {
+            computePortfolioFlips();
+            if (currentModule === 'portfolio') {
+                renderPortfolioResults();
+                setStatus(statusText());
+            }
+        }
+
+        function analyzeItemCandidate(productId, productData, params) {
+            const {
+                capital,
+                targetTurnoverHours,
+                comeBackInHours,
+                bazaarTax = 0.01125,
+                minSpreadPct = 1.5,
+                maxSpreadPct = 15.0,
+                strictVolume = false,
+                goldilocksFilter = false
+            } = params;
+
+            const quickStatus = productData.quick_status || {};
+            const sellSummary = productData.sell_summary || [];
+            const buySummary = productData.buy_summary || [];
+
+            if (!sellSummary.length || !buySummary.length) return null;
+
+            const buyOrderPrice = sellSummary[0].pricePerUnit || 0;
+            const sellOfferPrice = buySummary[0].pricePerUnit || 0;
+
+            if (buyOrderPrice <= 0 || sellOfferPrice <= buyOrderPrice) return null;
+
+            const buyMovingWeek = quickStatus.buyMovingWeek || 0;
+            const sellMovingWeek = quickStatus.sellMovingWeek || 0;
+            const movingWeek = buyMovingWeek + sellMovingWeek;
+
+            if (goldilocksFilter && movingWeek > 25000000) return null;
+
+            const spreadPct = ((sellOfferPrice - buyOrderPrice) / buyOrderPrice) * 100.0;
+            if (spreadPct < minSpreadPct || spreadPct > maxSpreadPct) return null;
+
+            const isExpensive = buyOrderPrice > 100000 || ITEM_LIMITS[productId] !== undefined || productId.startsWith("FLAWLESS_");
+            if (strictVolume) {
+                if (movingWeek < 3000000) return null;
+            } else {
+                if (isExpensive) {
+                    const weeklyCoinVolume = movingWeek * buyOrderPrice;
+                    if (movingWeek < 5000 && weeklyCoinVolume < 50000000) return null;
+                } else {
+                    if (movingWeek < 100000) return null;
+                }
+            }
+
+            const buyQueueDepth = sellSummary.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
+            const sellQueueDepth = buySummary.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
+
+            if (isExpensive) {
+                if (buyQueueDepth < 30) return null;
+            } else {
+                if (buyQueueDepth < 5000) return null;
+            }
+
+            const gameLimit = getItemLimit(productId);
+
+            const hourlyInstasell = sellMovingWeek > 0 ? (sellMovingWeek / 168.0) : (movingWeek * 0.5) / 168.0;
+            const hourlyInstabuy  = buyMovingWeek > 0 ? (buyMovingWeek / 168.0) : (movingWeek * 0.5) / 168.0;
+
+            if (hourlyInstasell <= 0 || hourlyInstabuy <= 0) return null;
+
+            const buyQueueDelay = buyQueueDepth / hourlyInstasell;
+            const sellQueueDelay = sellQueueDepth / hourlyInstabuy;
+            const queueDelayTotal = buyQueueDelay + sellQueueDelay;
+
+            const unitTimeH = (1.0 / (0.05 * hourlyInstasell)) + (1.0 / (0.05 * hourlyInstabuy));
+
+            if (comeBackInHours !== null && comeBackInHours > 0) {
+                const unitBuyTime = (1.0 / (0.05 * hourlyInstasell)) + buyQueueDelay;
+                if (unitBuyTime > comeBackInHours) return null;
+            }
+
+            const postTaxSell = sellOfferPrice * (1.0 - bazaarTax);
+            const postTaxProfitPerItem = postTaxSell - buyOrderPrice;
+
+            if (postTaxProfitPerItem <= 0) return null;
+
+            const availableTurnoverH = Math.max(0.1, targetTurnoverHours - queueDelayTotal);
+            const maxTurnoverQty = unitTimeH > 0 ? Math.floor(availableTurnoverH / unitTimeH) : 1;
+
+            let maxOrderSize;
+            if (comeBackInHours !== null && comeBackInHours > 0) {
+                const availableBuyH = Math.max(0.05, comeBackInHours - buyQueueDelay);
+                const maxBuyQty = Math.floor(availableBuyH * 0.05 * hourlyInstasell);
+                maxOrderSize = Math.max(1, Math.min(gameLimit, maxTurnoverQty, maxBuyQty));
+            } else {
+                maxOrderSize = Math.max(1, Math.min(gameLimit, maxTurnoverQty));
+            }
+
+            const baseBuyH = maxOrderSize / (0.05 * hourlyInstasell);
+            const baseSellH = maxOrderSize / (0.05 * hourlyInstabuy);
+            const effectiveFlipH = baseBuyH + baseSellH + queueDelayTotal;
+            const maxProfit = maxOrderSize * postTaxProfitPerItem;
+            const profitPerHour = effectiveFlipH > 0 ? (maxProfit / effectiveFlipH) : 0;
+            const roiPct = (postTaxProfitPerItem / buyOrderPrice) * 100.0;
+
+            return {
+                product_id: productId,
+                display_name: cleanItemName(productId),
+                buy_order_price: buyOrderPrice,
+                sell_offer_price: sellOfferPrice,
+                spread_pct: spreadPct,
+                post_tax_profit: postTaxProfitPerItem,
+                roi_pct: roiPct,
+                game_limit: gameLimit,
+                hourly_instasell: hourlyInstasell,
+                hourly_instabuy: hourlyInstabuy,
+                buy_queue_delay: buyQueueDelay,
+                sell_queue_delay: sellQueueDelay,
+                queue_delay_total: queueDelayTotal,
+                unit_time_h: unitTimeH,
+                max_order_size: maxOrderSize,
+                max_profit: maxProfit,
+                profit_per_hour: profitPerHour,
+                buy_queue_depth: buyQueueDepth,
+                sell_queue_depth: sellQueueDepth
+            };
+        }
+
+        function evaluateSlotCount(selectedCandidates, capital, optGoal) {
+            const allocations = {};
+            for (const c of selectedCandidates) allocations[c.product_id] = 1;
+
+            let currentSpent = selectedCandidates.reduce((acc, c) => acc + c.buy_order_price, 0);
+            if (currentSpent > capital) {
+                return { portfolio: [], total_spent: currentSpent, combined_profit_hr: 0, batch_profit: 0, avg_turnover_hours: 0, slots_used: 0 };
+            }
+
+            if (optGoal === 'batch') {
+                const sortedByRoi = [...selectedCandidates].sort((a, b) => b.roi_pct - a.roi_pct);
+                for (const c of sortedByRoi) {
+                    const pid = c.product_id;
+                    const unitPrice = c.buy_order_price;
+                    const remainingCap = capital - currentSpent;
+                    if (remainingCap <= 0) break;
+
+                    const canAddQty = c.max_order_size - allocations[pid];
+                    if (canAddQty > 0) {
+                        const maxAffordable = Math.floor(remainingCap / unitPrice);
+                        const addQty = Math.min(canAddQty, maxAffordable);
+                        allocations[pid] += addQty;
+                        currentSpent += addQty * unitPrice;
+                    }
+                }
+            } else {
+                const stepCapital = Math.max(50000.0, capital / 400.0);
+                while (currentSpent + stepCapital <= capital) {
+                    let bestCand = null;
+                    let bestMarginalGain = -1.0;
+
+                    for (const c of selectedCandidates) {
+                        const pid = c.product_id;
+                        const currQty = allocations[pid];
+                        const unitPrice = c.buy_order_price;
+                        let addQty = Math.max(1, Math.floor(stepCapital / unitPrice));
+
+                        let newQty = currQty + addQty;
+                        if (newQty > c.max_order_size) {
+                            addQty = c.max_order_size - currQty;
+                            if (addQty <= 0) continue;
+                            newQty = c.max_order_size;
+                        }
+
+                        const currTime = c.queue_delay_total + (currQty * c.unit_time_h);
+                        const currProfHr = currTime > 0 ? (currQty * c.post_tax_profit) / currTime : 0;
+                        const newTime = c.queue_delay_total + (newQty * c.unit_time_h);
+                        const newProfHr = newTime > 0 ? (newQty * c.post_tax_profit) / newTime : 0;
+
+                        const costAdded = addQty * unitPrice;
+                        const marginalGain = (newProfHr - currProfHr) / costAdded;
+
+                        if (marginalGain > bestMarginalGain) {
+                            bestMarginalGain = marginalGain;
+                            bestCand = { cand: c, addQty };
+                        }
+                    }
+
+                    if (!bestCand) break;
+
+                    allocations[bestCand.cand.product_id] += bestCand.addQty;
+                    currentSpent += bestCand.addQty * bestCand.cand.buy_order_price;
+                }
+            }
+
+            const rawPortfolio = [];
+            for (const c of selectedCandidates) {
+                const pid = c.product_id;
+                const qty = allocations[pid];
+                const cost = qty * c.buy_order_price;
+                const totalProfit = qty * c.post_tax_profit;
+                const buyH = (qty / (0.05 * c.hourly_instasell)) + c.buy_queue_delay;
+                const sellH = (qty / (0.05 * c.hourly_instabuy)) + c.sell_queue_delay;
+                const totalH = buyH + sellH;
+                const profHr = totalH > 0 ? totalProfit / totalH : 0;
+
+                rawPortfolio.push({
+                    product_id: pid,
+                    display_name: c.display_name,
+                    buy_order_price: c.buy_order_price,
+                    sell_offer_price: c.sell_offer_price,
+                    spread_pct: c.spread_pct,
+                    order_size: qty,
+                    cost: cost,
+                    total_profit: totalProfit,
+                    profit_per_hour: profHr,
+                    roi_pct: c.roi_pct,
+                    buy_hours: buyH,
+                    sell_hours: sellH,
+                    total_hours: totalH,
+                    buy_queue_depth: c.buy_queue_depth,
+                    sell_queue_depth: c.sell_queue_depth
+                });
+            }
+
+            let portfolio = rawPortfolio.filter(x => !(x.order_size <= 1 && (x.cost / capital) < 0.005));
+            if (!portfolio.length) portfolio = rawPortfolio;
+
+            portfolio.sort((a, b) => optGoal === 'batch' ? (b.total_profit - a.total_profit) : (b.profit_per_hour - a.profit_per_hour));
+            const totalSpent = portfolio.reduce((acc, x) => acc + x.cost, 0);
+            const combinedProfitHr = portfolio.reduce((acc, x) => acc + x.profit_per_hour, 0);
+            const batchProfit = portfolio.reduce((acc, x) => acc + x.total_profit, 0);
+            const avgTurnoverH = portfolio.length > 0 ? portfolio.reduce((acc, x) => acc + x.total_hours, 0) / portfolio.length : 0;
+
+            return {
+                portfolio,
+                total_spent: totalSpent,
+                combined_profit_hr: combinedProfitHr,
+                batch_profit: batchProfit,
+                avg_turnover_hours: avgTurnoverH,
+                slots_used: portfolio.length
+            };
+        }
+
+        function optimizePortfolioInternal(params) {
+            const { capital, maxSlots, targetTurnoverHours, comeBackInHours, optGoal, goldilocksFilter, exactSlots } = params;
+            const candidates = [];
+
+            for (const [pid, pdata] of Object.entries(productsData)) {
+                const analysis = analyzeItemCandidate(pid, pdata, {
+                    capital,
+                    targetTurnoverHours,
+                    comeBackInHours,
+                    bazaarTax: BAZAAR_TAX,
+                    minSpreadPct: 1.5,
+                    maxSpreadPct: 15.0,
+                    strictVolume: false,
+                    goldilocksFilter
+                });
+                if (analysis) candidates.push(analysis);
+            }
+
+            if (!candidates.length) {
+                return { portfolio: [], total_spent: 0, combined_profit_hr: 0, batch_profit: 0, slots_used: 0, max_slots: maxSlots, optimization_goal: optGoal, come_back_in_hours: comeBackInHours };
+            }
+
+            if (exactSlots) {
+                if (optGoal === 'batch') candidates.sort((a, b) => b.max_profit - a.max_profit);
+                else candidates.sort((a, b) => b.profit_per_hour - a.profit_per_hour);
+
+                const selectedCandidates = candidates.slice(0, Math.min(candidates.length, maxSlots));
+                const res = evaluateSlotCount(selectedCandidates, capital, optGoal);
+                res.max_slots = maxSlots;
+                res.optimization_goal = optGoal;
+                res.come_back_in_hours = comeBackInHours;
+                return res;
+            }
+
+            // Beam Search across slot counts 1 to maxSlots
+            candidates.sort((a, b) => b.roi_pct - a.roi_pct);
+            const topRoi = candidates.slice(0, 30);
+            candidates.sort((a, b) => b.max_profit - a.max_profit);
+            const topBatch = candidates.slice(0, 30);
+            candidates.sort((a, b) => b.profit_per_hour - a.profit_per_hour);
+            const topVelocity = candidates.slice(0, 30);
+
+            const uniqueCandsMap = {};
+            for (const c of [...topRoi, ...topBatch, ...topVelocity]) uniqueCandsMap[c.product_id] = c;
+            const searchCandidates = Object.values(uniqueCandsMap);
+            searchCandidates.sort((a, b) => a.product_id.localeCompare(b.product_id));
+
+            const candById = {};
+            for (const c of searchCandidates) candById[c.product_id] = c;
+
+            const BEAM_WIDTH = 20;
+            let beams = [[]];
+
+            let bestOverallScore = -1.0;
+            let bestOverallResult = null;
+            const maxK = Math.min(searchCandidates.length, maxSlots);
+            const evaluated = new Set();
+
+            for (let k = 1; k <= maxK; k++) {
+                const nextBeams = [];
+                for (const currentBeam of beams) {
+                    for (const cand of searchCandidates) {
+                        const pid = cand.product_id;
+                        if (currentBeam.includes(pid)) continue;
+
+                        const newCombo = [...currentBeam, pid].sort();
+                        const key = newCombo.join(',');
+                        if (evaluated.has(key)) continue;
+                        evaluated.add(key);
+
+                        const comboCands = newCombo.map(p => candById[p]);
+                        const res = evaluateSlotCount(comboCands, capital, optGoal);
+                        const score = (optGoal === 'batch') ? res.batch_profit : res.combined_profit_hr;
+
+                        if (score > bestOverallScore) {
+                            bestOverallScore = score;
+                            bestOverallResult = res;
+                        }
+
+                        nextBeams.push({ score, combo: newCombo });
+                    }
+                }
+
+                nextBeams.sort((a, b) => b.score - a.score);
+                beams = nextBeams.slice(0, BEAM_WIDTH).map(x => x.combo);
+            }
+
+            if (!bestOverallResult) {
+                bestOverallResult = evaluateSlotCount(candidates.slice(0, maxK), capital, optGoal);
+            }
+
+            bestOverallResult.max_slots = maxSlots;
+            bestOverallResult.optimization_goal = optGoal;
+            bestOverallResult.come_back_in_hours = comeBackInHours;
+            return bestOverallResult;
+        }
+
+        function findOptimalTimeLimit(capital, maxSlots, maxHours, goldilocksFilter) {
+            let bestResult = null;
+            let bestScore = -1.0;
+
+            const steps = Math.max(1, Math.floor(maxHours * 2));
+            for (let step = 1; step <= steps; step++) {
+                const testH = step / 2.0;
+                const res = optimizePortfolioInternal({
+                    capital,
+                    maxSlots,
+                    targetTurnoverHours: testH,
+                    comeBackInHours: testH,
+                    optGoal: 'velocity',
+                    goldilocksFilter,
+                    exactSlots: true
+                });
+
+                const score = res.combined_profit_hr || 0;
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestResult = res;
+                }
+            }
+
+            const bestCbHours = bestResult ? bestResult.come_back_in_hours : maxHours;
+            const optGoal = (bestCbHours >= 4.0) ? 'batch' : 'velocity';
+
+            return optimizePortfolioInternal({
+                capital,
+                maxSlots,
+                targetTurnoverHours: bestCbHours,
+                comeBackInHours: bestCbHours,
+                optGoal,
+                goldilocksFilter,
+                exactSlots: false
+            });
+        }
+
+        function computePortfolioFlips() {
+            if (!Object.keys(productsData).length) return;
+            const capital = parseNumberInput(document.getElementById('pf-capital')?.value || '220m');
+            const maxSlots = Math.max(1, parseInt(document.getElementById('pf-slots')?.value || '12', 10));
+            const cbHours = parseTimeInput(document.getElementById('pf-time')?.value || '5h');
+
+            let results;
+            if (autoTimeEnabled) {
+                const maxLimit = cbHours !== null ? cbHours : 12.0;
+                results = findOptimalTimeLimit(capital, maxSlots, maxLimit, goldilocksFilter);
+            } else {
+                const targetTurnover = (cbHours !== null && cbHours > 0) ? cbHours : 1.5;
+                const optGoal = (targetTurnover >= 4.0) ? 'batch' : 'velocity';
+                results = optimizePortfolioInternal({
+                    capital,
+                    maxSlots,
+                    targetTurnoverHours: targetTurnover,
+                    comeBackInHours: cbHours,
+                    optGoal,
+                    goldilocksFilter,
+                    exactSlots: false
+                });
+            }
+
+            allPortfolioResults = results.portfolio || [];
+            document.getElementById('sb-badge-portfolio').textContent = allPortfolioResults.length;
+
+            const totalSpent = results.total_spent || 0;
+            const pctAlloc = capital > 0 ? (totalSpent / capital * 100) : 0;
+            const maxBuyH = allPortfolioResults.length > 0 ? Math.max(...allPortfolioResults.map(x => x.buy_hours)) : 0;
+
+            portfolioSummaryData = {
+                capital,
+                totalSpent,
+                pctAlloc,
+                batchProfit: results.batch_profit || 0,
+                hourlyProfit: results.combined_profit_hr || 0,
+                maxBuyStr: formatDuration(maxBuyH),
+                slotsUsed: allPortfolioResults.length,
+                maxSlots
+            };
+
+            updatePortfolioSummaryUI();
+        }
+
+        function updatePortfolioSummaryUI() {
+            document.getElementById('pf-stat-spent').textContent = `${formatCoins(portfolioSummaryData.totalSpent || 0)} coins (${(portfolioSummaryData.pctAlloc || 0).toFixed(1)}%)`;
+            document.getElementById('pf-stat-profit').textContent = `+${formatCoins(portfolioSummaryData.batchProfit || 0)} coins`;
+            document.getElementById('pf-stat-hourly').textContent = `+${formatCoins(portfolioSummaryData.hourlyProfit || 0)} coins/hr`;
+            document.getElementById('pf-stat-time').textContent = `${portfolioSummaryData.maxBuyStr || '~0 mins'}`;
+        }
+
+        /* ─── Durations Calculation Helper for Crafts & Essence ──────── */
+        function calculateGenericDurations(materialsMap, outProd, outQty) {
+            const isInsta = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+
+            if (isInsta && isInstaSell) {
+                return { buyHours: 0, sellHours: 0, totalHours: 0, buyStr: 'Instant', sellStr: 'Instant', totalStr: '< 5s' };
+            }
+
+            let maxBuyHours = 0;
+            if (!isInsta) {
+                for (const mat of Object.values(materialsMap)) {
+                    const p = productsData[mat.item_id];
+                    if (!p) continue;
+                    const po = parseOrderBook(p);
+                    const queueDelay = po.buy_queue_depth / Math.max(1.0, po.hourly_instasell);
+                    const fillHours = (mat.qty / Math.max(0.5, po.hourly_instasell * 0.10)) + queueDelay;
+                    if (fillHours > maxBuyHours) maxBuyHours = fillHours;
+                }
+            }
+
+            let sellHours = 0;
+            if (!isInstaSell && outProd) {
+                const po = parseOrderBook(outProd);
+                const queueDelay = po.sell_queue_depth / Math.max(1.0, po.hourly_instabuy);
+                sellHours = (outQty / Math.max(0.5, po.hourly_instabuy * 0.10)) + queueDelay;
+            }
+
+            const totalHours = maxBuyHours + sellHours;
+            return {
+                buyHours: maxBuyHours,
+                sellHours: sellHours,
+                totalHours: totalHours,
+                buyStr: formatDuration(maxBuyHours),
+                sellStr: formatDuration(sellHours),
+                totalStr: formatDuration(totalHours)
+            };
+        }
+
+        /* ─── Craft Flipper (craft-recipes.json, see scripts/sync-data.mjs) ── */
+        function computeCraftFlips() {
+            if (!Object.keys(productsData).length || !craftRecipesData) return;
+            const userTargetQty = Math.max(1, parseInt(cfg.batchQty, 10) || 1);
+            const isInstaBuy = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+            const out = [];
+
+            for (const [itemId, rec] of Object.entries(craftRecipesData)) {
+                const prod = productsData[itemId];
+                if (!prod) continue;
+
+                // Player profile recipe unlock filter check
+                if (!isRecipeUnlocked(rec)) continue;
+
+                const mats = rec.materials;
+                if (!mats || !Object.keys(mats).length) continue;
+
+                // Verify all materials exist in Bazaar
+                const allMatsInBz = Object.keys(mats).every(m => productsData[m]);
+                if (!allMatsInBz) continue;
+
+                const pOut = parseOrderBook(prod);
+                if (pOut.volume < 20) continue;
+
+                const outputPerCraft = rec.count || 1;
+                const totalCraftsNeeded = Math.ceil(userTargetQty / outputPerCraft);
+                const actualProducedUnits = totalCraftsNeeded * outputPerCraft;
+
+                let totalMatCost = 0.0;
+                let maxExecutable = Infinity;
+                const matBreakdown = {};
+
+                for (const [matId, perCraftQty] of Object.entries(mats)) {
+                    const matProd = productsData[matId];
+                    const pMat = parseOrderBook(matProd);
+                    const totalNeeded = perCraftQty * totalCraftsNeeded;
+
+                    let unitPrice = pMat.sell_offer_p;
+                    let filled = totalNeeded;
+
+                    if (isInstaBuy) {
+                        const buyRes = calculateWeightedInstaBuy(pMat.buy_summary, totalNeeded);
+                        if (buyRes.filledQty > 0) unitPrice = buyRes.avgPrice;
+                        const supported = Math.floor(pMat.total_buy_avail / perCraftQty);
+                        if (supported < maxExecutable) maxExecutable = supported;
+                    } else {
+                        unitPrice = pMat.buy_order_p;
+                    }
+
+                    const cost = unitPrice * totalNeeded;
+                    totalMatCost += cost;
+                    matBreakdown[matId] = {
+                        item_id: matId,
+                        name: cleanItemName(matId),
+                        qty: totalNeeded,
+                        per_craft_qty: perCraftQty,
+                        unit_price: unitPrice,
+                        total_cost: cost
+                    };
+                }
+
+                let salePrice = pOut.sell_offer_p;
+                if (isInstaSell) {
+                    const sellRes = calculateWeightedInstaSell(pOut.sell_summary, actualProducedUnits);
+                    if (sellRes.filledQty > 0) salePrice = sellRes.avgPrice;
+                    if (pOut.total_sell_avail < maxExecutable) maxExecutable = pOut.total_sell_avail;
+                } else {
+                    salePrice = pOut.sell_offer_p;
+                }
+
+                if (maxExecutable === Infinity) maxExecutable = 999;
+
+                const totalGrossRev = salePrice * actualProducedUnits;
+                const totalTax = totalGrossRev * BAZAAR_TAX;
+                const totalNetRev = totalGrossRev - totalTax;
+                const totalProfit = totalNetRev - totalMatCost;
+
+                if (totalProfit > 0) {
+                    const unitCost = totalMatCost / actualProducedUnits;
+                    const unitProfit = totalProfit / actualProducedUnits;
+                    const roiPct = totalMatCost > 0 ? (totalProfit / totalMatCost * 100) : 0;
+                    const tier = (rec.tier || 'COMMON').toLowerCase();
+
+                    const durations = calculateGenericDurations(matBreakdown, prod, actualProducedUnits);
+
+                    // Max Total Time Filter
+                    if (cfg.maxTotalTime !== null && durations.totalHours > cfg.maxTotalTime) {
+                        continue;
+                    }
+
+                    out.push({
+                        itemId,
+                        name: rec.name || cleanItemName(itemId),
+                        tier,
+                        outputPerCraft,
+                        totalCraftsNeeded,
+                        materials: matBreakdown,
+                        totalBatchCost: totalMatCost,
+                        totalGrossRev,
+                        totalTax,
+                        totalProfit,
+                        unitCost,
+                        salePrice,
+                        unitProfit,
+                        pct: roiPct,
+                        actualProducedUnits,
+                        maxExecutable,
+                        isOrderBookFullyAvailable: (maxExecutable >= actualProducedUnits),
+                        volume: pOut.volume,
+                        durations,
+                        requirement: rec.requirement
+                    });
+                }
+            }
+
+            if (cfg.sortBy === 'percent') {
+                out.sort((a, b) => b.pct - a.pct);
+            } else if (cfg.sortBy === 'time') {
+                out.sort((a, b) => a.durations.totalHours - b.durations.totalHours);
+            } else {
+                out.sort((a, b) => b.totalProfit - a.totalProfit);
+            }
+
+            allCraftResults = out;
+            document.getElementById('sb-badge-crafts').textContent = allCraftResults.length;
+        }
+
+        /* ─── Essence Flipper (essence_flipper.py) ─────────────────── */
+        function computeEssenceFlips() {
+            if (!Object.keys(productsData).length) return;
+            const userTargetQty = Math.max(1, parseInt(cfg.batchQty, 10) || 1);
+            const isInstaBuy = (cfg.inputMode === 'instabuy');
+            const isInstaSell = (cfg.outputMode === 'instasell');
+            const out = [];
+            const categories = new Set();
+
+            for (const [itemId, meta] of Object.entries(essenceRecipes)) {
+                const prod = productsData[itemId];
+                if (!prod) continue;
+
+                const mats = meta.materials;
+                // A material with no Bazaar price would count as free and fake the profit
+                if (!Object.keys(mats).every(m => productsData[m])) continue;
+                categories.add(meta.category);
+
+                const pOut = parseOrderBook(prod);
+                const outputPerPurchase = meta.count || 1;
+                const totalPurchases = Math.ceil(userTargetQty / outputPerPurchase);
+                const actualProducedUnits = totalPurchases * outputPerPurchase;
+
+                let totalMatCost = 0.0;
+                let maxExecutable = Infinity;
+                const matBreakdown = {};
+
+                for (const [matId, qtyPerCraft] of Object.entries(mats)) {
+                    const matProd = productsData[matId];
+                    const pMat = parseOrderBook(matProd);
+                    const totalNeeded = qtyPerCraft * totalPurchases;
+
+                    let unitPrice = pMat.sell_offer_p;
+                    if (isInstaBuy) {
+                        const buyRes = calculateWeightedInstaBuy(pMat.buy_summary, totalNeeded);
+                        if (buyRes.filledQty > 0) unitPrice = buyRes.avgPrice;
+                        const supported = Math.floor(pMat.total_buy_avail / qtyPerCraft);
+                        if (supported < maxExecutable) maxExecutable = supported;
+                    } else {
+                        unitPrice = pMat.buy_order_p;
+                    }
+
+                    const cost = unitPrice * totalNeeded;
+                    totalMatCost += cost;
+                    matBreakdown[matId] = {
+                        item_id: matId,
+                        name: cleanItemName(matId),
+                        qty: totalNeeded,
+                        per_craft_qty: qtyPerCraft,
+                        unit_price: unitPrice,
+                        total_cost: cost
+                    };
+                }
+
+                let salePrice = pOut.sell_offer_p;
+                if (isInstaSell) {
+                    const sellRes = calculateWeightedInstaSell(pOut.sell_summary, actualProducedUnits);
+                    if (sellRes.filledQty > 0) salePrice = sellRes.avgPrice;
+                    if (pOut.total_sell_avail < maxExecutable) maxExecutable = pOut.total_sell_avail;
+                } else {
+                    salePrice = pOut.sell_offer_p;
+                }
+
+                if (maxExecutable === Infinity) maxExecutable = 999;
+
+                const totalGrossRev = salePrice * actualProducedUnits;
+                const totalTax = totalGrossRev * BAZAAR_TAX;
+                const totalNetRev = totalGrossRev - totalTax;
+                const totalProfit = totalNetRev - totalMatCost;
+
+                if (totalProfit > 0) {
+                    const unitCost = totalMatCost / actualProducedUnits;
+                    const unitProfit = totalProfit / actualProducedUnits;
+                    const roiPct = totalMatCost > 0 ? (totalProfit / totalMatCost * 100) : 0;
+
+                    const durations = calculateGenericDurations(matBreakdown, prod, actualProducedUnits);
+
+                    // Max Total Time Filter
+                    if (cfg.maxTotalTime !== null && durations.totalHours > cfg.maxTotalTime) {
+                        continue;
+                    }
+
+                    out.push({
+                        itemId,
+                        name: meta.name,
+                        category: meta.category,
+                        shop: meta.shop,
+                        materials: matBreakdown,
+                        totalBatchCost: totalMatCost,
+                        totalGrossRev,
+                        totalTax,
+                        totalProfit,
+                        unitCost,
+                        salePrice,
+                        unitProfit,
+                        pct: roiPct,
+                        actualProducedUnits,
+                        maxExecutable,
+                        isOrderBookFullyAvailable: (maxExecutable >= actualProducedUnits),
+                        volume: pOut.volume,
+                        durations
+                    });
+                }
+            }
+
+            renderEssenceFilters(categories);
+
+            if (cfg.sortBy === 'percent') {
+                out.sort((a, b) => b.pct - a.pct);
+            } else if (cfg.sortBy === 'time') {
+                out.sort((a, b) => a.durations.totalHours - b.durations.totalHours);
+            } else {
+                out.sort((a, b) => b.totalProfit - a.totalProfit);
+            }
+
+            allEssenceResults = out;
+            document.getElementById('sb-badge-essence').textContent = allEssenceResults.length;
+        }
+
+        // One button per essence type that currently has something sellable on the Bazaar
+        function renderEssenceFilters(categories) {
+            const group = document.getElementById('essence-filter-btns');
+            group.innerHTML = '';
+            for (const category of ['all', ...[...categories].sort()]) {
+                const btn = document.createElement('button');
+                btn.className = 'btn' + (activeFilterCategory === category ? ' active' : '');
+                btn.textContent = category === 'all' ? 'All' : category.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                btn.onclick = () => setFilterCategory(category, btn);
+                group.appendChild(btn);
+            }
+        }
+
+        /* ─── Rendering Dispatcher ────────────────────────────────── */
+        function renderCurrentModule() {
+            if (currentModule === 'shards') renderShardResults();
+            else if (currentModule === 'books') renderBookResults();
+            else if (currentModule === 'portfolio') renderPortfolioResults();
+            else if (currentModule === 'crafts') renderCraftResults();
+            else if (currentModule === 'essence') renderEssenceResults();
+        }
+
+        function renderShardResults() {
+            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('area');
+
+            if (!allShardResults.length && Object.keys(shardPrices).length) {
+                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable shard fusions found matching filters / time limits.</div>`;
+                return;
+            }
+            if (!allShardResults.length) return;
+
+            let list = allShardResults;
+            if (activeFilterCategory !== 'all') list = list.filter(r => r.outRarity.toLowerCase() === activeFilterCategory);
+            if (filter) list = list.filter(r => r.outName.toLowerCase().includes(filter));
+
+            const shown = list.slice(0, cfg.topN);
+            if (!shown.length) { area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No results matching "${esc(filter)}"</div>`; return; }
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            shown.forEach((r, i) => grid.appendChild(makeShardCard(r, i + 1)));
+            area.innerHTML = '';
+            area.appendChild(grid);
+        }
+
+        function makeShardCard(r, rank) {
+            const el = document.createElement('div');
+            el.className = 'card';
+            const rar = r.outRarity.toLowerCase();
+            const rarLbl = rar.slice(0, 3).toUpperCase();
+            const treeHtml = renderShardTreeHtml(r.tree, true);
+
+            const baseListStr = Object.values(r.baseMats)
+                .map(m => `<img src="./shardIcons/${m.code}.png" class="shard-icon" onerror="this.style.display='none'" /> <b>${Math.round(m.total_qty).toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.avg_unit_price)})`)
+                .join(' &nbsp;|&nbsp; ');
+
+            let obBadgeHtml = '';
+            if (cfg.inputMode === 'instabuy' && cfg.outputMode === 'instasell') {
+                obBadgeHtml = r.isOrderBookFullyAvailable 
+                    ? `<div class="ob-badge ok"><span>[OK] ORDER BOOK: <b>${r.actualProducedUnits}/${r.actualProducedUnits} READY</b></span><span style="opacity:0.75">MAX: ${r.maxExecutableCrafts}</span></div>`
+                    : `<div class="ob-badge warn"><span>[!] PARTIAL DEPTH: <b>${r.maxExecutableCrafts}/${r.actualProducedUnits} READY</b></span></div>`;
+            }
+
+            el.innerHTML = `
+                <div class="card-header">
+                    <span class="rank-num">#${rank}</span>
+                    <img src="./shardIcons/${r.outCode}.png" class="shard-icon" onerror="this.style.display='none'" />
+                    <span class="rar-tag ${rar}">${rarLbl}</span>
+                    <span class="shard-name ${rar}">${esc(r.outName)}</span>
+                    <span class="vol-stat">vol: ${fmt(r.outVol)}/wk</span>
+                </div>
+                ${obBadgeHtml}
+                <div class="metrics-block">
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim);font-weight:700">BATCH [ ${r.actualProducedUnits}x UNITS // ⚡ ${r.totalFusions} FUSIONS ]</span>
+                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
+                    </div>
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossBatchRev)}</span>
+                        <span class="mb-profit">+${fmt(r.totalBatchProfit)}</span>
+                    </div>
+                    ${r.fusionsBreakdownStr ? `<div style="font-size:10px;color:var(--text-dim);margin-top:1px">↳ ${esc(r.fusionsBreakdownStr)}</div>` : ''}
+                </div>
+                <div class="timers-block">
+                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
+                </div>
+                <div class="tree-block">
+                    <div class="tree-title"><span>[ CRAFT TREE // 1 CYCLE ]</span><span>MIN YIELD: ${r.minYield}x</span></div>
+                    <div>${treeHtml}</div>
+                </div>
+                <div class="mats-list"><span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[RAW INGREDIENTS TO BUY]:</span>${baseListStr}</div>
+                <div class="unit-bar"><span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.avgUnitSalePrice)}</b></span><span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span></div>
+            `;
+            return el;
+        }
+
+        function renderShardTreeHtml(node, isRoot = false) {
+            const rar = (node.rarity || 'common').toLowerCase();
+            const tagClass = (node.type === 'fuse') ? 'tag-fuse' : (node.type === 'buy_order' ? 'tag-buy' : 'tag-insta');
+            const tagText = (node.type === 'fuse') ? '[FUSE]' : (node.type === 'buy_order' ? '[BUY]' : '[INSTA]');
+            const qtyStr = isRoot ? '' : `<span style="color:var(--text-dim);font-weight:700">${Math.round(node.req_qty || 1)}x</span>`;
+
+            let html = `
+                <div class="tree-node ${isRoot ? 'root' : ''}">
+                    <div class="tree-row">
+                        ${qtyStr}
+                        <img src="./shardIcons/${node.code}.png" class="shard-icon" onerror="this.style.display='none'" />
+                        <span class="shard-name ${rar}" style="font-size:11.5px">${esc(node.name)}</span>
+                        <span class="${tagClass}">${tagText}</span>
+                        ${node.type !== 'fuse' ? `<span style="color:var(--text-dim);font-size:10px">@ ${fmt(node.unit_price)}</span>` : ''}
+                    </div>
+            `;
+            if (node.children && node.children.length > 0) {
+                for (const child of node.children) html += renderShardTreeHtml(child, false);
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        function renderBookResults() {
+            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('area');
+
+            if (!allBookResults.length && Object.keys(bookPrices).length) {
+                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable book combine flips found matching filters / time limits.</div>`;
+                return;
+            }
+            if (!allBookResults.length) return;
+
+            let list = allBookResults;
+            if (activeFilterCategory !== 'all') list = list.filter(r => r.category === activeFilterCategory);
+            if (filter) list = list.filter(r => r.name.toLowerCase().includes(filter) || r.enchantKey.toLowerCase().includes(filter));
+
+            const shown = list.slice(0, cfg.topN);
+            if (!shown.length) { area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No book results matching "${esc(filter)}"</div>`; return; }
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            shown.forEach((r, i) => grid.appendChild(makeBookCard(r, i + 1)));
+            area.innerHTML = '';
+            area.appendChild(grid);
+        }
+
+        function makeBookCard(r, rank) {
+            const el = document.createElement('div');
+            el.className = 'card';
+            const cat = r.category;
+            const treeHtml = renderBookTreeHtml(r.tree, true);
+
+            const baseListStr = Object.values(r.baseMats)
+                .map(m => `<b>${Math.round(m.total_qty).toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.avg_unit_price)})`)
+                .join(' &nbsp;|&nbsp; ');
+
+            let obBadgeHtml = '';
+            if (cfg.inputMode === 'instabuy' && cfg.outputMode === 'instasell') {
+                obBadgeHtml = r.isOrderBookFullyAvailable 
+                    ? `<div class="ob-badge ok"><span>[OK] ORDER BOOK: <b>${r.actualProducedUnits}/${r.actualProducedUnits} READY</b></span><span style="opacity:0.75">MAX: ${r.maxExecutable}</span></div>`
+                    : `<div class="ob-badge warn"><span>[!] PARTIAL DEPTH: <b>${r.maxExecutable}/${r.actualProducedUnits} READY</b></span></div>`;
+            }
+
+            el.innerHTML = `
+                <div class="card-header">
+                    <span class="rank-num">#${rank}</span>
+                    <span class="mod-icon">📖</span>
+                    <span class="rar-tag ${cat}">${cat.toUpperCase()}</span>
+                    <span class="shard-name ${cat}">${esc(r.name)} ${r.level}</span>
+                    <span class="vol-stat">vol: ${fmt(r.volume)}/wk</span>
+                </div>
+                ${obBadgeHtml}
+                <div class="metrics-block">
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim);font-weight:700">BATCH [ ${r.actualProducedUnits}x UNITS // ⚡ ${r.totalCombines} COMBINES ]</span>
+                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
+                    </div>
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossRev)}</span>
+                        <span class="mb-profit">+${fmt(r.totalProfit)}</span>
+                    </div>
+                    ${r.combineBreakdownStr ? `<div style="font-size:10px;color:var(--text-dim);margin-top:1px">↳ ${esc(r.combineBreakdownStr)}</div>` : ''}
+                </div>
+                <div class="timers-block">
+                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
+                </div>
+                <div class="tree-block">
+                    <div class="tree-title"><span>[ COMBINE TREE // 1 UNIT ]</span><span>BASE: L${r.baseLevel} | LIMIT: L${r.combinableLimit}</span></div>
+                    <div>${treeHtml}</div>
+                </div>
+                <div class="mats-list"><span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[RAW BOOKS TO BUY]:</span>${baseListStr}</div>
+                <div class="unit-bar"><span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.avgSalePrice)}</b></span><span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span></div>
+            `;
+            return el;
+        }
+
+        function renderBookTreeHtml(node, isRoot = false) {
+            const tagClass = (node.type === 'combine') ? 'tag-combine' : (node.type === 'buy_order' ? 'tag-buy' : 'tag-insta');
+            const tagText = (node.type === 'combine') ? '[COMBINE]' : (node.type === 'buy_order' ? '[BUY]' : '[INSTA]');
+
+            let html = `
+                <div class="tree-node ${isRoot ? 'root' : ''}">
+                    <div class="tree-row">
+                        <span style="color:var(--yellow);font-weight:700">[L${node.level}]</span>
+                        <span style="font-size:11.5px;color:var(--text)">${esc(node.name)}</span>
+                        <span class="${tagClass}">${tagText}</span>
+                        ${node.type !== 'combine' ? `<span style="color:var(--text-dim);font-size:10px">@ ${fmt(node.unit_cost)}</span>` : ''}
+                    </div>
+            `;
+            if (node.children && node.children.length > 0) {
+                if (node.children.length === 2 && node.children[0].level === node.children[1].level) {
+                    html += `<div style="padding-left:12px;color:var(--text-dim);font-size:10px">↳ 2x [L${node.children[0].level}] ${esc(node.children[0].name)}</div>`;
+                    html += renderBookTreeHtml(node.children[0], false);
+                } else {
+                    for (const child of node.children) html += renderBookTreeHtml(child, false);
+                }
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        /* ─── Portfolio Rendering (Identical to bazaar_gui.py cards & copy buttons) ── */
+        function renderPortfolioResults() {
+            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('area');
+
+            if (!allPortfolioResults.length) {
+                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No viable portfolio slots found for this capital and limits. Click "Find Flips" to scan.</div>`;
+                return;
+            }
+
+            let list = allPortfolioResults;
+            if (filter) list = list.filter(r => r.display_name.toLowerCase().includes(filter) || r.product_id.toLowerCase().includes(filter));
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            list.forEach((r, i) => grid.appendChild(makePortfolioCard(r, i + 1)));
+            area.innerHTML = '';
+            area.appendChild(grid);
+        }
+
+        function makePortfolioCard(r, slotNum) {
+            const el = document.createElement('div');
+            el.className = 'card';
+
+            const buyPriceStr = formatCoins(r.buy_order_price);
+            const sellPriceStr = formatCoins(r.sell_offer_price);
+            const bzCmd = `/bz ${r.product_id}`;
+
+            el.innerHTML = `
+                <div class="card-header">
+                    <span class="rank-num">#${slotNum}:</span>
+                    <span class="mod-icon">💼</span>
+                    <span class="shard-name">${esc(r.display_name)}</span>
+                    <span style="color:var(--text-dim);font-size:10.5px">(${esc(r.product_id)})</span>
+                </div>
+
+                <!-- Fast In-Game Copy Toolbar (from bazaar_gui.py) -->
+                <div class="copy-actions">
+                    <button class="copy-btn" onclick="copyToClipboard('${bzCmd}', this, '[📋 ${bzCmd}]')">[📋 ${bzCmd}]</button>
+                    <button class="copy-btn" onclick="copyToClipboard('${r.order_size}', this, '[📋 Qty: ${r.order_size.toLocaleString()}]')">[📋 Qty: ${r.order_size.toLocaleString()}]</button>
+                    <button class="copy-btn" onclick="copyToClipboard('${r.buy_order_price}', this, '[📋 Buy: ${buyPriceStr}]')">[📋 Buy: ${buyPriceStr}]</button>
+                    <button class="copy-btn" onclick="copyToClipboard('${r.sell_offer_price}', this, '[📋 Sell: ${sellPriceStr}]')">[📋 Sell: ${sellPriceStr}]</button>
+                </div>
+
+                <!-- High-Precision Portfolio Metrics (from bazaar_gui.py) -->
+                <div class="metrics-block">
+                    <div class="mb-top">
+                        <span>📦 Buy Order Size: <b>${r.order_size.toLocaleString()}x units</b> (Total Cost: <b>${formatCoins(r.cost)} coins</b>)</span>
+                        <span class="mb-roi">+${r.roi_pct.toFixed(1)}% ROI</span>
+                    </div>
+                    <div class="mb-top">
+                        <span>📈 Batch Profit: <b class="g">+${formatCoins(r.total_profit)} coins</b></span>
+                        <span class="mb-profit">+${formatCoins(r.profit_per_hour)}/hr</span>
+                    </div>
+                    <div class="mb-top" style="font-size:10.5px;color:var(--text-dim)">
+                        <span>💵 Buy: <b>${buyPriceStr}</b> | 🏷️ Sell: <b>${sellPriceStr}</b> (Spread: <b>${r.spread_pct.toFixed(1)}%</b>)</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Turnover Timers (from bazaar_flipper.py) -->
+                <div class="timers-block">
+                    <span>Buy Fill: <b>${formatDuration(r.buy_hours)}</b></span>
+                    <span>|</span>
+                    <span>Sell Fill: <b>${formatDuration(r.sell_hours)}</b></span>
+                    <span>|</span>
+                    <span>Total Flip Time: <b class="hl">${formatDuration(r.total_hours)}</b></span>
+                </div>
+            `;
+            return el;
+        }
+
+        /* ─── Craft Flipper Rendering ─────────────────────────────── */
+        function renderCraftResults() {
+            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('area');
+
+            if (!allCraftResults.length) {
+                const unlockNotice = activeMemberData && unlockedOnlyFilter ? ' (check player unlocks or toggle Unlocked: OFF)' : '';
+                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable crafts found matching filters / unlocks${unlockNotice}.</div>`;
+                return;
+            }
+
+            let list = allCraftResults;
+            if (activeFilterCategory !== 'all') list = list.filter(r => r.tier.toLowerCase() === activeFilterCategory);
+            if (filter) list = list.filter(r => r.name.toLowerCase().includes(filter) || r.itemId.toLowerCase().includes(filter));
+
+            const shown = list.slice(0, cfg.topN);
+            if (!shown.length) {
+                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No craft results matching "${esc(filter)}"</div>`;
+                return;
+            }
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            shown.forEach((r, i) => grid.appendChild(makeCraftCard(r, i + 1)));
+            area.innerHTML = '';
+            area.appendChild(grid);
+        }
+
+        function makeCraftCard(r, rank) {
+            const el = document.createElement('div');
+            el.className = 'card';
+            const tier = r.tier || 'common';
+            const matListStr = Object.values(r.materials)
+                .map(m => `<b>${m.qty.toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.unit_price)})`)
+                .join(' &nbsp;|&nbsp; ');
+
+            let obBadgeHtml = '';
+            if (cfg.inputMode === 'instabuy' && cfg.outputMode === 'instasell') {
+                obBadgeHtml = r.isOrderBookFullyAvailable 
+                    ? `<div class="ob-badge ok"><span>[OK] ORDER BOOK: <b>${r.actualProducedUnits}/${r.actualProducedUnits} READY</b></span><span style="opacity:0.75">MAX: ${r.maxExecutable}</span></div>`
+                    : `<div class="ob-badge warn"><span>[!] PARTIAL DEPTH: <b>${r.maxExecutable}/${r.actualProducedUnits} READY</b></span></div>`;
+            }
+
+            let reqBadgeStr = '';
+            if (r.requirement) {
+                if (r.requirement.type === 'collection') {
+                    reqBadgeStr = ` | 📜 Req: ${esc(r.requirement.collection_name)} ${r.requirement.tier}`;
+                } else if (r.requirement.type === 'slayer') {
+                    reqBadgeStr = ` | ⚔️ Req: ${esc(r.requirement.name)}`;
+                } else {
+                    reqBadgeStr = ` | 📜 Req: ${esc(r.requirement.name)}`;
+                }
+            }
+
+            el.innerHTML = `
+                <div class="card-header">
+                    <span class="rank-num">#${rank}</span>
+                    <span class="mod-icon">🔨</span>
+                    <span class="rar-tag ${tier}">${tier.toUpperCase()}</span>
+                    <span class="shard-name ${tier}">${esc(r.name)}</span>
+                    <span class="vol-stat">vol: ${fmt(r.volume)}/wk</span>
+                </div>
+
+                ${obBadgeHtml}
+
+                <div class="metrics-block">
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim);font-weight:700">BATCH [ ${r.actualProducedUnits}x UNITS (${r.totalCraftsNeeded} crafts) ]</span>
+                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
+                    </div>
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossRev)}</span>
+                        <span class="mb-profit">+${fmt(r.totalProfit)}</span>
+                    </div>
+                </div>
+
+                <div class="timers-block">
+                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
+                </div>
+
+                <div class="mats-list">
+                    <span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[RECIPE INGREDIENTS]:</span>
+                    ${matListStr}
+                </div>
+
+                <div class="unit-bar">
+                    <span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.salePrice)}</b><span class="req-tag">${reqBadgeStr}</span></span>
+                    <span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span>
+                </div>
+            `;
+            return el;
+        }
+
+        /* ─── Essence Flipper Rendering ───────────────────────────── */
+        function renderEssenceResults() {
+            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('area');
+
+            if (!allEssenceResults.length) {
+                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable essence conversions found matching filters / time limits.</div>`;
+                return;
+            }
+
+            let list = allEssenceResults;
+            if (activeFilterCategory !== 'all') list = list.filter(r => r.category === activeFilterCategory);
+            if (filter) list = list.filter(r => r.name.toLowerCase().includes(filter) || r.shop.toLowerCase().includes(filter));
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            list.forEach((r, i) => grid.appendChild(makeEssenceCard(r, i + 1)));
+            area.innerHTML = '';
+            area.appendChild(grid);
+        }
+
+        function makeEssenceCard(r, rank) {
+            const el = document.createElement('div');
+            el.className = 'card';
+            const cat = r.category;
+            const matListStr = Object.values(r.materials)
+                .map(m => `<b>${m.qty.toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.unit_price)})`)
+                .join(' &nbsp;|&nbsp; ');
+
+            el.innerHTML = `
+                <div class="card-header">
+                    <span class="rank-num">#${rank}</span>
+                    <span class="mod-icon">🔮</span>
+                    <span class="rar-tag ${cat}">${cat.replace(/_/g, ' ').toUpperCase()} ESSENCE</span>
+                    <span class="shard-name ${cat}">${esc(r.name)}</span>
+                    <span class="vol-stat">vol: ${fmt(r.volume)}/wk</span>
+                </div>
+                <div class="metrics-block">
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim);font-weight:700">SHOP: ${esc(r.shop)}</span>
+                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
+                    </div>
+                    <div class="mb-top">
+                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossRev)}</span>
+                        <span class="mb-profit">+${fmt(r.totalProfit)}</span>
+                    </div>
+                </div>
+                <div class="timers-block">
+                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
+                </div>
+                <div class="mats-list"><span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[REQUIRED ESSENCE & MATERIALS]:</span>${matListStr}</div>
+                <div class="unit-bar"><span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.salePrice)}</b></span><span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span></div>
+            `;
+            return el;
+        }
+
+        /* ─── Helpers ─────────────────────────────────────────────── */
+        function fmt(n) {
+            if (n === undefined || n === null || isNaN(n)) return '0';
+            const a = Math.abs(n);
+            if (a >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+            if (a >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+            if (a >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+            return Math.round(n).toLocaleString();
+        }
+
+        function formatCoins(val) {
+            if (val === undefined || val === null || isNaN(val)) return '0';
+            const a = Math.abs(val);
+            if (a >= 100000) return val.toLocaleString(undefined, { maximumFractionDigits: 0 });
+            if (a >= 1000) return val.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            return val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatDuration(hours) {
+            if (hours <= 0) return '< 5s';
+            if (hours < (1.0 / 60.0)) {
+                const secs = Math.max(1, Math.round(hours * 3600));
+                return `~${secs} sec${secs !== 1 ? 's' : ''}`;
+            }
+            if (hours < 1.0) {
+                const mins = Math.max(1, Math.round(hours * 60));
+                return `~${mins} min${mins !== 1 ? 's' : ''}`;
+            }
+            if (hours < 24.0) {
+                return `~${hours.toFixed(1)} hrs`;
+            }
+            const days = hours / 24.0;
+            return `~${days.toFixed(1)} days (${hours.toFixed(0)}h)`;
+        }
+
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function setStatus(html) {
+            document.getElementById('stext').innerHTML = html;
+        }
+
+        function statusText() {
+            const timeLimitStr = cfg.maxTotalTime ? ` (within ${formatDuration(cfg.maxTotalTime)})` : '';
+            if (currentModule === 'shards') {
+                return `[BAZAAR LIVE] <b>${Object.keys(shardPrices).length}</b> shards active | <span class="g">${allShardResults.length.toLocaleString()}</span> profitable flips verified for <b>${cfg.batchQty} units</b>${timeLimitStr}`;
+            } else if (currentModule === 'books') {
+                return `[BAZAAR LIVE] <b>${Object.keys(bookPrices).length}</b> enchants active | <span class="g">${allBookResults.length.toLocaleString()}</span> profitable combines verified for <b>${cfg.batchQty} units</b>${timeLimitStr}`;
+            } else if (currentModule === 'portfolio') {
+                return `[PORTFOLIO LIVE] <b>${allPortfolioResults.length}</b> optimal slots active | Expected batch profit: <span class="g">+${formatCoins(portfolioSummaryData.batchProfit || 0)} coins</span>`;
+            } else if (currentModule === 'crafts') {
+                const profLabel = activeMemberData ? ` | Player: <span class="y"><b>${getActiveProfileCuteName()}</b></span> (${allCraftResults.length} unlocked)` : '';
+                return `[CRAFTS LIVE] <b>${allCraftResults.length}</b> verified craft flips active for <b>${cfg.batchQty} units</b>${timeLimitStr}${profLabel}`;
+            } else {
+                return `[ESSENCE LIVE] <b>${allEssenceResults.length}</b> profitable essence conversions verified for <b>${cfg.batchQty} units</b>${timeLimitStr}`;
+            }
+        }
+
+        function updateTs() {
+            if (!lastUpdated) return;
+            const ts = lastUpdated.toLocaleTimeString();
+            document.getElementById('sts').textContent = ts;
+            document.getElementById('sb-time').textContent = ts;
+        }
+
+        function setBatchQty(qty) {
+            const val = Math.max(1, parseInt(qty, 10) || 1);
+            cfg.batchQty = val;
+            const input = document.getElementById('batch-qty');
+            if (input && parseInt(input.value, 10) !== val && qty !== '') input.value = val;
+
+            document.getElementById('stat-batch-val').textContent = `${val} units`;
+            recompute();
+        }
+
+        function applyPreset(preset) {
+            if (preset === 'insta') {
+                cfg.inputMode = 'instabuy';
+                cfg.outputMode = 'instasell';
+                document.getElementById('preset-insta').className = 'btn active b';
+                document.getElementById('preset-buyorder').className = 'btn';
+            } else {
+                cfg.inputMode = 'buy_order';
+                cfg.outputMode = 'sell_order';
+                document.getElementById('preset-buyorder').className = 'btn active g';
+                document.getElementById('preset-insta').className = 'btn';
+            }
+            updateToggles();
+            recompute();
+        }
+
+        function updateToggles() {
+            const ib = document.getElementById('btn-instabuy');
+            const bo = document.getElementById('btn-buyorder');
+            const so = document.getElementById('btn-sellorder');
+            const is = document.getElementById('btn-instasell');
+
+            if (ib) ib.className = 'btn' + (cfg.inputMode === 'instabuy' ? ' active b' : '');
+            if (bo) bo.className = 'btn' + (cfg.inputMode === 'buy_order' ? ' active g' : '');
+            if (so) so.className = 'btn' + (cfg.outputMode === 'sell_order' ? ' active p' : '');
+            if (is) is.className = 'btn' + (cfg.outputMode === 'instasell' ? ' active b' : '');
+        }
+
+        function setInputMode(mode) {
+            cfg.inputMode = mode;
+            updateToggles();
+            recompute();
+        }
+
+        function setOutputMode(mode) {
+            cfg.outputMode = mode;
+            updateToggles();
+            recompute();
+        }
+
+        function setBazaarTax(pct) {
+            const value = parseFloat(pct);
+            if (!(value >= 0 && value <= 100)) return;
+            BAZAAR_TAX = value / 100;
+            localStorage.setItem('bazaar_tax_pct', String(value));
+            recompute();
+        }
+
+        function setSortBy(sort) {
+            cfg.sortBy = sort;
+            ['percent', 'profit', 'fusions', 'time'].forEach(k => {
+                const b = document.getElementById(`btn-${k}`);
+                if (b) b.className = 'btn' + (sort === k ? ' active' : '');
+            });
+            recompute();
+        }
+
+        function setFilterCategory(cat, btn) {
+            activeFilterCategory = cat;
+            const containerMap = {
+                'shards': 'filter-group-shards',
+                'books': 'filter-group-books',
+                'crafts': 'filter-group-crafts',
+                'essence': 'filter-group-essence'
+            };
+            const contId = containerMap[currentModule];
+            if (contId) {
+                const container = document.getElementById(contId);
+                if (container) container.querySelectorAll('.btn').forEach(p => p.classList.remove('active'));
+            }
+            btn.classList.add('active');
+            renderCurrentModule();
+        }
+
+        function recompute() {
+            if (!Object.keys(productsData).length) return;
+            computeShardFlips();
+            computeBookFlips();
+            computePortfolioFlips();
+            computeCraftFlips();
+            computeEssenceFlips();
+            renderCurrentModule();
+            setStatus(statusText());
+        }
+
+        init();
+    </script>
+</body>
+</html>
