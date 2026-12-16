@@ -1,2136 +1,242 @@
 
-        let currentModule = 'shards'; // 'shards' | 'books' | 'portfolio' | 'crafts' | 'essence'
-        let fusionData = null;
-        let enchantsData = null;
-        let craftRecipesData = null;
-        let essenceRecipes = {};
-        let itemNames = {};
-        let slayerXp = {};
-        let dataManifest = null;
-        let productsData = {};
-        let shardPrices = {};
-        let bookPrices = {};
-        
-        let allShardResults = [];
-        let allBookResults = [];
-        let allPortfolioResults = [];
-        let allCraftResults = [];
-        let allEssenceResults = [];
-        let portfolioSummaryData = {};
-        
-        let lastUpdated = null;
-        let activeFilterCategory = 'all';
-        let autoTimeEnabled = true;
-        let goldilocksFilter = false;
-
-        // Player & Profile Unlocks Data for Craft Flipper
-        let playerUuid = null;
-        let playerProfiles = [];
-        let activeProfileId = null;
-        let activeMemberData = null;
-        let unlockedOnlyFilter = true;
-
-        let BAZAAR_TAX = 0.01125;
-        const DATA_STALE_HOURS = 48;
-
-        // Specific Skyblock Enchantment Exceptions
-        const EXPLICIT_LIMITS = {
-            'dedication': 3,
-            'small_brain': 5,
-            'transylvanian': 5,
-            'the_one': 5,
-            'habanero_tactics': 5,
-            'big_brain': 5,
-            'vicious': 5,
-            'bobbin_time': 5,
-            'tabasco': 3,
-            'divine_gift': 3,
-            'mana_steal': 3,
-            'sugar_rush': 3,
-            'champion': 1,
-            'hecatomb': 1,
-            'compact': 1,
-            'cultivating': 1,
-            'expertise': 1,
-            'toxophilite': 1
-        };
-
-        const EXPLICIT_BASE_LEVELS = {
-            'big_brain': 3,
-            'vicious': 3,
-            'bobbin_time': 3,
-            'small_brain': 3,
-            'habanero_tactics': 4,
-            'transylvanian': 4,
-            'the_one': 4,
-            'tabasco': 2
-        };
-
-        // In-game Item Order Limits (from bazaar_flipper.py)
-        const ITEM_LIMITS = {
-            "BOOSTER_COOKIE": 128,
-            "RECOMBOBULATOR_3000": 128,
-            "STOCK_OF_STONKS": 128,
-            "HOT_POTATO_BOOK": 128,
-            "FUMING_POTATO_BOOK": 128,
-            "SUMMONING_EYE": 128,
-            "SUPER_COMPACTOR_3000": 128,
-            "DWARVEN_COMPACTOR": 128,
-            "AUTO_RECOMBOBULATOR": 128,
-            "JACOBS_TICKET": 256,
-            "REFINED_TITANIUM": 128,
-            "REFINED_MITHRIL": 128,
-            "TITANIUM_DRILL_ENGINE": 128,
-            "FUEL_TANK": 128,
-            "GEMSTONE_CHAMBER": 128,
-            "CONDENSED_FERMENTO": 128,
-            "CRAFTERS_ARMOR": 128,
-            "DEFAULT": 71680
-        };
-
-        const cfg = {
-            inputMode: 'instabuy',
-            outputMode: 'instasell',
-            sortBy: 'percent',
-            topN: 50,
-            batchQty: 10,
-            maxTotalTime: null // in hours (null = no filter)
-        };
-
-        function getApiKey() {
-            return (localStorage.getItem('hypixel_api_key') || '').trim();
-        }
-
-        function openApiKeyModal(errorMsg = '') {
-            const modal = document.getElementById('api-key-modal');
-            const input = document.getElementById('api-key-input');
-            const errEl = document.getElementById('modal-err');
-            input.value = getApiKey();
-            if (errorMsg) {
-                errEl.textContent = errorMsg;
-                errEl.style.display = 'block';
-            } else {
-                errEl.style.display = 'none';
-            }
-            modal.style.display = 'flex';
-            setTimeout(() => input.focus(), 50);
-        }
-
-        function closeApiKeyModal() {
-            document.getElementById('api-key-modal').style.display = 'none';
-        }
-
-        function saveApiKey() {
-            const input = document.getElementById('api-key-input');
-            const key = (input.value || '').trim();
-            const errEl = document.getElementById('modal-err');
-
-            if (!key) {
-                errEl.textContent = '[!] Please enter a valid Hypixel API key.';
-                errEl.style.display = 'block';
-                return;
-            }
-
-            localStorage.setItem('hypixel_api_key', key);
-            closeApiKeyModal();
-            // Carry on with the lookup that asked for the key
-            if (document.getElementById('craft-username').value.trim()) {
-                loadPlayerProfiles();
-            }
-        }
-
-        function triggerStarPopupIfNeeded() {
-            if (localStorage.getItem('has_dismissed_star_popup') === 'true') return;
-            const popup = document.getElementById('star-popup');
-            if (popup) {
-                setTimeout(() => {
-                    popup.style.display = 'block';
-                }, 600);
-            }
-        }
-
-        function closeStarPopup() {
-            const popup = document.getElementById('star-popup');
-            if (popup) popup.style.display = 'none';
-            localStorage.setItem('has_dismissed_star_popup', 'true');
-        }
-
-        function switchModule(mod) {
-            currentModule = mod;
-            activeFilterCategory = 'all';
-            document.getElementById('fi').value = '';
-
-            ['shards', 'books', 'portfolio', 'crafts', 'essence'].forEach(m => {
-                const btn = document.getElementById(`nav-${m}`);
-                if (btn) btn.className = 'nav-btn' + (mod === m ? ' active' : '');
-            });
-
-            // Toggle filter groups
-            document.getElementById('filter-group-shards').style.display = (mod === 'shards' ? 'flex' : 'none');
-            document.getElementById('filter-group-books').style.display = (mod === 'books' ? 'flex' : 'none');
-            document.getElementById('filter-group-crafts').style.display = (mod === 'crafts' ? 'flex' : 'none');
-            document.getElementById('filter-group-essence').style.display = (mod === 'essence' ? 'flex' : 'none');
-
-            // Craft profile inputs
-            const isCrafts = (mod === 'crafts');
-            document.getElementById('ctrl-group-craft-user').style.display = isCrafts ? 'flex' : 'none';
-            document.getElementById('ctrl-group-craft-prof').style.display = (isCrafts && playerProfiles.length > 0) ? 'flex' : 'none';
-
-            // Toggle portfolio specific vs general controls
-            const isPf = (mod === 'portfolio');
-            document.getElementById('ctrl-group-presets').style.display = isPf ? 'none' : 'flex';
-            document.getElementById('ctrl-group-qty').style.display = isPf ? 'none' : 'flex';
-            document.getElementById('ctrl-group-maxtime').style.display = isPf ? 'none' : 'flex';
-            document.getElementById('ctrl-group-inputs').style.display = isPf ? 'none' : 'flex';
-            document.getElementById('ctrl-group-outputs').style.display = isPf ? 'none' : 'flex';
-            document.getElementById('ctrl-group-sort').style.display = isPf ? 'none' : 'flex';
-
-            document.getElementById('ctrl-group-portfolio-cap').style.display = isPf ? 'flex' : 'none';
-            document.getElementById('ctrl-group-portfolio-slots').style.display = isPf ? 'flex' : 'none';
-            document.getElementById('ctrl-group-portfolio-time').style.display = isPf ? 'flex' : 'none';
-            document.getElementById('ctrl-group-portfolio-auto').style.display = isPf ? 'flex' : 'none';
-            document.getElementById('ctrl-group-portfolio-bot').style.display = isPf ? 'flex' : 'none';
-            document.getElementById('ctrl-group-portfolio-action').style.display = isPf ? 'flex' : 'none';
-            document.getElementById('pf-summary-banner').style.display = isPf ? 'flex' : 'none';
-
-            // Reset filter buttons
-            document.querySelectorAll('.ctrl-group .btn').forEach(btn => {
-                if (btn.textContent === 'All') btn.classList.add('active');
-                else if (btn.closest('[id^="filter-group-"]')) btn.classList.remove('active');
-            });
-
-            const bannerIcon = document.getElementById('banner-icon');
-            const bannerText = document.getElementById('banner-title-text');
-            const fi = document.getElementById('fi');
-
-            if (mod === 'shards') {
-                bannerIcon.textContent = '⚡';
-                bannerText.textContent = "LYN'S FLIPPER // SHARD OPTIMIZER";
-                fi.placeholder = "Filter shard name (e.g. Starborn)...";
-                updateShardStats();
-            } else if (mod === 'books') {
-                bannerIcon.textContent = '📖';
-                bannerText.textContent = "LYN'S FLIPPER // ENCHANTED BOOK OPTIMIZER";
-                fi.placeholder = "Filter book name (e.g. Ultimate Wise, Sharpness)...";
-                updateBookStats();
-            } else if (mod === 'portfolio') {
-                bannerIcon.textContent = '💼';
-                bannerText.textContent = "LYN'S FLIPPER // BAZAAR PORTFOLIO OPTIMIZER";
-                fi.placeholder = "Filter portfolio item name...";
-                updatePortfolioStats();
-            } else if (mod === 'crafts') {
-                bannerIcon.textContent = '🔨';
-                bannerText.textContent = "LYN'S FLIPPER // CRAFT FLIP OPTIMIZER";
-                fi.placeholder = "Filter craft name (e.g. Viscera, Hot Potato Book)...";
-                updateCraftStats();
-            } else if (mod === 'essence') {
-                bannerIcon.textContent = '🔮';
-                bannerText.textContent = "LYN'S FLIPPER // ESSENCE SHOP ARBITRAGE";
-                fi.placeholder = "Filter essence conversion...";
-                updateEssenceStats();
-            }
-
-            renderCurrentModule();
-            setStatus(statusText());
-        }
-
-        function updateShardStats() {
-            if (!fusionData) return;
-            const ns = Object.keys(fusionData.shards).length;
-            const totalCombos = Object.values(fusionData.recipes).reduce((acc, q) => 
-                acc + Object.values(q).reduce((a2, p) => a2 + p.length, 0), 0);
-            document.getElementById('stat-meta1').innerHTML = `Shards: <b>${ns}</b>`;
-            document.getElementById('stat-meta2').innerHTML = `Recipes: <b>${totalCombos.toLocaleString()}</b>`;
-        }
-
-        function updateBookStats() {
-            const nb = Object.keys(bookPrices).length;
-            document.getElementById('stat-meta1').innerHTML = `Enchants: <b>${nb || '155'}</b>`;
-            document.getElementById('stat-meta2').innerHTML = `Type: <b>Anvil Combiner</b>`;
-        }
-
-        function updatePortfolioStats() {
-            document.getElementById('stat-meta1').innerHTML = `Algorithm: <b>Beam Search + Marginal Gain</b>`;
-            document.getElementById('stat-meta2').innerHTML = `Friction: <b>Queue Delay & Hard Caps</b>`;
-        }
-
-        function updateCraftStats() {
-            const nc = craftRecipesData ? Object.keys(craftRecipesData).length : 1852;
-            const profStr = activeMemberData ? `Profile: <b>${getActiveProfileCuteName()}</b>` : `Database: <b>${nc} Recipes</b>`;
-            document.getElementById('stat-meta1').innerHTML = profStr;
-            document.getElementById('stat-meta2').innerHTML = activeMemberData ? `Unlocks: <b>Filter Active</b>` : `Type: <b>Synced Recipes</b>`;
-        }
-
-        function updateEssenceStats() {
-            const shops = new Set(Object.values(essenceRecipes).map(r => r.shop));
-            document.getElementById('stat-meta1').innerHTML = `Shops: <b>${shops.size}</b>`;
-            document.getElementById('stat-meta2').innerHTML = `Type: <b>Essence Arbitrage</b>`;
-        }
-
-        async function init() {
-            // Restore stored username if any
-            const storedUser = localStorage.getItem('craft_username') || '';
-            const userInput = document.getElementById('craft-username');
-            if (userInput && storedUser) userInput.value = storedUser;
-
-            const storedTax = localStorage.getItem('bazaar_tax_pct');
-            if (storedTax !== null) {
-                document.getElementById('tax-pct').value = storedTax;
-                BAZAAR_TAX = parseFloat(storedTax) / 100;
-            }
-
-            setStatus('Loading fusion-data.json, enchants.json, and craft-recipes.json...');
-            try {
-                const [fResp, eResp, cResp, gResp, mResp] = await Promise.all([
-                    fetch('./data/fusion-data.json'),
-                    fetch('./data/enchants.json'),
-                    fetch('./data/craft-recipes.json'),
-                    fetch('./data/game-data.json'),
-                    fetch('./data/data-manifest.json')
-                ]);
-
-                if (!fResp.ok) throw new Error('Could not load fusion-data.json');
-                fusionData = await fResp.json();
-
-                if (eResp.ok) enchantsData = await eResp.json();
-                if (cResp.ok) craftRecipesData = await cResp.json();
-                if (gResp.ok) {
-                    const gameData = await gResp.json();
-                    essenceRecipes = gameData.essenceRecipes;
-                    itemNames = gameData.itemNames;
-                    slayerXp = gameData.slayerXp;
-                }
-                if (mResp.ok) dataManifest = await mResp.json();
-
-                updateShardStats();
-                updateDataStatus();
-                applyPreset('insta');
-                setBatchQty(10);
-
-                if (storedUser && getApiKey()) {
-                    loadPlayerProfiles(false);
-                }
-
-                setStatus(`Loaded static databases · Fetching live Bazaar order books...`);
-                await refreshPrices();
-            } catch (e) {
-                setStatus(`<span class="r">ERROR: Could not load data files (${esc(e.message)})</span>`);
-                document.getElementById('area').innerHTML = `<div style="padding:30px;color:var(--red);border:1px solid var(--border)">
-                    [!] FAILED TO LOAD DATA: Ensure this folder is served via http.server (e.g. python -m http.server 8000)
-                </div>`;
-            }
-        }
-
-        /* ─── Player Profiles & Unlock Verification Engine ─────────── */
-        async function loadPlayerProfiles(showStatusAlert = true) {
-            const userInput = document.getElementById('craft-username');
-            const username = (userInput?.value || '').trim();
-            const apiKey = getApiKey();
-
-            if (!username) {
-                clearPlayerProfile();
-                return;
-            }
-
-            if (!apiKey) {
-                openApiKeyModal('A Hypixel API key is required to look up player profiles.');
-                return;
-            }
-
-            if (showStatusAlert) setStatus(`Looking up player <b>${esc(username)}</b>...`);
-
-            try {
-                // 1. Resolve UUID using PlayerDB or Mojang API
-                let uuid = null;
-                try {
-                    const mojangResp = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(username)}`);
-                    if (mojangResp.ok) {
-                        const mData = await mojangResp.json();
-                        uuid = mData.data?.player?.raw_id || mData.data?.player?.id;
-                    }
-                } catch (_) {}
-
-                if (!uuid) {
-                    // Fallback to Hypixel player endpoint
-                    const hpResp = await fetch(`https://api.hypixel.net/v2/player?name=${encodeURIComponent(username)}`, {
-                        headers: { 'API-Key': apiKey }
-                    });
-                    if (hpResp.ok) {
-                        const hpData = await hpResp.json();
-                        uuid = hpData.player?.uuid;
-                    }
-                }
-
-                if (!uuid) {
-                    throw new Error(`Could not find Minecraft UUID for "${username}"`);
-                }
-
-                playerUuid = uuid.replace(/-/g, '');
-                localStorage.setItem('craft_username', username);
-
-                // 2. Fetch Skyblock Profiles
-                const profResp = await fetch(`https://api.hypixel.net/v2/skyblock/profiles?uuid=${playerUuid}`, {
-                    headers: { 'API-Key': apiKey }
-                });
-
-                if (!profResp.ok) {
-                    // Stay quiet on the automatic lookup at page load, only prompt when the user asked
-                    if ((profResp.status === 403 || profResp.status === 401) && showStatusAlert) {
-                        openApiKeyModal('Invalid or expired Hypixel API key. Please check your key from https://developer.hypixel.net');
-                    }
-                    throw new Error(`Hypixel Profiles API HTTP ${profResp.status}`);
-                }
-
-                const profData = await profResp.json();
-                playerProfiles = profData.profiles || [];
-
-                if (!playerProfiles.length) {
-                    throw new Error(`No Skyblock profiles found for ${username}`);
-                }
-
-                // Populate profile dropdown
-                const selectEl = document.getElementById('craft-profile-select');
-                selectEl.innerHTML = '';
-
-                let defaultProfile = playerProfiles.find(p => p.selected) || playerProfiles[0];
-                const storedProfId = localStorage.getItem('craft_profile_id');
-                if (storedProfId && playerProfiles.some(p => p.profile_id === storedProfId)) {
-                    defaultProfile = playerProfiles.find(p => p.profile_id === storedProfId);
-                }
-
-                playerProfiles.forEach(p => {
-                    const opt = document.createElement('option');
-                    opt.value = p.profile_id;
-                    const cute = p.cute_name || 'Profile';
-                    opt.textContent = `${cute}${p.selected ? ' ★' : ''}`;
-                    if (p.profile_id === defaultProfile.profile_id) opt.selected = true;
-                    selectEl.appendChild(opt);
-                });
-
-                activeProfileId = defaultProfile.profile_id;
-                localStorage.setItem('craft_profile_id', activeProfileId);
-                setActiveMemberFromProfile(defaultProfile);
-
-                document.getElementById('ctrl-group-craft-prof').style.display = 'flex';
-                updateCraftStats();
-                recompute();
-
-                setStatus(`<span class="g">[OK] Loaded ${playerProfiles.length} profiles for <b>${esc(username)}</b> (Active: ${esc(defaultProfile.cute_name || 'Profile')})</span>`);
-            } catch (err) {
-                setStatus(`<span class="r">Player Profile Error: ${esc(err.message)}</span>`);
-            }
-        }
-
-        function setActiveMemberFromProfile(profile) {
-            if (!profile || !profile.members) {
-                activeMemberData = null;
-                return;
-            }
-            const member = profile.members[playerUuid] || Object.values(profile.members)[0];
-            if (!member) {
-                activeMemberData = null;
-                return;
-            }
-
-            const unlockedCollTiers = new Set(member.unlocked_coll_tiers || []);
-            const collections = member.collection || {};
-            const slayerQuests = member.slayer?.slayer_quests || member.slayer_bosses || {};
-
-            activeMemberData = {
-                profile_id: profile.profile_id,
-                cute_name: profile.cute_name || 'Profile',
-                unlockedCollTiers,
-                collections,
-                slayerQuests
-            };
-        }
-
-        function onProfileChanged() {
-            const selectEl = document.getElementById('craft-profile-select');
-            const chosenId = selectEl.value;
-            const chosenProfile = playerProfiles.find(p => p.profile_id === chosenId);
-            if (chosenProfile) {
-                activeProfileId = chosenId;
-                localStorage.setItem('craft_profile_id', activeProfileId);
-                setActiveMemberFromProfile(chosenProfile);
-                updateCraftStats();
-                recompute();
-                setStatus(`Switched to profile: <span class="y"><b>${esc(chosenProfile.cute_name || 'Profile')}</b></span>`);
-            }
-        }
-
-        function clearPlayerProfile() {
-            playerUuid = null;
-            playerProfiles = [];
-            activeProfileId = null;
-            activeMemberData = null;
-            localStorage.removeItem('craft_username');
-            localStorage.removeItem('craft_profile_id');
-            const userInput = document.getElementById('craft-username');
-            if (userInput) userInput.value = '';
-            document.getElementById('ctrl-group-craft-prof').style.display = 'none';
-            updateCraftStats();
-            recompute();
-            setStatus(`Cleared player profile. Showing all craft recipes.`);
-        }
-
-        function toggleUnlockedOnlyFilter() {
-            unlockedOnlyFilter = !unlockedOnlyFilter;
-            const btn = document.getElementById('craft-unlock-filter-btn');
-            if (btn) {
-                btn.className = 'btn' + (unlockedOnlyFilter ? ' active b' : '');
-                btn.textContent = unlockedOnlyFilter ? '🔒 Unlocked: ON' : '🔒 Unlocked: OFF';
-            }
-            recompute();
-        }
-
-        function getActiveProfileCuteName() {
-            if (!activeMemberData) return '';
-            return activeMemberData.cute_name || 'Profile';
-        }
-
-        function isRecipeUnlocked(recipe) {
-            if (!activeMemberData || !unlockedOnlyFilter) return true;
-            const req = recipe.requirement;
-            if (!req) return true; // Default vanilla/standard crafts are unlocked
-
-            const { unlockedCollTiers, collections, slayerQuests } = activeMemberData;
-
-            if (req.type === 'collection') {
-                if (req.tier_code && unlockedCollTiers.has(req.tier_code)) return true;
-                if (req.collection_id && (collections[req.collection_id] || 0) >= (req.amount_required || 0)) return true;
-                return false;
-            }
-
-            if (req.type === 'slayer') {
-                const stype = req.slayer_type;
-                const reqLvl = req.level;
-                const sData = slayerQuests[stype] || {};
-                const claimed = sData.claimed_levels || {};
-                if (claimed[`level_${reqLvl}`] || claimed[`level_${reqLvl}_special`]) return true;
-                if (sData.xp && getSlayerLevelFromXp(stype, sData.xp) >= reqLvl) return true;
-                return false;
-            }
-
-            return true;
-        }
-
-        function getSlayerLevelFromXp(type, xp) {
-            return (slayerXp[type] || []).filter(needed => xp >= needed).length;
-        }
-
-        
-        async function refreshPrices() {
-            setStatus('Fetching Bazaar data from backend...');
-
-            try {
-                const response = await fetch('/api/market/bazaar');
-
-                if (!response.ok) {
-                    throw new Error(`Backend returned HTTP ${response.status}`);
-                }
-
-                const data = await response.json();
-
-                productsData = data.products || {};
-                shardPrices = data.shardPrices || {};
-                bookPrices = data.bookPrices || {};
-                lastUpdated = new Date(data.fetchedAt);
-
-                await computeShardFlips();
-
-                await computeBookFlips();
-                await computeEssenceFlips();
-                await computePortfolioFlips();
-                computeCraftFlips();
-
-                renderCurrentModule();
-                setStatus(statusText());
-                updateTs();
-                updateDataStatus();
-                triggerStarPopupIfNeeded();
-
-            } catch (error) {
-                setStatus(
-                    `<span class="r">ERROR: ${esc(error.message)}</span>`
-                );
-                console.error(error);
-            }
-        }
-
-
-        /* ─── Data Freshness ──────────────────────────────────────── */
-        function formatDataAge(ms) {
-            const hours = ms / 3600000;
-            if (hours < 1) return 'under 1h ago';
-            if (hours < 48) return `${Math.floor(hours)}h ago`;
-            return `${Math.floor(hours / 24)}d ago`;
-        }
-
-        // Recipes come from community projects, so say so when they might be behind the game.
-        function updateDataStatus() {
-            const warnings = [];
-            const label = document.getElementById('sb-data');
-
-            if (dataManifest?.syncedAt) {
-                const syncedAt = new Date(dataManifest.syncedAt);
-                const age = Date.now() - syncedAt.getTime();
-                label.textContent = `RECIPES SYNCED ${formatDataAge(age)}`;
-                label.title = `Synced ${syncedAt.toLocaleString()} for SkyBlock ${dataManifest.gameVersion}`;
-                if (age > DATA_STALE_HOURS * 3600000) {
-                    warnings.push(`Recipe and fusion data last synced ${formatDataAge(age)}, so automatic updates may have stopped. Check recipes in-game before buying.`);
-                }
-            } else {
-                label.textContent = 'RECIPES SYNCED: UNKNOWN';
-                warnings.push("Couldn't check when recipe and fusion data last synced. Check recipes in-game before buying.");
-            }
-
-            if (fusionData) {
-                const known = new Set(Object.values(fusionData.shards).map(s => s.internal_id));
-                const unknown = Object.keys(productsData).filter(id => id.startsWith('SHARD_') && !known.has(id));
-                if (unknown.length) {
-                    const names = unknown.map(id => cleanItemName(id.replace('SHARD_', ''))).join(', ');
-                    warnings.push(`${unknown.length === 1 ? 'A shard' : `${unknown.length} shards`} on the Bazaar ${unknown.length === 1 ? 'has' : 'have'} no fusion data yet, so flips using ${unknown.length === 1 ? 'it are' : 'them are'} missing: ${names}.`);
-                }
-            }
-
-            const el = document.getElementById('data-warning');
-            el.innerHTML = warnings.map(w => `<div>[!] ${esc(w)}</div>`).join('');
-            el.style.display = warnings.length ? 'block' : 'none';
-        }
-
-        /* ─── Price Builders ──────────────────────────────────────── */
-        function parseOrderBook(prod) {
-            const qs = prod.quick_status || {};
-            const ss = prod.sell_summary || [];
-            const bs = prod.buy_summary || [];
-
-            const buy_order_p = ss.length > 0 ? ss[0].pricePerUnit : (qs.sellPrice || 0);
-            const sell_offer_p = bs.length > 0 ? bs[0].pricePerUnit : (qs.buyPrice || 0);
-
-            const buy_moving_week = qs.buyMovingWeek || 0;
-            const sell_moving_week = qs.sellMovingWeek || 0;
-
-            const hourly_instasell = sell_moving_week > 0 ? (sell_moving_week / 168.0) : 1.0;
-            const hourly_instabuy  = buy_moving_week > 0 ? (buy_moving_week / 168.0) : 1.0;
-
-            const buy_queue_depth = ss.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
-            const sell_queue_depth = bs.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
-
-            const total_buy_avail = bs.reduce((acc, o) => acc + (o.amount || 0), 0);
-            const total_sell_avail = ss.reduce((acc, o) => acc + (o.amount || 0), 0);
-
-            return {
-                buy_order_p,
-                sell_offer_p,
-                buy_summary: bs,
-                sell_summary: ss,
-                total_buy_avail,
-                total_sell_avail,
-                buy_moving_week,
-                sell_moving_week,
-                hourly_instasell,
-                hourly_instabuy,
-                buy_queue_depth,
-                sell_queue_depth,
-                volume: sell_moving_week + buy_moving_week
-            };
-        }
-
-        function buildShardPriceMap(products) {
-            const map = {};
-            for (const [id, prod] of Object.entries(products)) {
-                if (!id.startsWith('SHARD_')) continue;
-                const p = parseOrderBook(prod);
-                if (p.buy_order_p > 0 || p.sell_offer_p > 0) {
-                    map[id] = p;
-                }
-            }
-            return map;
-        }
-
-        function buildBookPriceMap(products) {
-            const map = {};
-            for (const [id, prod] of Object.entries(products)) {
-                if (!id.startsWith('ENCHANTMENT_')) continue;
-                const parts = id.replace('ENCHANTMENT_', '').split('_');
-                const lvlStr = parts[parts.length - 1];
-                if (!/^\d+$/.test(lvlStr)) continue;
-
-                const lvl = parseInt(lvlStr, 10);
-                const enchantKey = parts.slice(0, -1).join('_').toLowerCase();
-
-                if (!map[enchantKey]) map[enchantKey] = {};
-                const p = parseOrderBook(prod);
-                p.pid = id;
-                p.level = lvl;
-                map[enchantKey][lvl] = p;
-            }
-            return map;
-        }
-
-        function calculateWeightedInstaBuy(buy_summary, required_qty) {
-            if (!buy_summary || required_qty <= 0) return { avgPrice: 0, filledQty: 0 };
-            let accumCost = 0.0;
-            let accumQty = 0;
-
-            for (const order of buy_summary) {
-                const avail = order.amount || 0;
-                const price = order.pricePerUnit || 0.0;
-                const take = Math.min(avail, required_qty - accumQty);
-                accumCost += take * price;
-                accumQty += take;
-                if (accumQty >= required_qty) break;
-            }
-
-            if (accumQty === 0) return { avgPrice: 0, filledQty: 0 };
-            return {
-                avgPrice: accumCost / accumQty,
-                filledQty: accumQty,
-                totalCost: accumCost
-            };
-        }
-
-        function calculateWeightedInstaSell(sell_summary, required_qty) {
-            if (!sell_summary || required_qty <= 0) return { avgPrice: 0, filledQty: 0 };
-            let accumRev = 0.0;
-            let accumQty = 0;
-
-            for (const order of sell_summary) {
-                const avail = order.amount || 0;
-                const price = order.pricePerUnit || 0.0;
-                const take = Math.min(avail, required_qty - accumQty);
-                accumRev += take * price;
-                accumQty += take;
-                if (accumQty >= required_qty) break;
-            }
-
-            if (accumQty === 0) return { avgPrice: 0, filledQty: 0 };
-            return {
-                avgPrice: accumRev / accumQty,
-                filledQty: accumQty,
-                totalRev: accumRev
-            };
-        }
-
-        function parseNumberInput(valStr) {
-            if (!valStr) return 0;
-            const cleaned = String(valStr).trim().toLowerCase().replace(/[,$\s]/g, '').replace('coins', '');
-            let mult = 1.0;
-            let num = cleaned;
-            if (cleaned.endsWith('b')) { mult = 1e9; num = cleaned.slice(0, -1); }
-            else if (cleaned.endsWith('m')) { mult = 1e6; num = cleaned.slice(0, -1); }
-            else if (cleaned.endsWith('k')) { mult = 1e3; num = cleaned.slice(0, -1); }
-            return (parseFloat(num) || 0) * mult;
-        }
-
-        function parseTimeInput(valStr) {
-            if (!valStr) return null;
-            const cleaned = String(valStr).trim().toLowerCase();
-            if (['none', 'unlimited', 'no', '0', 'all', ''].includes(cleaned)) return null;
-
-            if (cleaned.endsWith('mins') || cleaned.endsWith('min')) {
-                return (parseFloat(cleaned.replace(/[a-z]/g, '')) || 0) / 60.0;
-            } else if (cleaned.endsWith('m')) {
-                return (parseFloat(cleaned.slice(0, -1)) || 0) / 60.0;
-            } else if (cleaned.endsWith('days') || cleaned.endsWith('day') || cleaned.endsWith('d')) {
-                return (parseFloat(cleaned.replace(/[a-z]/g, '')) || 0) * 24.0;
-            } else if (cleaned.endsWith('hrs') || cleaned.endsWith('hr') || cleaned.endsWith('h')) {
-                return parseFloat(cleaned.replace(/[a-z]/g, '')) || 0;
-            } else {
-                return parseFloat(cleaned) || 0;
-            }
-        }
-
-        function setMaxTime(val) {
-            cfg.maxTotalTime = parseTimeInput(val);
-            recompute();
-        }
-
-        function copyToClipboard(text, btn, originalText) {
-            if (!navigator.clipboard) {
-                const el = document.createElement('textarea');
-                el.value = String(text);
-                document.body.appendChild(el);
-                el.select();
-                document.execCommand('copy');
-                document.body.removeChild(el);
-            } else {
-                navigator.clipboard.writeText(String(text));
-            }
-            btn.classList.add('copied');
-            btn.textContent = 'Copied!';
-            setTimeout(() => {
-                btn.classList.remove('copied');
-                btn.textContent = originalText;
-            }, 1400);
-        }
-
-        
-    /* ─── Shard Fusion Algorithms ─────────────────────────────── */
-
-    async function computeShardFlips() {
-        if (!fusionData || !Object.keys(shardPrices).length) {
-            allShardResults = [];
-            const badge = document.getElementById('sb-badge-shards');
-            if (badge) badge.textContent = '0';
-            return;
-        }
-
-        try {
-            const response = await fetch('/api/shards/calculate', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    products: productsData,
-                    batch_qty: Math.max(1, parseInt(cfg.batchQty, 10) || 1),
-                    input_mode: cfg.inputMode,
-                    output_mode: cfg.outputMode,
-                    bazaar_tax: BAZAAR_TAX,
-                    sort_by: cfg.sortBy,
-                    max_total_time: cfg.maxTotalTime
-                })
-            });
-
-            if (!response.ok) {
-                let detail = `Backend returned HTTP ${response.status}`;
-
-                try {
-                    const errorData = await response.json();
-                    if (errorData.detail) {
-                        detail = errorData.detail;
-                    }
-                } catch (_) {}
-
-                throw new Error(detail);
-            }
-
-            const data = await response.json();
-
-            allShardResults = Array.isArray(data.results)
-                ? data.results
-                : [];
-
-            const badge = document.getElementById('sb-badge-shards');
-            if (badge) {
-                badge.textContent = allShardResults.length;
-            }
-
-        } catch (error) {
-            console.error('Shard calculation failed:', error);
-
-            allShardResults = [];
-
-            const badge = document.getElementById('sb-badge-shards');
-            if (badge) badge.textContent = '0';
-
-            setStatus(
-                `<span class="r">SHARD CALCULATION ERROR: ${esc(error.message)}</span>`
-            );
-        }
+/* frontend/js/app.js */
+
+/* ─── Application State ────────────────────────────────────── */
+
+// Active module
+let currentModule = 'shards'; // 'shards' | 'books' | 'portfolio' | 'crafts' | 'essence'
+
+// Static game data
+let fusionData = null;
+let enchantsData = null;
+let craftRecipesData = null;
+let essenceRecipes = {};
+let itemNames = {};
+let slayerXp = {};
+let dataManifest = null;
+
+// Market data
+let productsData = {};
+let shardPrices = {};
+let bookPrices = {};
+
+// Calculation results
+let allShardResults = [];
+let allBookResults = [];
+let allPortfolioResults = [];
+let allCraftResults = [];
+let allEssenceResults = [];
+let portfolioSummaryData = {};
+
+// Application state
+let lastUpdated = null;
+let activeFilterCategory = 'all';
+let autoTimeEnabled = true;
+let goldilocksFilter = false;
+
+// Player profile and recipe unlock state
+let playerUuid = null;
+let playerProfiles = [];
+let activeProfileId = null;
+let activeMemberData = null;
+let unlockedOnlyFilter = true;
+
+// Constants
+let BAZAAR_TAX = 0.01125;
+const DATA_STALE_HOURS = 48;
+
+// Specific SkyBlock enchantment exceptions
+const EXPLICIT_LIMITS = {
+    dedication: 3,
+    small_brain: 5,
+    transylvanian: 5,
+    the_one: 5,
+    habanero_tactics: 5,
+    big_brain: 5,
+    vicious: 5,
+    bobbin_time: 5,
+    tabasco: 3,
+    divine_gift: 3,
+    mana_steal: 3,
+    sugar_rush: 3,
+    champion: 1,
+    hecatomb: 1,
+    compact: 1,
+    cultivating: 1,
+    expertise: 1,
+    toxophilite: 1
+};
+
+const EXPLICIT_BASE_LEVELS = {
+    big_brain: 3,
+    vicious: 3,
+    bobbin_time: 3,
+    small_brain: 3,
+    habanero_tactics: 4,
+    transylvanian: 4,
+    the_one: 4,
+    tabasco: 2
+};
+
+// Shared calculator configuration
+const cfg = {
+    inputMode: 'instabuy',
+    outputMode: 'instasell',
+    sortBy: 'percent',
+    topN: 50,
+    batchQty: 10,
+    maxTotalTime: null // in hours (null = no filter)
+};
+
+
+/* ─── Initialization ───────────────────────────────────────── */
+
+async function init() {
+    // Restore stored username if any
+    const storedUser = localStorage.getItem('craft_username') || '';
+    const userInput = document.getElementById('craft-username');
+
+    if (userInput && storedUser) {
+        userInput.value = storedUser;
     }
 
+    // Restore Bazaar tax
+    const storedTax = localStorage.getItem('bazaar_tax_pct');
 
-        /* ─── Enchanted Book Flipper — Python Backend ───────────────── */
+    if (storedTax !== null) {
+        document.getElementById('tax-pct').value = storedTax;
+        BAZAAR_TAX = parseFloat(storedTax) / 100;
+    }
 
-function formatEnchantName(raw) {
-    return raw.split('_').map(w =>
-        /^\d+$/.test(w)
-            ? w
-            : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
-    ).join(' ');
+    setStatus(
+        'Loading fusion-data.json, enchants.json, and craft-recipes.json...'
+    );
+
+    try {
+        const [fResp, eResp, cResp, gResp, mResp] = await Promise.all([
+            fetch('./data/fusion-data.json'),
+            fetch('./data/enchants.json'),
+            fetch('./data/craft-recipes.json'),
+            fetch('./data/game-data.json'),
+            fetch('./data/data-manifest.json')
+        ]);
+
+        if (!fResp.ok) {
+            throw new Error('Could not load fusion-data.json');
+        }
+
+        fusionData = await fResp.json();
+
+        if (eResp.ok) {
+            enchantsData = await eResp.json();
+        }
+
+        if (cResp.ok) {
+            craftRecipesData = await cResp.json();
+        }
+
+        if (gResp.ok) {
+            const gameData = await gResp.json();
+
+            essenceRecipes = gameData.essenceRecipes;
+            itemNames = gameData.itemNames;
+            slayerXp = gameData.slayerXp;
+        }
+
+        if (mResp.ok) {
+            dataManifest = await mResp.json();
+        }
+
+        updateShardStats();
+        updateDataStatus();
+
+        applyPreset('insta');
+        setBatchQty(10);
+
+        if (storedUser && getApiKey()) {
+            loadPlayerProfiles(false);
+        }
+
+        setStatus(
+            'Loaded static databases · Fetching live Bazaar order books...'
+        );
+
+        await refreshPrices();
+
+    } catch (e) {
+        setStatus(
+            `<span class="r">ERROR: Could not load data files (${esc(e.message)})</span>`
+        );
+
+        document.getElementById('area').innerHTML = `
+            <div style="padding:30px;color:var(--red);border:1px solid var(--border)">
+                [!] FAILED TO LOAD DATA: Ensure this folder is served via http.server (e.g. python -m http.server 8000)
+            </div>
+        `;
+    }
 }
 
-function cleanItemName(productId) {
-    if (itemNames[productId]) return itemNames[productId];
 
-    const customNames = {
-        "BOOSTER_COOKIE": "Booster Cookie",
-        "RECOMBOBULATOR_3000": "Recombobulator 3000",
-        "STOCK_OF_STONKS": "Stock of Stonks",
-        "HOT_POTATO_BOOK": "Hot Potato Book",
-        "FUMING_POTATO_BOOK": "Fuming Potato Book",
-        "SUPER_COMPACTOR_3000": "Super Compactor 3000",
-    };
+/* ─── Market Data ───────────────────────────────────────────── */
 
-    if (customNames[productId]) return customNames[productId];
+async function refreshPrices() {
+    setStatus('Fetching Bazaar data from backend...');
 
-    return productId.split('_').map(w =>
-        /^\d+$/.test(w)
-            ? w
-            : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
-    ).join(' ');
+    try {
+        const response = await fetch('/api/market/bazaar');
+
+        if (!response.ok) {
+            throw new Error(`Backend returned HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        productsData = data.products || {};
+        shardPrices = data.shardPrices || {};
+        bookPrices = data.bookPrices || {};
+        lastUpdated = new Date(data.fetchedAt);
+
+        await computeShardFlips();
+        await computeBookFlips();
+        await computeEssenceFlips();
+        await computePortfolioFlips();
+        await computeCraftFlips();
+
+        renderCurrentModule();
+        setStatus(statusText());
+
+        updateTs();
+        updateDataStatus();
+        triggerStarPopupIfNeeded();
+
+    } catch (error) {
+        setStatus(
+            `<span class="r">ERROR: ${esc(error.message)}</span>`
+        );
+
+        console.error(error);
+    }
 }
 
-async function computeBookFlips() {
-    if (!productsData || !Object.keys(productsData).length) {
-        allBookResults = [];
+
+/* ─── Recalculation ────────────────────────────────────────── */
+
+async function recompute() {
+    if (!Object.keys(productsData).length) {
         return;
     }
 
-    try {
-        const response = await fetch('/api/calculate/books', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                products: productsData,
-                batch_qty: cfg.batchQty,
-                input_mode: cfg.inputMode,
-                output_mode: cfg.outputMode,
-                sort_by: cfg.sortBy,
-                max_total_time: cfg.maxTotalTime,
-                bazaar_tax: BAZAAR_TAX
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                `Book calculation failed: HTTP ${response.status}`
-            );
-        }
-
-        const data = await response.json();
-
-        allBookResults = data.results || [];
-
-        document.getElementById('sb-badge-books').textContent =
-            allBookResults.length;
-
-    } catch (error) {
-        console.error('Book calculation error:', error);
-        allBookResults = [];
-        document.getElementById('sb-badge-books').textContent = '0';
-    }
-}
-
-        /* ─── Portfolio Optimizer (Exact Port of bazaar_flipper.py & bazaar_gui.py) ── */
-        function getItemLimit(productId) {
-            if (ITEM_LIMITS[productId]) return ITEM_LIMITS[productId];
-            if (productId.startsWith("PERFECT_") || productId.startsWith("FLAWLESS_")) return 128;
-            if (productId.startsWith("ENCHANTMENT_")) return 128;
-            return ITEM_LIMITS["DEFAULT"] || 71680;
-        }
-
-        function toggleAutoTime() {
-            autoTimeEnabled = !autoTimeEnabled;
-            const btn = document.getElementById('pf-btn-auto');
-            if (btn) {
-                btn.className = 'btn' + (autoTimeEnabled ? ' active b' : '');
-                btn.textContent = autoTimeEnabled ? '⏱️ Auto-Time: ON' : '⏱️ Auto-Time: OFF';
-            }
-        }
-
-        function toggleGoldilocks() {
-            goldilocksFilter = !goldilocksFilter;
-            const btn = document.getElementById('pf-btn-bot');
-            if (btn) {
-                btn.className = 'btn' + (goldilocksFilter ? ' active g' : '');
-                btn.textContent = goldilocksFilter ? '🛡️ Anti-Bot: ON' : '🛡️ Anti-Bot: OFF';
-            }
-        }
-
-        async function runPortfolioOptimizer() {
-            await computePortfolioFlips();
-            if (currentModule === 'portfolio') {
-                renderPortfolioResults();
-                setStatus(statusText());
-            }
-        }
-
-        function analyzeItemCandidate(productId, productData, params) {
-            const {
-                capital,
-                targetTurnoverHours,
-                comeBackInHours,
-                bazaarTax = 0.01125,
-                minSpreadPct = 1.5,
-                maxSpreadPct = 15.0,
-                strictVolume = false,
-                goldilocksFilter = false
-            } = params;
-
-            const quickStatus = productData.quick_status || {};
-            const sellSummary = productData.sell_summary || [];
-            const buySummary = productData.buy_summary || [];
-
-            if (!sellSummary.length || !buySummary.length) return null;
-
-            const buyOrderPrice = sellSummary[0].pricePerUnit || 0;
-            const sellOfferPrice = buySummary[0].pricePerUnit || 0;
-
-            if (buyOrderPrice <= 0 || sellOfferPrice <= buyOrderPrice) return null;
-
-            const buyMovingWeek = quickStatus.buyMovingWeek || 0;
-            const sellMovingWeek = quickStatus.sellMovingWeek || 0;
-            const movingWeek = buyMovingWeek + sellMovingWeek;
-
-            if (goldilocksFilter && movingWeek > 25000000) return null;
-
-            const spreadPct = ((sellOfferPrice - buyOrderPrice) / buyOrderPrice) * 100.0;
-            if (spreadPct < minSpreadPct || spreadPct > maxSpreadPct) return null;
-
-            const isExpensive = buyOrderPrice > 100000 || ITEM_LIMITS[productId] !== undefined || productId.startsWith("FLAWLESS_");
-            if (strictVolume) {
-                if (movingWeek < 3000000) return null;
-            } else {
-                if (isExpensive) {
-                    const weeklyCoinVolume = movingWeek * buyOrderPrice;
-                    if (movingWeek < 5000 && weeklyCoinVolume < 50000000) return null;
-                } else {
-                    if (movingWeek < 100000) return null;
-                }
-            }
-
-            const buyQueueDepth = sellSummary.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
-            const sellQueueDepth = buySummary.slice(0, 3).reduce((acc, o) => acc + (o.amount || 0), 0);
-
-            if (isExpensive) {
-                if (buyQueueDepth < 30) return null;
-            } else {
-                if (buyQueueDepth < 5000) return null;
-            }
-
-            const gameLimit = getItemLimit(productId);
-
-            const hourlyInstasell = sellMovingWeek > 0 ? (sellMovingWeek / 168.0) : (movingWeek * 0.5) / 168.0;
-            const hourlyInstabuy  = buyMovingWeek > 0 ? (buyMovingWeek / 168.0) : (movingWeek * 0.5) / 168.0;
-
-            if (hourlyInstasell <= 0 || hourlyInstabuy <= 0) return null;
-
-            const buyQueueDelay = buyQueueDepth / hourlyInstasell;
-            const sellQueueDelay = sellQueueDepth / hourlyInstabuy;
-            const queueDelayTotal = buyQueueDelay + sellQueueDelay;
-
-            const unitTimeH = (1.0 / (0.05 * hourlyInstasell)) + (1.0 / (0.05 * hourlyInstabuy));
-
-            if (comeBackInHours !== null && comeBackInHours > 0) {
-                const unitBuyTime = (1.0 / (0.05 * hourlyInstasell)) + buyQueueDelay;
-                if (unitBuyTime > comeBackInHours) return null;
-            }
-
-            const postTaxSell = sellOfferPrice * (1.0 - bazaarTax);
-            const postTaxProfitPerItem = postTaxSell - buyOrderPrice;
-
-            if (postTaxProfitPerItem <= 0) return null;
-
-            const availableTurnoverH = Math.max(0.1, targetTurnoverHours - queueDelayTotal);
-            const maxTurnoverQty = unitTimeH > 0 ? Math.floor(availableTurnoverH / unitTimeH) : 1;
-
-            let maxOrderSize;
-            if (comeBackInHours !== null && comeBackInHours > 0) {
-                const availableBuyH = Math.max(0.05, comeBackInHours - buyQueueDelay);
-                const maxBuyQty = Math.floor(availableBuyH * 0.05 * hourlyInstasell);
-                maxOrderSize = Math.max(1, Math.min(gameLimit, maxTurnoverQty, maxBuyQty));
-            } else {
-                maxOrderSize = Math.max(1, Math.min(gameLimit, maxTurnoverQty));
-            }
-
-            const baseBuyH = maxOrderSize / (0.05 * hourlyInstasell);
-            const baseSellH = maxOrderSize / (0.05 * hourlyInstabuy);
-            const effectiveFlipH = baseBuyH + baseSellH + queueDelayTotal;
-            const maxProfit = maxOrderSize * postTaxProfitPerItem;
-            const profitPerHour = effectiveFlipH > 0 ? (maxProfit / effectiveFlipH) : 0;
-            const roiPct = (postTaxProfitPerItem / buyOrderPrice) * 100.0;
-
-            return {
-                product_id: productId,
-                display_name: cleanItemName(productId),
-                buy_order_price: buyOrderPrice,
-                sell_offer_price: sellOfferPrice,
-                spread_pct: spreadPct,
-                post_tax_profit: postTaxProfitPerItem,
-                roi_pct: roiPct,
-                game_limit: gameLimit,
-                hourly_instasell: hourlyInstasell,
-                hourly_instabuy: hourlyInstabuy,
-                buy_queue_delay: buyQueueDelay,
-                sell_queue_delay: sellQueueDelay,
-                queue_delay_total: queueDelayTotal,
-                unit_time_h: unitTimeH,
-                max_order_size: maxOrderSize,
-                max_profit: maxProfit,
-                profit_per_hour: profitPerHour,
-                buy_queue_depth: buyQueueDepth,
-                sell_queue_depth: sellQueueDepth
-            };
-        }
-
-        function evaluateSlotCount(selectedCandidates, capital, optGoal) {
-            const allocations = {};
-            for (const c of selectedCandidates) allocations[c.product_id] = 1;
-
-            let currentSpent = selectedCandidates.reduce((acc, c) => acc + c.buy_order_price, 0);
-            if (currentSpent > capital) {
-                return { portfolio: [], total_spent: currentSpent, combined_profit_hr: 0, batch_profit: 0, avg_turnover_hours: 0, slots_used: 0 };
-            }
-
-            if (optGoal === 'batch') {
-                const sortedByRoi = [...selectedCandidates].sort((a, b) => b.roi_pct - a.roi_pct);
-                for (const c of sortedByRoi) {
-                    const pid = c.product_id;
-                    const unitPrice = c.buy_order_price;
-                    const remainingCap = capital - currentSpent;
-                    if (remainingCap <= 0) break;
-
-                    const canAddQty = c.max_order_size - allocations[pid];
-                    if (canAddQty > 0) {
-                        const maxAffordable = Math.floor(remainingCap / unitPrice);
-                        const addQty = Math.min(canAddQty, maxAffordable);
-                        allocations[pid] += addQty;
-                        currentSpent += addQty * unitPrice;
-                    }
-                }
-            } else {
-                const stepCapital = Math.max(50000.0, capital / 400.0);
-                while (currentSpent + stepCapital <= capital) {
-                    let bestCand = null;
-                    let bestMarginalGain = -1.0;
-
-                    for (const c of selectedCandidates) {
-                        const pid = c.product_id;
-                        const currQty = allocations[pid];
-                        const unitPrice = c.buy_order_price;
-                        let addQty = Math.max(1, Math.floor(stepCapital / unitPrice));
-
-                        let newQty = currQty + addQty;
-                        if (newQty > c.max_order_size) {
-                            addQty = c.max_order_size - currQty;
-                            if (addQty <= 0) continue;
-                            newQty = c.max_order_size;
-                        }
-
-                        const currTime = c.queue_delay_total + (currQty * c.unit_time_h);
-                        const currProfHr = currTime > 0 ? (currQty * c.post_tax_profit) / currTime : 0;
-                        const newTime = c.queue_delay_total + (newQty * c.unit_time_h);
-                        const newProfHr = newTime > 0 ? (newQty * c.post_tax_profit) / newTime : 0;
-
-                        const costAdded = addQty * unitPrice;
-                        const marginalGain = (newProfHr - currProfHr) / costAdded;
-
-                        if (marginalGain > bestMarginalGain) {
-                            bestMarginalGain = marginalGain;
-                            bestCand = { cand: c, addQty };
-                        }
-                    }
-
-                    if (!bestCand) break;
-
-                    allocations[bestCand.cand.product_id] += bestCand.addQty;
-                    currentSpent += bestCand.addQty * bestCand.cand.buy_order_price;
-                }
-            }
-
-            const rawPortfolio = [];
-            for (const c of selectedCandidates) {
-                const pid = c.product_id;
-                const qty = allocations[pid];
-                const cost = qty * c.buy_order_price;
-                const totalProfit = qty * c.post_tax_profit;
-                const buyH = (qty / (0.05 * c.hourly_instasell)) + c.buy_queue_delay;
-                const sellH = (qty / (0.05 * c.hourly_instabuy)) + c.sell_queue_delay;
-                const totalH = buyH + sellH;
-                const profHr = totalH > 0 ? totalProfit / totalH : 0;
-
-                rawPortfolio.push({
-                    product_id: pid,
-                    display_name: c.display_name,
-                    buy_order_price: c.buy_order_price,
-                    sell_offer_price: c.sell_offer_price,
-                    spread_pct: c.spread_pct,
-                    order_size: qty,
-                    cost: cost,
-                    total_profit: totalProfit,
-                    profit_per_hour: profHr,
-                    roi_pct: c.roi_pct,
-                    buy_hours: buyH,
-                    sell_hours: sellH,
-                    total_hours: totalH,
-                    buy_queue_depth: c.buy_queue_depth,
-                    sell_queue_depth: c.sell_queue_depth
-                });
-            }
-
-            let portfolio = rawPortfolio.filter(x => !(x.order_size <= 1 && (x.cost / capital) < 0.005));
-            if (!portfolio.length) portfolio = rawPortfolio;
-
-            portfolio.sort((a, b) => optGoal === 'batch' ? (b.total_profit - a.total_profit) : (b.profit_per_hour - a.profit_per_hour));
-            const totalSpent = portfolio.reduce((acc, x) => acc + x.cost, 0);
-            const combinedProfitHr = portfolio.reduce((acc, x) => acc + x.profit_per_hour, 0);
-            const batchProfit = portfolio.reduce((acc, x) => acc + x.total_profit, 0);
-            const avgTurnoverH = portfolio.length > 0 ? portfolio.reduce((acc, x) => acc + x.total_hours, 0) / portfolio.length : 0;
-
-            return {
-                portfolio,
-                total_spent: totalSpent,
-                combined_profit_hr: combinedProfitHr,
-                batch_profit: batchProfit,
-                avg_turnover_hours: avgTurnoverH,
-                slots_used: portfolio.length
-            };
-        }
-
-        function optimizePortfolioInternal(params) {
-            const { capital, maxSlots, targetTurnoverHours, comeBackInHours, optGoal, goldilocksFilter, exactSlots } = params;
-            const candidates = [];
-
-            for (const [pid, pdata] of Object.entries(productsData)) {
-                const analysis = analyzeItemCandidate(pid, pdata, {
-                    capital,
-                    targetTurnoverHours,
-                    comeBackInHours,
-                    bazaarTax: BAZAAR_TAX,
-                    minSpreadPct: 1.5,
-                    maxSpreadPct: 15.0,
-                    strictVolume: false,
-                    goldilocksFilter
-                });
-                if (analysis) candidates.push(analysis);
-            }
-
-            if (!candidates.length) {
-                return { portfolio: [], total_spent: 0, combined_profit_hr: 0, batch_profit: 0, slots_used: 0, max_slots: maxSlots, optimization_goal: optGoal, come_back_in_hours: comeBackInHours };
-            }
-
-            if (exactSlots) {
-                if (optGoal === 'batch') candidates.sort((a, b) => b.max_profit - a.max_profit);
-                else candidates.sort((a, b) => b.profit_per_hour - a.profit_per_hour);
-
-                const selectedCandidates = candidates.slice(0, Math.min(candidates.length, maxSlots));
-                const res = evaluateSlotCount(selectedCandidates, capital, optGoal);
-                res.max_slots = maxSlots;
-                res.optimization_goal = optGoal;
-                res.come_back_in_hours = comeBackInHours;
-                return res;
-            }
-
-            // Beam Search across slot counts 1 to maxSlots
-            candidates.sort((a, b) => b.roi_pct - a.roi_pct);
-            const topRoi = candidates.slice(0, 30);
-            candidates.sort((a, b) => b.max_profit - a.max_profit);
-            const topBatch = candidates.slice(0, 30);
-            candidates.sort((a, b) => b.profit_per_hour - a.profit_per_hour);
-            const topVelocity = candidates.slice(0, 30);
-
-            const uniqueCandsMap = {};
-            for (const c of [...topRoi, ...topBatch, ...topVelocity]) uniqueCandsMap[c.product_id] = c;
-            const searchCandidates = Object.values(uniqueCandsMap);
-            searchCandidates.sort((a, b) => a.product_id.localeCompare(b.product_id));
-
-            const candById = {};
-            for (const c of searchCandidates) candById[c.product_id] = c;
-
-            const BEAM_WIDTH = 20;
-            let beams = [[]];
-
-            let bestOverallScore = -1.0;
-            let bestOverallResult = null;
-            const maxK = Math.min(searchCandidates.length, maxSlots);
-            const evaluated = new Set();
-
-            for (let k = 1; k <= maxK; k++) {
-                const nextBeams = [];
-                for (const currentBeam of beams) {
-                    for (const cand of searchCandidates) {
-                        const pid = cand.product_id;
-                        if (currentBeam.includes(pid)) continue;
-
-                        const newCombo = [...currentBeam, pid].sort();
-                        const key = newCombo.join(',');
-                        if (evaluated.has(key)) continue;
-                        evaluated.add(key);
-
-                        const comboCands = newCombo.map(p => candById[p]);
-                        const res = evaluateSlotCount(comboCands, capital, optGoal);
-                        const score = (optGoal === 'batch') ? res.batch_profit : res.combined_profit_hr;
-
-                        if (score > bestOverallScore) {
-                            bestOverallScore = score;
-                            bestOverallResult = res;
-                        }
-
-                        nextBeams.push({ score, combo: newCombo });
-                    }
-                }
-
-                nextBeams.sort((a, b) => b.score - a.score);
-                beams = nextBeams.slice(0, BEAM_WIDTH).map(x => x.combo);
-            }
-
-            if (!bestOverallResult) {
-                bestOverallResult = evaluateSlotCount(candidates.slice(0, maxK), capital, optGoal);
-            }
-
-            bestOverallResult.max_slots = maxSlots;
-            bestOverallResult.optimization_goal = optGoal;
-            bestOverallResult.come_back_in_hours = comeBackInHours;
-            return bestOverallResult;
-        }
-
-        function findOptimalTimeLimit(capital, maxSlots, maxHours, goldilocksFilter) {
-            let bestResult = null;
-            let bestScore = -1.0;
-
-            const steps = Math.max(1, Math.floor(maxHours * 2));
-            for (let step = 1; step <= steps; step++) {
-                const testH = step / 2.0;
-                const res = optimizePortfolioInternal({
-                    capital,
-                    maxSlots,
-                    targetTurnoverHours: testH,
-                    comeBackInHours: testH,
-                    optGoal: 'velocity',
-                    goldilocksFilter,
-                    exactSlots: true
-                });
-
-                const score = res.combined_profit_hr || 0;
-                if (score > bestScore) {
-                    bestScore = score;
-                    bestResult = res;
-                }
-            }
-
-            const bestCbHours = bestResult ? bestResult.come_back_in_hours : maxHours;
-            const optGoal = (bestCbHours >= 4.0) ? 'batch' : 'velocity';
-
-            return optimizePortfolioInternal({
-                capital,
-                maxSlots,
-                targetTurnoverHours: bestCbHours,
-                comeBackInHours: bestCbHours,
-                optGoal,
-                goldilocksFilter,
-                exactSlots: false
-            });
-        }
-
-        async function computePortfolioFlips() {
-            if (!Object.keys(productsData).length) return;
-        
-            const capital = parseNumberInput(
-                document.getElementById('pf-capital')?.value || '220m'
-            );
-        
-            const maxSlots = Math.max(
-                1,
-                parseInt(document.getElementById('pf-slots')?.value || '12', 10)
-            );
-        
-            const cbHours = parseTimeInput(
-                document.getElementById('pf-time')?.value || '5h'
-            );
-        
-            try {
-                const response = await fetch('/api/calculate/portfolio', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        products: productsData,
-                        capital,
-                        max_slots: maxSlots,
-                        cb_hours: cbHours,
-                        auto_time_enabled: autoTimeEnabled,
-                        goldilocks_filter: goldilocksFilter,
-                        bazaar_tax: BAZAAR_TAX
-                    })
-                });
-        
-                if (!response.ok) {
-                    const error = await response.json();
-                    throw new Error(error.detail || `HTTP ${response.status}`);
-                }
-        
-                const results = await response.json();
-        
-                allPortfolioResults = results.portfolio || [];
-        
-                document.getElementById('sb-badge-portfolio').textContent =
-                    allPortfolioResults.length;
-        
-                const totalSpent = results.total_spent || 0;
-                const pctAlloc = capital > 0 ? (totalSpent / capital * 100) : 0;
-        
-                const maxBuyH = allPortfolioResults.length > 0
-                    ? Math.max(...allPortfolioResults.map(x => x.buy_hours))
-                    : 0;
-        
-                portfolioSummaryData = {
-                    capital,
-                    totalSpent,
-                    pctAlloc,
-                    batchProfit: results.batch_profit || 0,
-                    hourlyProfit: results.combined_profit_hr || 0,
-                    maxBuyStr: formatDuration(maxBuyH),
-                    slotsUsed: allPortfolioResults.length,
-                    maxSlots
-                };
-        
-                updatePortfolioSummaryUI();
-        
-            } catch (error) {
-                console.error('Portfolio calculation failed:', error);
-                setStatus(
-                    `<span class="r">Portfolio error: ${esc(error.message)}</span>`
-                );
-            }
-        }
-
-        function updatePortfolioSummaryUI() {
-            document.getElementById('pf-stat-spent').textContent = `${formatCoins(portfolioSummaryData.totalSpent || 0)} coins (${(portfolioSummaryData.pctAlloc || 0).toFixed(1)}%)`;
-            document.getElementById('pf-stat-profit').textContent = `+${formatCoins(portfolioSummaryData.batchProfit || 0)} coins`;
-            document.getElementById('pf-stat-hourly').textContent = `+${formatCoins(portfolioSummaryData.hourlyProfit || 0)} coins/hr`;
-            document.getElementById('pf-stat-time').textContent = `${portfolioSummaryData.maxBuyStr || '~0 mins'}`;
-        }
-
-        /* ─── Durations Calculation Helper for Crafts & Essence ──────── */
-        function calculateGenericDurations(materialsMap, outProd, outQty) {
-            const isInsta = (cfg.inputMode === 'instabuy');
-            const isInstaSell = (cfg.outputMode === 'instasell');
-
-            if (isInsta && isInstaSell) {
-                return { buyHours: 0, sellHours: 0, totalHours: 0, buyStr: 'Instant', sellStr: 'Instant', totalStr: '< 5s' };
-            }
-
-            let maxBuyHours = 0;
-            if (!isInsta) {
-                for (const mat of Object.values(materialsMap)) {
-                    const p = productsData[mat.item_id];
-                    if (!p) continue;
-                    const po = parseOrderBook(p);
-                    const queueDelay = po.buy_queue_depth / Math.max(1.0, po.hourly_instasell);
-                    const fillHours = (mat.qty / Math.max(0.5, po.hourly_instasell * 0.10)) + queueDelay;
-                    if (fillHours > maxBuyHours) maxBuyHours = fillHours;
-                }
-            }
-
-            let sellHours = 0;
-            if (!isInstaSell && outProd) {
-                const po = parseOrderBook(outProd);
-                const queueDelay = po.sell_queue_depth / Math.max(1.0, po.hourly_instabuy);
-                sellHours = (outQty / Math.max(0.5, po.hourly_instabuy * 0.10)) + queueDelay;
-            }
-
-            const totalHours = maxBuyHours + sellHours;
-            return {
-                buyHours: maxBuyHours,
-                sellHours: sellHours,
-                totalHours: totalHours,
-                buyStr: formatDuration(maxBuyHours),
-                sellStr: formatDuration(sellHours),
-                totalStr: formatDuration(totalHours)
-            };
-        }
-
-        
-/* ─── Craft Flipper — Python Backend ─────────────────────── */
-
-async function computeCraftFlips() {
-    if (!Object.keys(productsData).length || !craftRecipesData) return;
-
-    try {
-        // Apply the existing player recipe-unlock filter.
-        let unlockedRecipeIds = null;
-
-        if (activeMemberData && unlockedOnlyFilter) {
-            unlockedRecipeIds = Object.entries(craftRecipesData)
-                .filter(([, recipe]) => isRecipeUnlocked(recipe))
-                .map(([itemId]) => itemId);
-        }
-
-        const response = await fetch('/api/calculate/crafts', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                products: productsData,
-                batch_qty: cfg.batchQty,
-                input_mode: cfg.inputMode,
-                output_mode: cfg.outputMode,
-                sort_by: cfg.sortBy,
-                max_total_time: cfg.maxTotalTime,
-                bazaar_tax: BAZAAR_TAX,
-                unlocked_recipe_ids: unlockedRecipeIds
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                `Craft calculation failed: HTTP ${response.status}`
-            );
-        }
-
-        const data = await response.json();
-
-        allCraftResults = data.results || [];
-
-        document.getElementById('sb-badge-crafts').textContent =
-            allCraftResults.length;
-
-    } catch (error) {
-        console.error('Craft calculation error:', error);
-        allCraftResults = [];
-        document.getElementById('sb-badge-crafts').textContent = '0';
-    }
+    await computeShardFlips();
+    await computeBookFlips();
+    await computeEssenceFlips();
+    await computePortfolioFlips();
+    await computeCraftFlips();
+
+    renderCurrentModule();
+    setStatus(statusText());
 }
 
 
-                /* ─── Essence Flipper (Python API) ─────────────────────────── */
-                async function computeEssenceFlips() {
-                    if (!Object.keys(productsData).length) return;
-        
-                    try {
-                        const response = await fetch('/api/calculate/essence', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify({
-                                products: productsData,
-                                batch_qty: cfg.batchQty,
-                                input_mode: cfg.inputMode,
-                                output_mode: cfg.outputMode,
-                                sort_by: cfg.sortBy,
-                                bazaar_tax: BAZAAR_TAX,
-                                max_total_time: cfg.maxTotalTime
-                            })
-                        });
-        
-                        if (!response.ok) {
-                            const error = await response.json();
-                            throw new Error(error.detail || 'Essence calculation failed');
-                        }
-        
-                        const data = await response.json();
-        
-                        allEssenceResults = data.results || [];
-        
-                        renderEssenceFilters(data.categories || []);
-        
-                        document.getElementById('sb-badge-essence').textContent =
-                            allEssenceResults.length;
-        
-                    } catch (error) {
-                        console.error('Essence calculation error:', error);
-        
-                        allEssenceResults = [];
-                        renderEssenceFilters([]);
-                        document.getElementById('sb-badge-essence').textContent = '0';
-        
-                        setStatus('Essence calculation failed: ' + error.message);
-                    }
-                }
+/* ─── Start Application ─────────────────────────────────────── */
 
-        // One button per essence type that currently has something sellable on the Bazaar
-        function renderEssenceFilters(categories) {
-            const group = document.getElementById('essence-filter-btns');
-            group.innerHTML = '';
-            for (const category of ['all', ...[...categories].sort()]) {
-                const btn = document.createElement('button');
-                btn.className = 'btn' + (activeFilterCategory === category ? ' active' : '');
-                btn.textContent = category === 'all' ? 'All' : category.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-                btn.onclick = () => setFilterCategory(category, btn);
-                group.appendChild(btn);
-            }
-        }
-
-        /* ─── Rendering Dispatcher ────────────────────────────────── */
-        function renderCurrentModule() {
-            if (currentModule === 'shards') renderShardResults();
-            else if (currentModule === 'books') renderBookResults();
-            else if (currentModule === 'portfolio') renderPortfolioResults();
-            else if (currentModule === 'crafts') renderCraftResults();
-            else if (currentModule === 'essence') renderEssenceResults();
-        }
-
-        function renderShardResults() {
-            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
-            const area = document.getElementById('area');
-
-            if (!allShardResults.length && Object.keys(shardPrices).length) {
-                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable shard fusions found matching filters / time limits.</div>`;
-                return;
-            }
-            if (!allShardResults.length) return;
-
-            let list = allShardResults;
-            if (activeFilterCategory !== 'all') list = list.filter(r => r.outRarity.toLowerCase() === activeFilterCategory);
-            if (filter) list = list.filter(r => r.outName.toLowerCase().includes(filter));
-
-            const shown = list.slice(0, cfg.topN);
-            if (!shown.length) { area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No results matching "${esc(filter)}"</div>`; return; }
-
-            const grid = document.createElement('div');
-            grid.className = 'grid';
-            shown.forEach((r, i) => grid.appendChild(makeShardCard(r, i + 1)));
-            area.innerHTML = '';
-            area.appendChild(grid);
-        }
-
-        function makeShardCard(r, rank) {
-            const el = document.createElement('div');
-            el.className = 'card';
-            const rar = r.outRarity.toLowerCase();
-            const rarLbl = rar.slice(0, 3).toUpperCase();
-            const treeHtml = renderShardTreeHtml(r.tree, true);
-
-            const baseListStr = Object.values(r.baseMats)
-                .map(m => `<img src="./shardIcons/${m.code}.png" class="shard-icon" onerror="this.style.display='none'" /> <b>${Math.round(m.total_qty).toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.avg_unit_price)})`)
-                .join(' &nbsp;|&nbsp; ');
-
-            let obBadgeHtml = '';
-            if (cfg.inputMode === 'instabuy' && cfg.outputMode === 'instasell') {
-                obBadgeHtml = r.isOrderBookFullyAvailable 
-                    ? `<div class="ob-badge ok"><span>[OK] ORDER BOOK: <b>${r.actualProducedUnits}/${r.actualProducedUnits} READY</b></span><span style="opacity:0.75">MAX: ${r.maxExecutableCrafts}</span></div>`
-                    : `<div class="ob-badge warn"><span>[!] PARTIAL DEPTH: <b>${r.maxExecutableCrafts}/${r.actualProducedUnits} READY</b></span></div>`;
-            }
-
-            el.innerHTML = `
-                <div class="card-header">
-                    <span class="rank-num">#${rank}</span>
-                    <img src="./shardIcons/${r.outCode}.png" class="shard-icon" onerror="this.style.display='none'" />
-                    <span class="rar-tag ${rar}">${rarLbl}</span>
-                    <span class="shard-name ${rar}">${esc(r.outName)}</span>
-                    <span class="vol-stat">vol: ${fmt(r.outVol)}/wk</span>
-                </div>
-                ${obBadgeHtml}
-                <div class="metrics-block">
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim);font-weight:700">BATCH [ ${r.actualProducedUnits}x UNITS // ⚡ ${r.totalFusions} FUSIONS ]</span>
-                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
-                    </div>
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossBatchRev)}</span>
-                        <span class="mb-profit">+${fmt(r.totalBatchProfit)}</span>
-                    </div>
-                    ${r.fusionsBreakdownStr ? `<div style="font-size:10px;color:var(--text-dim);margin-top:1px">↳ ${esc(r.fusionsBreakdownStr)}</div>` : ''}
-                </div>
-                <div class="timers-block">
-                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
-                </div>
-                <div class="tree-block">
-                    <div class="tree-title"><span>[ CRAFT TREE // 1 CYCLE ]</span><span>MIN YIELD: ${r.minYield}x</span></div>
-                    <div>${treeHtml}</div>
-                </div>
-                <div class="mats-list"><span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[RAW INGREDIENTS TO BUY]:</span>${baseListStr}</div>
-                <div class="unit-bar"><span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.avgUnitSalePrice)}</b></span><span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span></div>
-            `;
-            return el;
-        }
-
-        function renderShardTreeHtml(node, isRoot = false) {
-            const rar = (node.rarity || 'common').toLowerCase();
-            const tagClass = (node.type === 'fuse') ? 'tag-fuse' : (node.type === 'buy_order' ? 'tag-buy' : 'tag-insta');
-            const tagText = (node.type === 'fuse') ? '[FUSE]' : (node.type === 'buy_order' ? '[BUY]' : '[INSTA]');
-            const qtyStr = isRoot ? '' : `<span style="color:var(--text-dim);font-weight:700">${Math.round(node.req_qty || 1)}x</span>`;
-
-            let html = `
-                <div class="tree-node ${isRoot ? 'root' : ''}">
-                    <div class="tree-row">
-                        ${qtyStr}
-                        <img src="./shardIcons/${node.code}.png" class="shard-icon" onerror="this.style.display='none'" />
-                        <span class="shard-name ${rar}" style="font-size:11.5px">${esc(node.name)}</span>
-                        <span class="${tagClass}">${tagText}</span>
-                        ${node.type !== 'fuse' ? `<span style="color:var(--text-dim);font-size:10px">@ ${fmt(node.unit_price)}</span>` : ''}
-                    </div>
-            `;
-            if (node.children && node.children.length > 0) {
-                for (const child of node.children) html += renderShardTreeHtml(child, false);
-            }
-            html += `</div>`;
-            return html;
-        }
-
-        function renderBookResults() {
-            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
-            const area = document.getElementById('area');
-
-            if (!allBookResults.length && Object.keys(bookPrices).length) {
-                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable book combine flips found matching filters / time limits.</div>`;
-                return;
-            }
-            if (!allBookResults.length) return;
-
-            let list = allBookResults;
-            if (activeFilterCategory !== 'all') list = list.filter(r => r.category === activeFilterCategory);
-            if (filter) list = list.filter(r => r.name.toLowerCase().includes(filter) || r.enchantKey.toLowerCase().includes(filter));
-
-            const shown = list.slice(0, cfg.topN);
-            if (!shown.length) { area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No book results matching "${esc(filter)}"</div>`; return; }
-
-            const grid = document.createElement('div');
-            grid.className = 'grid';
-            shown.forEach((r, i) => grid.appendChild(makeBookCard(r, i + 1)));
-            area.innerHTML = '';
-            area.appendChild(grid);
-        }
-
-        function makeBookCard(r, rank) {
-            const el = document.createElement('div');
-            el.className = 'card';
-            const cat = r.category;
-            const treeHtml = renderBookTreeHtml(r.tree, true);
-
-            const baseListStr = Object.values(r.baseMats)
-                .map(m => `<b>${Math.round(m.total_qty).toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.avg_unit_price)})`)
-                .join(' &nbsp;|&nbsp; ');
-
-            let obBadgeHtml = '';
-            if (cfg.inputMode === 'instabuy' && cfg.outputMode === 'instasell') {
-                obBadgeHtml = r.isOrderBookFullyAvailable 
-                    ? `<div class="ob-badge ok"><span>[OK] ORDER BOOK: <b>${r.actualProducedUnits}/${r.actualProducedUnits} READY</b></span><span style="opacity:0.75">MAX: ${r.maxExecutable}</span></div>`
-                    : `<div class="ob-badge warn"><span>[!] PARTIAL DEPTH: <b>${r.maxExecutable}/${r.actualProducedUnits} READY</b></span></div>`;
-            }
-
-            el.innerHTML = `
-                <div class="card-header">
-                    <span class="rank-num">#${rank}</span>
-                    <span class="mod-icon">📖</span>
-                    <span class="rar-tag ${cat}">${cat.toUpperCase()}</span>
-                    <span class="shard-name ${cat}">${esc(r.name)} ${r.level}</span>
-                    <span class="vol-stat">vol: ${fmt(r.volume)}/wk</span>
-                </div>
-                ${obBadgeHtml}
-                <div class="metrics-block">
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim);font-weight:700">BATCH [ ${r.actualProducedUnits}x UNITS // ⚡ ${r.totalCombines} COMBINES ]</span>
-                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
-                    </div>
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossRev)}</span>
-                        <span class="mb-profit">+${fmt(r.totalProfit)}</span>
-                    </div>
-                    ${r.combineBreakdownStr ? `<div style="font-size:10px;color:var(--text-dim);margin-top:1px">↳ ${esc(r.combineBreakdownStr)}</div>` : ''}
-                </div>
-                <div class="timers-block">
-                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
-                </div>
-                <div class="tree-block">
-                    <div class="tree-title"><span>[ COMBINE TREE // 1 UNIT ]</span><span>BASE: L${r.baseLevel} | LIMIT: L${r.combinableLimit}</span></div>
-                    <div>${treeHtml}</div>
-                </div>
-                <div class="mats-list"><span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[RAW BOOKS TO BUY]:</span>${baseListStr}</div>
-                <div class="unit-bar"><span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.avgSalePrice)}</b></span><span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span></div>
-            `;
-            return el;
-        }
-
-        function renderBookTreeHtml(node, isRoot = false) {
-            const tagClass = (node.type === 'combine') ? 'tag-combine' : (node.type === 'buy_order' ? 'tag-buy' : 'tag-insta');
-            const tagText = (node.type === 'combine') ? '[COMBINE]' : (node.type === 'buy_order' ? '[BUY]' : '[INSTA]');
-
-            let html = `
-                <div class="tree-node ${isRoot ? 'root' : ''}">
-                    <div class="tree-row">
-                        <span style="color:var(--yellow);font-weight:700">[L${node.level}]</span>
-                        <span style="font-size:11.5px;color:var(--text)">${esc(node.name)}</span>
-                        <span class="${tagClass}">${tagText}</span>
-                        ${node.type !== 'combine' ? `<span style="color:var(--text-dim);font-size:10px">@ ${fmt(node.unit_cost)}</span>` : ''}
-                    </div>
-            `;
-            if (node.children && node.children.length > 0) {
-                if (node.children.length === 2 && node.children[0].level === node.children[1].level) {
-                    html += `<div style="padding-left:12px;color:var(--text-dim);font-size:10px">↳ 2x [L${node.children[0].level}] ${esc(node.children[0].name)}</div>`;
-                    html += renderBookTreeHtml(node.children[0], false);
-                } else {
-                    for (const child of node.children) html += renderBookTreeHtml(child, false);
-                }
-            }
-            html += `</div>`;
-            return html;
-        }
-
-        /* ─── Portfolio Rendering (Identical to bazaar_gui.py cards & copy buttons) ── */
-        function renderPortfolioResults() {
-            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
-            const area = document.getElementById('area');
-
-            if (!allPortfolioResults.length) {
-                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No viable portfolio slots found for this capital and limits. Click "Find Flips" to scan.</div>`;
-                return;
-            }
-
-            let list = allPortfolioResults;
-            if (filter) list = list.filter(r => r.display_name.toLowerCase().includes(filter) || r.product_id.toLowerCase().includes(filter));
-
-            const grid = document.createElement('div');
-            grid.className = 'grid';
-            list.forEach((r, i) => grid.appendChild(makePortfolioCard(r, i + 1)));
-            area.innerHTML = '';
-            area.appendChild(grid);
-        }
-
-        function makePortfolioCard(r, slotNum) {
-            const el = document.createElement('div');
-            el.className = 'card';
-
-            const buyPriceStr = formatCoins(r.buy_order_price);
-            const sellPriceStr = formatCoins(r.sell_offer_price);
-            const bzCmd = `/bz ${r.product_id}`;
-
-            el.innerHTML = `
-                <div class="card-header">
-                    <span class="rank-num">#${slotNum}:</span>
-                    <span class="mod-icon">💼</span>
-                    <span class="shard-name">${esc(r.display_name)}</span>
-                    <span style="color:var(--text-dim);font-size:10.5px">(${esc(r.product_id)})</span>
-                </div>
-
-                <!-- Fast In-Game Copy Toolbar (from bazaar_gui.py) -->
-                <div class="copy-actions">
-                    <button class="copy-btn" onclick="copyToClipboard('${bzCmd}', this, '[📋 ${bzCmd}]')">[📋 ${bzCmd}]</button>
-                    <button class="copy-btn" onclick="copyToClipboard('${r.order_size}', this, '[📋 Qty: ${r.order_size.toLocaleString()}]')">[📋 Qty: ${r.order_size.toLocaleString()}]</button>
-                    <button class="copy-btn" onclick="copyToClipboard('${r.buy_order_price}', this, '[📋 Buy: ${buyPriceStr}]')">[📋 Buy: ${buyPriceStr}]</button>
-                    <button class="copy-btn" onclick="copyToClipboard('${r.sell_offer_price}', this, '[📋 Sell: ${sellPriceStr}]')">[📋 Sell: ${sellPriceStr}]</button>
-                </div>
-
-                <!-- High-Precision Portfolio Metrics (from bazaar_gui.py) -->
-                <div class="metrics-block">
-                    <div class="mb-top">
-                        <span>📦 Buy Order Size: <b>${r.order_size.toLocaleString()}x units</b> (Total Cost: <b>${formatCoins(r.cost)} coins</b>)</span>
-                        <span class="mb-roi">+${r.roi_pct.toFixed(1)}% ROI</span>
-                    </div>
-                    <div class="mb-top">
-                        <span>📈 Batch Profit: <b class="g">+${formatCoins(r.total_profit)} coins</b></span>
-                        <span class="mb-profit">+${formatCoins(r.profit_per_hour)}/hr</span>
-                    </div>
-                    <div class="mb-top" style="font-size:10.5px;color:var(--text-dim)">
-                        <span>💵 Buy: <b>${buyPriceStr}</b> | 🏷️ Sell: <b>${sellPriceStr}</b> (Spread: <b>${r.spread_pct.toFixed(1)}%</b>)</span>
-                    </div>
-                </div>
-
-                <!-- Detailed Turnover Timers (from bazaar_flipper.py) -->
-                <div class="timers-block">
-                    <span>Buy Fill: <b>${formatDuration(r.buy_hours)}</b></span>
-                    <span>|</span>
-                    <span>Sell Fill: <b>${formatDuration(r.sell_hours)}</b></span>
-                    <span>|</span>
-                    <span>Total Flip Time: <b class="hl">${formatDuration(r.total_hours)}</b></span>
-                </div>
-            `;
-            return el;
-        }
-
-        /* ─── Craft Flipper Rendering ─────────────────────────────── */
-        function renderCraftResults() {
-            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
-            const area = document.getElementById('area');
-
-            if (!allCraftResults.length) {
-                const unlockNotice = activeMemberData && unlockedOnlyFilter ? ' (check player unlocks or toggle Unlocked: OFF)' : '';
-                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable crafts found matching filters / unlocks${unlockNotice}.</div>`;
-                return;
-            }
-
-            let list = allCraftResults;
-            if (activeFilterCategory !== 'all') list = list.filter(r => r.tier.toLowerCase() === activeFilterCategory);
-            if (filter) list = list.filter(r => r.name.toLowerCase().includes(filter) || r.itemId.toLowerCase().includes(filter));
-
-            const shown = list.slice(0, cfg.topN);
-            if (!shown.length) {
-                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No craft results matching "${esc(filter)}"</div>`;
-                return;
-            }
-
-            const grid = document.createElement('div');
-            grid.className = 'grid';
-            shown.forEach((r, i) => grid.appendChild(makeCraftCard(r, i + 1)));
-            area.innerHTML = '';
-            area.appendChild(grid);
-        }
-
-        function makeCraftCard(r, rank) {
-            const el = document.createElement('div');
-            el.className = 'card';
-            const tier = r.tier || 'common';
-            const matListStr = Object.values(r.materials)
-                .map(m => `<b>${m.qty.toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.unit_price)})`)
-                .join(' &nbsp;|&nbsp; ');
-
-            let obBadgeHtml = '';
-            if (cfg.inputMode === 'instabuy' && cfg.outputMode === 'instasell') {
-                obBadgeHtml = r.isOrderBookFullyAvailable 
-                    ? `<div class="ob-badge ok"><span>[OK] ORDER BOOK: <b>${r.actualProducedUnits}/${r.actualProducedUnits} READY</b></span><span style="opacity:0.75">MAX: ${r.maxExecutable}</span></div>`
-                    : `<div class="ob-badge warn"><span>[!] PARTIAL DEPTH: <b>${r.maxExecutable}/${r.actualProducedUnits} READY</b></span></div>`;
-            }
-
-            let reqBadgeStr = '';
-            if (r.requirement) {
-                if (r.requirement.type === 'collection') {
-                    reqBadgeStr = ` | 📜 Req: ${esc(r.requirement.collection_name)} ${r.requirement.tier}`;
-                } else if (r.requirement.type === 'slayer') {
-                    reqBadgeStr = ` | ⚔️ Req: ${esc(r.requirement.name)}`;
-                } else {
-                    reqBadgeStr = ` | 📜 Req: ${esc(r.requirement.name)}`;
-                }
-            }
-
-            el.innerHTML = `
-                <div class="card-header">
-                    <span class="rank-num">#${rank}</span>
-                    <span class="mod-icon">🔨</span>
-                    <span class="rar-tag ${tier}">${tier.toUpperCase()}</span>
-                    <span class="shard-name ${tier}">${esc(r.name)}</span>
-                    <span class="vol-stat">vol: ${fmt(r.volume)}/wk</span>
-                </div>
-
-                ${obBadgeHtml}
-
-                <div class="metrics-block">
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim);font-weight:700">BATCH [ ${r.actualProducedUnits}x UNITS (${r.totalCraftsNeeded} crafts) ]</span>
-                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
-                    </div>
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossRev)}</span>
-                        <span class="mb-profit">+${fmt(r.totalProfit)}</span>
-                    </div>
-                </div>
-
-                <div class="timers-block">
-                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
-                </div>
-
-                <div class="mats-list">
-                    <span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[RECIPE INGREDIENTS]:</span>
-                    ${matListStr}
-                </div>
-
-                <div class="unit-bar">
-                    <span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.salePrice)}</b><span class="req-tag">${reqBadgeStr}</span></span>
-                    <span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span>
-                </div>
-            `;
-            return el;
-        }
-
-        /* ─── Essence Flipper Rendering ───────────────────────────── */
-        function renderEssenceResults() {
-            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
-            const area = document.getElementById('area');
-
-            if (!allEssenceResults.length) {
-                area.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-dim)">[!] No profitable essence conversions found matching filters / time limits.</div>`;
-                return;
-            }
-
-            let list = allEssenceResults;
-            if (activeFilterCategory !== 'all') list = list.filter(r => r.category === activeFilterCategory);
-            if (filter) list = list.filter(r => r.name.toLowerCase().includes(filter) || r.shop.toLowerCase().includes(filter));
-
-            const grid = document.createElement('div');
-            grid.className = 'grid';
-            list.forEach((r, i) => grid.appendChild(makeEssenceCard(r, i + 1)));
-            area.innerHTML = '';
-            area.appendChild(grid);
-        }
-
-        function makeEssenceCard(r, rank) {
-            const el = document.createElement('div');
-            el.className = 'card';
-            const cat = r.category;
-            const matListStr = Object.values(r.materials)
-                .map(m => `<b>${m.qty.toLocaleString()}x</b> ${esc(m.name)} (@ ${fmt(m.unit_price)})`)
-                .join(' &nbsp;|&nbsp; ');
-
-            el.innerHTML = `
-                <div class="card-header">
-                    <span class="rank-num">#${rank}</span>
-                    <span class="mod-icon">🔮</span>
-                    <span class="rar-tag ${cat}">${cat.replace(/_/g, ' ').toUpperCase()} ESSENCE</span>
-                    <span class="shard-name ${cat}">${esc(r.name)}</span>
-                    <span class="vol-stat">vol: ${fmt(r.volume)}/wk</span>
-                </div>
-                <div class="metrics-block">
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim);font-weight:700">SHOP: ${esc(r.shop)}</span>
-                        <span class="mb-roi">+${r.pct.toFixed(1)}% ROI</span>
-                    </div>
-                    <div class="mb-top">
-                        <span style="color:var(--text-dim)">Cost: ${fmt(r.totalBatchCost)} → Rev: ${fmt(r.totalGrossRev)}</span>
-                        <span class="mb-profit">+${fmt(r.totalProfit)}</span>
-                    </div>
-                </div>
-                <div class="timers-block">
-                    <span>IN: <b>${r.durations.buyStr}</b></span> | <span>OUT: <b>${r.durations.sellStr}</b></span> | <span>TOTAL: <b class="hl">${r.durations.totalStr}</b></span>
-                </div>
-                <div class="mats-list"><span style="color:var(--text-dim);font-weight:700;display:block;margin-bottom:2px">[REQUIRED ESSENCE & MATERIALS]:</span>${matListStr}</div>
-                <div class="unit-bar"><span>PER UNIT: Cost <b>${fmt(r.unitCost)}</b> → Sell <b>${fmt(r.salePrice)}</b></span><span>PROFIT: <b class="p">+${fmt(r.unitProfit)}</b></span></div>
-            `;
-            return el;
-        }
-
-        /* ─── Helpers ─────────────────────────────────────────────── */
-        function fmt(n) {
-            if (n === undefined || n === null || isNaN(n)) return '0';
-            const a = Math.abs(n);
-            if (a >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-            if (a >= 1e6) return (n / 1e6).toFixed(2) + 'M';
-            if (a >= 1e3) return (n / 1e3).toFixed(1) + 'K';
-            return Math.round(n).toLocaleString();
-        }
-
-        function formatCoins(val) {
-            if (val === undefined || val === null || isNaN(val)) return '0';
-            const a = Math.abs(val);
-            if (a >= 100000) return val.toLocaleString(undefined, { maximumFractionDigits: 0 });
-            if (a >= 1000) return val.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-            return val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function formatDuration(hours) {
-            if (hours <= 0) return '< 5s';
-            if (hours < (1.0 / 60.0)) {
-                const secs = Math.max(1, Math.round(hours * 3600));
-                return `~${secs} sec${secs !== 1 ? 's' : ''}`;
-            }
-            if (hours < 1.0) {
-                const mins = Math.max(1, Math.round(hours * 60));
-                return `~${mins} min${mins !== 1 ? 's' : ''}`;
-            }
-            if (hours < 24.0) {
-                return `~${hours.toFixed(1)} hrs`;
-            }
-            const days = hours / 24.0;
-            return `~${days.toFixed(1)} days (${hours.toFixed(0)}h)`;
-        }
-
-        function esc(s) {
-            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        function setStatus(html) {
-            document.getElementById('stext').innerHTML = html;
-        }
-
-        function statusText() {
-            const timeLimitStr = cfg.maxTotalTime ? ` (within ${formatDuration(cfg.maxTotalTime)})` : '';
-            if (currentModule === 'shards') {
-                return `[BAZAAR LIVE] <b>${Object.keys(shardPrices).length}</b> shards active | <span class="g">${allShardResults.length.toLocaleString()}</span> profitable flips verified for <b>${cfg.batchQty} units</b>${timeLimitStr}`;
-            } else if (currentModule === 'books') {
-                return `[BAZAAR LIVE] <b>${Object.keys(bookPrices).length}</b> enchants active | <span class="g">${allBookResults.length.toLocaleString()}</span> profitable combines verified for <b>${cfg.batchQty} units</b>${timeLimitStr}`;
-            } else if (currentModule === 'portfolio') {
-                return `[PORTFOLIO LIVE] <b>${allPortfolioResults.length}</b> optimal slots active | Expected batch profit: <span class="g">+${formatCoins(portfolioSummaryData.batchProfit || 0)} coins</span>`;
-            } else if (currentModule === 'crafts') {
-                const profLabel = activeMemberData ? ` | Player: <span class="y"><b>${getActiveProfileCuteName()}</b></span> (${allCraftResults.length} unlocked)` : '';
-                return `[CRAFTS LIVE] <b>${allCraftResults.length}</b> verified craft flips active for <b>${cfg.batchQty} units</b>${timeLimitStr}${profLabel}`;
-            } else {
-                return `[ESSENCE LIVE] <b>${allEssenceResults.length}</b> profitable essence conversions verified for <b>${cfg.batchQty} units</b>${timeLimitStr}`;
-            }
-        }
-
-        function updateTs() {
-            if (!lastUpdated) return;
-            const ts = lastUpdated.toLocaleTimeString();
-            document.getElementById('sts').textContent = ts;
-            document.getElementById('sb-time').textContent = ts;
-        }
-
-        function setBatchQty(qty) {
-            const val = Math.max(1, parseInt(qty, 10) || 1);
-            cfg.batchQty = val;
-            const input = document.getElementById('batch-qty');
-            if (input && parseInt(input.value, 10) !== val && qty !== '') input.value = val;
-
-            document.getElementById('stat-batch-val').textContent = `${val} units`;
-            recompute();
-        }
-
-        function applyPreset(preset) {
-            if (preset === 'insta') {
-                cfg.inputMode = 'instabuy';
-                cfg.outputMode = 'instasell';
-                document.getElementById('preset-insta').className = 'btn active b';
-                document.getElementById('preset-buyorder').className = 'btn';
-            } else {
-                cfg.inputMode = 'buy_order';
-                cfg.outputMode = 'sell_order';
-                document.getElementById('preset-buyorder').className = 'btn active g';
-                document.getElementById('preset-insta').className = 'btn';
-            }
-            updateToggles();
-            recompute();
-        }
-
-        function updateToggles() {
-            const ib = document.getElementById('btn-instabuy');
-            const bo = document.getElementById('btn-buyorder');
-            const so = document.getElementById('btn-sellorder');
-            const is = document.getElementById('btn-instasell');
-
-            if (ib) ib.className = 'btn' + (cfg.inputMode === 'instabuy' ? ' active b' : '');
-            if (bo) bo.className = 'btn' + (cfg.inputMode === 'buy_order' ? ' active g' : '');
-            if (so) so.className = 'btn' + (cfg.outputMode === 'sell_order' ? ' active p' : '');
-            if (is) is.className = 'btn' + (cfg.outputMode === 'instasell' ? ' active b' : '');
-        }
-
-        function setInputMode(mode) {
-            cfg.inputMode = mode;
-            updateToggles();
-            recompute();
-        }
-
-        function setOutputMode(mode) {
-            cfg.outputMode = mode;
-            updateToggles();
-            recompute();
-        }
-
-        function setBazaarTax(pct) {
-            const value = parseFloat(pct);
-            if (!(value >= 0 && value <= 100)) return;
-            BAZAAR_TAX = value / 100;
-            localStorage.setItem('bazaar_tax_pct', String(value));
-            recompute();
-        }
-
-        function setSortBy(sort) {
-            cfg.sortBy = sort;
-            ['percent', 'profit', 'fusions', 'time'].forEach(k => {
-                const b = document.getElementById(`btn-${k}`);
-                if (b) b.className = 'btn' + (sort === k ? ' active' : '');
-            });
-            recompute();
-        }
-
-        function setFilterCategory(cat, btn) {
-            activeFilterCategory = cat;
-            const containerMap = {
-                'shards': 'filter-group-shards',
-                'books': 'filter-group-books',
-                'crafts': 'filter-group-crafts',
-                'essence': 'filter-group-essence'
-            };
-            const contId = containerMap[currentModule];
-            if (contId) {
-                const container = document.getElementById(contId);
-                if (container) container.querySelectorAll('.btn').forEach(p => p.classList.remove('active'));
-            }
-            btn.classList.add('active');
-            renderCurrentModule();
-        }
-
-        
-        async function recompute() {
-            if (!Object.keys(productsData).length) return;
-
-            await computeShardFlips();
-
-            await computeBookFlips();
-            await computeEssenceFlips();
-            await computePortfolioFlips();
-            computeCraftFlips();
-
-            renderCurrentModule();
-            setStatus(statusText());
-        }
-
-
-        init();
-    
+init();
