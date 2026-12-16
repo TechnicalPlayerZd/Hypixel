@@ -519,6 +519,7 @@
             return (slayerXp[type] || []).filter(needed => xp >= needed).length;
         }
 
+        
         async function refreshPrices() {
             setStatus('Fetching Bazaar data from backend...');
 
@@ -536,7 +537,8 @@
                 bookPrices = data.bookPrices || {};
                 lastUpdated = new Date(data.fetchedAt);
 
-                computeShardFlips();
+                await computeShardFlips();
+
                 computeBookFlips();
                 computePortfolioFlips();
                 computeCraftFlips();
@@ -555,6 +557,7 @@
                 console.error(error);
             }
         }
+
 
         /* ─── Data Freshness ──────────────────────────────────────── */
         function formatDataAge(ms) {
@@ -763,367 +766,72 @@
             }, 1400);
         }
 
-        /* ─── Shard Fusion Algorithms ─────────────────────────────── */
-        let optShardCost = {};
-        let optShardRecipe = {};
+        
+    /* ─── Shard Fusion Algorithms ─────────────────────────────── */
 
-        function computeShardOptimalCrafts() {
-            if (!fusionData || !Object.keys(shardPrices).length) return;
-            const { shards, recipes } = fusionData;
-            const isInsta = (cfg.inputMode === 'instabuy');
+    async function computeShardFlips() {
+        if (!fusionData || !Object.keys(shardPrices).length) {
+            allShardResults = [];
+            const badge = document.getElementById('sb-badge-shards');
+            if (badge) badge.textContent = '0';
+            return;
+        }
 
-            optShardCost = {};
-            optShardRecipe = {};
+        try {
+            const response = await fetch('/api/shards/calculate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    products: productsData,
+                    batch_qty: Math.max(1, parseInt(cfg.batchQty, 10) || 1),
+                    input_mode: cfg.inputMode,
+                    output_mode: cfg.outputMode,
+                    bazaar_tax: BAZAAR_TAX,
+                    sort_by: cfg.sortBy,
+                    max_total_time: cfg.maxTotalTime
+                })
+            });
 
-            for (const [code, s] of Object.entries(shards)) {
-                const p = shardPrices[s.internal_id];
-                if (!p) continue;
-                const directCost = isInsta ? p.sell_offer_p : p.buy_order_p;
-                if (directCost > 0) {
-                    optShardCost[code] = directCost;
-                }
-                optShardRecipe[code] = null;
-            }
+            if (!response.ok) {
+                let detail = `Backend returned HTTP ${response.status}`;
 
-            for (let iter = 0; iter < 10; iter++) {
-                let updated = false;
-                for (const [outCode, qtyMap] of Object.entries(recipes)) {
-                    for (const [qtyStr, pairs] of Object.entries(qtyMap)) {
-                        const outQty = parseInt(qtyStr, 10);
-                        for (const [in1Code, in2Code] of pairs) {
-                            if (optShardCost[in1Code] !== undefined && optShardCost[in2Code] !== undefined) {
-                                const q1 = shards[in1Code].fuse_amount;
-                                const q2 = shards[in2Code].fuse_amount;
-                                const fusionCost = (q1 * optShardCost[in1Code] + q2 * optShardCost[in2Code]) / outQty;
-                                const currentCost = optShardCost[outCode] !== undefined ? optShardCost[outCode] : Infinity;
-
-                                if (fusionCost < currentCost - 1e-4) {
-                                    optShardCost[outCode] = fusionCost;
-                                    optShardRecipe[outCode] = {
-                                        in1: in1Code, q1,
-                                        in2: in2Code, q2,
-                                        outQty,
-                                        unitCost: fusionCost
-                                    };
-                                    updated = true;
-                                }
-                            }
-                        }
+                try {
+                    const errorData = await response.json();
+                    if (errorData.detail) {
+                        detail = errorData.detail;
                     }
-                }
-                if (!updated) break;
+                } catch (_) {}
+
+                throw new Error(detail);
             }
+
+            const data = await response.json();
+
+            allShardResults = Array.isArray(data.results)
+                ? data.results
+                : [];
+
+            const badge = document.getElementById('sb-badge-shards');
+            if (badge) {
+                badge.textContent = allShardResults.length;
+            }
+
+        } catch (error) {
+            console.error('Shard calculation failed:', error);
+
+            allShardResults = [];
+
+            const badge = document.getElementById('sb-badge-shards');
+            if (badge) badge.textContent = '0';
+
+            setStatus(
+                `<span class="r">SHARD CALCULATION ERROR: ${esc(error.message)}</span>`
+            );
         }
+    }
 
-        function buildShardCraftTree(shardCode, depth = 0, visited = new Set()) {
-            const { shards } = fusionData;
-            const s = shards[shardCode];
-            const rec = optShardRecipe[shardCode];
-            const p = shardPrices[s.internal_id];
-            const isInsta = (cfg.inputMode === 'instabuy');
-            const directUnitCost = p ? (isInsta ? p.sell_offer_p : p.buy_order_p) : 0;
-
-            if (!rec || visited.has(shardCode) || depth >= 6) {
-                return {
-                    type: isInsta ? 'insta' : 'buy_order',
-                    code: shardCode,
-                    internal_id: s.internal_id,
-                    name: s.name,
-                    rarity: s.rarity,
-                    unit_price: directUnitCost,
-                    children: []
-                };
-            }
-
-            const newVisited = new Set(visited);
-            newVisited.add(shardCode);
-
-            const child1 = buildShardCraftTree(rec.in1, depth + 1, newVisited);
-            child1.req_qty = rec.q1;
-
-            const child2 = buildShardCraftTree(rec.in2, depth + 1, newVisited);
-            child2.req_qty = rec.q2;
-
-            return {
-                type: 'fuse',
-                code: shardCode,
-                internal_id: s.internal_id,
-                name: s.name,
-                rarity: s.rarity,
-                out_qty: rec.outQty,
-                unit_cost: rec.unitCost,
-                children: [child1, child2]
-            };
-        }
-
-        function calculateShardBatchTreeAndFusions(shardCode, neededUnits, depth = 0, visited = new Set(), accBaseMats = {}, accFusions = { total: 0, steps: {} }) {
-            const { shards } = fusionData;
-            const s = shards[shardCode];
-            const rec = optShardRecipe[shardCode];
-            const p = shardPrices[s.internal_id];
-            const isInsta = (cfg.inputMode === 'instabuy');
-            const directUnitCost = p ? (isInsta ? p.sell_offer_p : p.buy_order_p) : 0;
-
-            if (!rec || visited.has(shardCode) || depth >= 6) {
-                if (!accBaseMats[shardCode]) {
-                    accBaseMats[shardCode] = {
-                        code: shardCode,
-                        name: s.name,
-                        internal_id: s.internal_id,
-                        total_qty: 0,
-                        unit_price: directUnitCost
-                    };
-                }
-                accBaseMats[shardCode].total_qty += neededUnits;
-                return;
-            }
-
-            const newVisited = new Set(visited);
-            newVisited.add(shardCode);
-
-            const craftCycles = Math.ceil(neededUnits / rec.outQty);
-            
-            accFusions.total += craftCycles;
-            if (!accFusions.steps[shardCode]) {
-                accFusions.steps[shardCode] = { name: s.name, count: 0 };
-            }
-            accFusions.steps[shardCode].count += craftCycles;
-
-            const in1Needed = craftCycles * rec.q1;
-            const in2Needed = craftCycles * rec.q2;
-
-            calculateShardBatchTreeAndFusions(rec.in1, in1Needed, depth + 1, newVisited, accBaseMats, accFusions);
-            calculateShardBatchTreeAndFusions(rec.in2, in2Needed, depth + 1, newVisited, accBaseMats, accFusions);
-        }
-
-        function computeShardFlips() {
-            if (!fusionData || !Object.keys(shardPrices).length) return;
-            computeShardOptimalCrafts();
-            const { shards, recipes } = fusionData;
-            const userTargetQty = Math.max(1, parseInt(cfg.batchQty, 10) || 1);
-            const isInstaBuy = (cfg.inputMode === 'instabuy');
-            const isInstaSell = (cfg.outputMode === 'instasell');
-            const out = [];
-
-            for (const [outCode, qtyMap] of Object.entries(recipes)) {
-                const outShard = shards[outCode];
-                if (!outShard) continue;
-                const outId = outShard.internal_id;
-                const pOut = shardPrices[outId];
-                if (!pOut) continue;
-
-                const outVol = pOut.volume;
-
-                for (const [qtyStr, pairs] of Object.entries(qtyMap)) {
-                    const minYield = parseInt(qtyStr, 10);
-                    for (const [in1Code, in2Code] of pairs) {
-                        const s1 = shards[in1Code], s2 = shards[in2Code];
-                        if (!s1 || !s2) continue;
-
-                        const q1 = s1.fuse_amount;
-                        const q2 = s2.fuse_amount;
-                        const cost1 = optShardCost[in1Code] !== undefined ? optShardCost[in1Code] : (shardPrices[s1.internal_id] ? shardPrices[s1.internal_id].buy_order_p : Infinity);
-                        const cost2 = optShardCost[in2Code] !== undefined ? optShardCost[in2Code] : (shardPrices[s2.internal_id] ? shardPrices[s2.internal_id].buy_order_p : Infinity);
-
-                        if (!isFinite(cost1) || !isFinite(cost2)) continue;
-
-                        const craftCycles = Math.max(1, Math.ceil(userTargetQty / minYield));
-                        const actualProducedUnits = craftCycles * minYield;
-
-                        const tree = {
-                            type: 'fuse',
-                            code: outCode,
-                            internal_id: outId,
-                            name: outShard.name,
-                            rarity: outShard.rarity,
-                            out_qty: minYield,
-                            children: [
-                                { ...buildShardCraftTree(in1Code, 1, new Set([outCode])), req_qty: q1 },
-                                { ...buildShardCraftTree(in2Code, 1, new Set([outCode])), req_qty: q2 }
-                            ]
-                        };
-
-                        const baseMats = {};
-                        const accFusions = { total: craftCycles, steps: { [outCode]: { name: outShard.name, count: craftCycles } } };
-                        const in1Needed = craftCycles * q1;
-                        const in2Needed = craftCycles * q2;
-                        calculateShardBatchTreeAndFusions(in1Code, in1Needed, 1, new Set([outCode]), baseMats, accFusions);
-                        calculateShardBatchTreeAndFusions(in2Code, in2Needed, 1, new Set([outCode]), baseMats, accFusions);
-
-                        const totalFusions = accFusions.total;
-                        const fusionStepsList = Object.values(accFusions.steps);
-                        const fusionsBreakdownStr = fusionStepsList.length > 1
-                            ? fusionStepsList.map(st => `${st.count}x ${st.name}`).join(' + ')
-                            : '';
-
-                        let totalBatchMatCost = 0.0;
-                        let maxExecutableCrafts = Infinity;
-                        const batchMatBreakdown = {};
-
-                        for (const [matCode, matInfo] of Object.entries(baseMats)) {
-                            const pMat = shardPrices[matInfo.internal_id];
-                            if (!pMat) continue;
-                            const totalMatNeeded = matInfo.total_qty;
-
-                            let avgUnitMatPrice = pMat.sell_offer_p;
-                            let filledQty = totalMatNeeded;
-
-                            if (isInstaBuy) {
-                                const buyRes = calculateWeightedInstaBuy(pMat.buy_summary, totalMatNeeded);
-                                if (buyRes.filledQty > 0) {
-                                    avgUnitMatPrice = buyRes.avgPrice;
-                                    filledQty = buyRes.filledQty;
-                                }
-                                const perUnitRatio = Math.max(1, totalMatNeeded / actualProducedUnits);
-                                const craftsSupported = Math.floor(pMat.total_buy_avail / perUnitRatio);
-                                if (craftsSupported < maxExecutableCrafts) {
-                                    maxExecutableCrafts = craftsSupported;
-                                }
-                            } else {
-                                avgUnitMatPrice = pMat.buy_order_p;
-                            }
-
-                            const matTotalCost = avgUnitMatPrice * totalMatNeeded;
-                            totalBatchMatCost += matTotalCost;
-                            batchMatBreakdown[matCode] = {
-                                ...matInfo,
-                                total_qty: totalMatNeeded,
-                                avg_unit_price: avgUnitMatPrice,
-                                total_cost: matTotalCost,
-                                filled_qty: filledQty,
-                                total_avail: pMat.total_buy_avail
-                            };
-                        }
-
-                        let avgUnitSalePrice = pOut.sell_offer_p;
-                        let filledOutputQty = actualProducedUnits;
-
-                        if (isInstaSell) {
-                            const sellRes = calculateWeightedInstaSell(pOut.sell_summary, actualProducedUnits);
-                            if (sellRes.filledQty > 0) {
-                                avgUnitSalePrice = sellRes.avgPrice;
-                                filledOutputQty = sellRes.filledQty;
-                            }
-                            if (pOut.total_sell_avail < maxExecutableCrafts) {
-                                maxExecutableCrafts = pOut.total_sell_avail;
-                            }
-                        } else {
-                            avgUnitSalePrice = pOut.sell_offer_p;
-                        }
-
-                        if (maxExecutableCrafts === Infinity) maxExecutableCrafts = 999;
-
-                        const totalGrossBatchRev = avgUnitSalePrice * actualProducedUnits;
-                        const totalBatchTax = totalGrossBatchRev * BAZAAR_TAX;
-                        const totalNetBatchRev = totalGrossBatchRev - totalBatchTax;
-                        const totalBatchProfit = totalNetBatchRev - totalBatchMatCost;
-
-                        if (totalBatchProfit <= 0) continue;
-
-                        const unitCost = totalBatchMatCost / actualProducedUnits;
-                        const unitProfit = totalBatchProfit / actualProducedUnits;
-                        const roiPct = totalBatchMatCost > 0 ? (totalBatchProfit / totalBatchMatCost * 100.0) : 0;
-
-                        const durations = calculateShardDurations(baseMats, outId, actualProducedUnits);
-
-                        // Max Total Time Filter
-                        if (cfg.maxTotalTime !== null && durations.totalHours > cfg.maxTotalTime) {
-                            continue;
-                        }
-
-                        out.push({
-                            outCode,
-                            outName: outShard.name,
-                            outRarity: outShard.rarity,
-                            outInternalId: outId,
-                            outVol,
-                            in1Name: s1.name,
-                            in2Name: s2.name,
-                            minYield,
-                            craftCycles,
-                            actualProducedUnits,
-                            totalFusions,
-                            fusionsBreakdownStr,
-                            totalBatchCost: totalBatchMatCost,
-                            totalGrossBatchRev,
-                            totalBatchTax,
-                            totalBatchProfit,
-                            unitCost,
-                            avgUnitSalePrice,
-                            unitProfit,
-                            pct: roiPct,
-                            maxExecutableCrafts,
-                            isOrderBookFullyAvailable: (maxExecutableCrafts >= actualProducedUnits),
-                            tree,
-                            baseMats: batchMatBreakdown,
-                            durations
-                        });
-                    }
-                }
-            }
-
-            const bestPerShard = {};
-            for (const r of out) {
-                const existing = bestPerShard[r.outCode];
-                if (!existing || (cfg.sortBy === 'percent' ? r.pct > existing.pct : r.totalBatchProfit > existing.totalBatchProfit)) {
-                    bestPerShard[r.outCode] = r;
-                }
-            }
-
-            const deduped = Object.values(bestPerShard);
-
-            if (cfg.sortBy === 'percent') {
-                deduped.sort((a, b) => b.pct - a.pct);
-            } else if (cfg.sortBy === 'time') {
-                deduped.sort((a, b) => a.durations.totalHours - b.durations.totalHours);
-            } else if (cfg.sortBy === 'fusions') {
-                deduped.sort((a, b) => a.totalFusions - b.totalFusions);
-            } else {
-                deduped.sort((a, b) => b.totalBatchProfit - a.totalBatchProfit);
-            }
-
-            allShardResults = deduped;
-            document.getElementById('sb-badge-shards').textContent = allShardResults.length;
-        }
-
-        function calculateShardDurations(baseMats, outInternalId, outQty) {
-            const isInsta = (cfg.inputMode === 'instabuy');
-            const isInstaSell = (cfg.outputMode === 'instasell');
-
-            if (isInsta && isInstaSell) {
-                return { buyHours: 0, sellHours: 0, totalHours: 0, buyStr: 'Instant', sellStr: 'Instant', totalStr: '< 5s' };
-            }
-
-            let maxBuyHours = 0;
-            if (!isInsta) {
-                for (const mat of Object.values(baseMats)) {
-                    const p = shardPrices[mat.internal_id];
-                    if (!p) continue;
-                    const queueDelay = p.buy_queue_depth / Math.max(1.0, p.hourly_instasell);
-                    const fillHours = (mat.total_qty / Math.max(0.5, p.hourly_instasell * 0.10)) + queueDelay;
-                    if (fillHours > maxBuyHours) maxBuyHours = fillHours;
-                }
-            }
-
-            let sellHours = 0;
-            if (!isInstaSell) {
-                const p = shardPrices[outInternalId];
-                if (p) {
-                    const queueDelay = p.sell_queue_depth / Math.max(1.0, p.hourly_instabuy);
-                    sellHours = (outQty / Math.max(0.5, p.hourly_instabuy * 0.10)) + queueDelay;
-                }
-            }
-
-            const totalHours = maxBuyHours + sellHours;
-            return {
-                buyHours: maxBuyHours,
-                sellHours: sellHours,
-                totalHours: totalHours,
-                buyStr: formatDuration(maxBuyHours),
-                sellStr: formatDuration(sellHours),
-                totalStr: formatDuration(totalHours)
-            };
-        }
 
         /* ─── Enchanted Book Flipper Algorithms ───────────────────── */
         function getBookCombinableLimit(enchantName, bzLevels) {
@@ -2747,16 +2455,21 @@
             renderCurrentModule();
         }
 
-        function recompute() {
+        
+        async function recompute() {
             if (!Object.keys(productsData).length) return;
-            computeShardFlips();
+
+            await computeShardFlips();
+
             computeBookFlips();
             computePortfolioFlips();
             computeCraftFlips();
             computeEssenceFlips();
+
             renderCurrentModule();
             setStatus(statusText());
         }
+
 
         init();
     

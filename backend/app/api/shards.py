@@ -1,5 +1,7 @@
+
 import json
 from pathlib import Path
+from typing import Any
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -13,16 +15,17 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 class ShardCalculationRequest(BaseModel):
+    products: dict[str, Any]
     batch_qty: int = Field(default=10, ge=1, le=100000)
-    input_mode: str = "buy_order"
-    output_mode: str = "sell_order"
+    input_mode: str = "instabuy"
+    output_mode: str = "instasell"
     bazaar_tax: float = Field(default=0.01125, ge=0, le=1)
     sort_by: str = "percent"
-    max_total_time: float | None = None
+    max_total_time: float | None = Field(default=None, ge=0)
 
 
 def load_fusion_data():
-    path = ROOT / "fusion-data.json"
+    path = ROOT / "data/fusion-data.json"
 
     try:
         with path.open(encoding="utf-8") as file:
@@ -46,24 +49,7 @@ async def calculate_shards(request: ShardCalculationRequest):
         raise HTTPException(400, "Invalid sort_by")
 
     fusion_data = load_fusion_data()
-
-    # Retrieve current Bazaar data.
-    import httpx
-
-    try:
-        async with httpx.AsyncClient(timeout=20) as client:
-            response = await client.get(
-                "https://api.hypixel.net/v2/skyblock/bazaar"
-            )
-            response.raise_for_status()
-            products = response.json().get("products", {})
-    except httpx.HTTPError as error:
-        raise HTTPException(
-            status_code=502,
-            detail=f"Bazaar request failed: {error}",
-        ) from error
-
-    shard_prices = build_shard_price_map(products)
+    shard_prices = build_shard_price_map(request.products)
 
     results = compute_shard_flips(
         fusion_data=fusion_data,
