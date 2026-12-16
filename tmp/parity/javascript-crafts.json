@@ -1,0 +1,1456 @@
+[
+  {
+    "itemId": "HOT_BAIT",
+    "name": "Hot Bait",
+    "tier": "uncommon",
+    "outputPerCraft": 16,
+    "totalCraftsNeeded": 1,
+    "materials": {
+      "BLAZE_ASHES": {
+        "item_id": "BLAZE_ASHES",
+        "name": "Blaze Ashes",
+        "qty": 1,
+        "per_craft_qty": 1,
+        "unit_price": 66.6,
+        "total_cost": 66.6
+      },
+      "MAGMA_FISH": {
+        "item_id": "MAGMA_FISH",
+        "name": "Magmafish",
+        "qty": 1,
+        "per_craft_qty": 1,
+        "unit_price": 76.8,
+        "total_cost": 76.8
+      }
+    },
+    "totalBatchCost": 143.39999999999998,
+    "totalGrossRev": 659.2,
+    "totalTax": 7.416,
+    "totalProfit": 508.384,
+    "unitCost": 8.962499999999999,
+    "salePrice": 41.2,
+    "unitProfit": 31.774,
+    "pct": 354.52161785216185,
+    "actualProducedUnits": 16,
+    "maxExecutable": 133858,
+    "isOrderBookFullyAvailable": true,
+    "volume": 10999701,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "MAGMA_FISH",
+      "collection_name": "Magmafish",
+      "tier": 2,
+      "tier_code": "MAGMA_FISH_2",
+      "amount_required": 100
+    }
+  },
+  {
+    "itemId": "ENCHANTED_WILD_ROSE",
+    "name": "Enchanted Wild Rose",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "WILD_ROSE": {
+        "item_id": "WILD_ROSE",
+        "name": "Wild Rose",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 0.5,
+        "total_cost": 800
+      }
+    },
+    "totalBatchCost": 800,
+    "totalGrossRev": 3200,
+    "totalTax": 36,
+    "totalProfit": 2364,
+    "unitCost": 80,
+    "salePrice": 320,
+    "unitProfit": 236.4,
+    "pct": 295.5,
+    "actualProducedUnits": 10,
+    "maxExecutable": 3385,
+    "isOrderBookFullyAvailable": true,
+    "volume": 30558960,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "WILD_ROSE",
+      "collection_name": "Wild Rose",
+      "tier": 1,
+      "tier_code": "WILD_ROSE_1",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "ENCHANTED_RAW_CHICKEN",
+    "name": "Enchanted Raw Chicken",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "RAW_CHICKEN": {
+        "item_id": "RAW_CHICKEN",
+        "name": "Raw Chicken",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 1.1,
+        "total_cost": 1760.0000000000002
+      }
+    },
+    "totalBatchCost": 1760.0000000000002,
+    "totalGrossRev": 5720,
+    "totalTax": 64.35,
+    "totalProfit": 3895.6499999999996,
+    "unitCost": 176.00000000000003,
+    "salePrice": 572,
+    "unitProfit": 389.56499999999994,
+    "pct": 221.34374999999994,
+    "actualProducedUnits": 10,
+    "maxExecutable": 5384,
+    "isOrderBookFullyAvailable": true,
+    "volume": 5434635,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "RAW_CHICKEN",
+      "collection_name": "Raw Chicken",
+      "tier": 4,
+      "tier_code": "RAW_CHICKEN_4",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "SMALL_ENCHANTED_CHEST",
+    "name": "Small Storage",
+    "tier": "common",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "LOG": {
+        "item_id": "LOG",
+        "name": "Oak Log",
+        "qty": 640,
+        "per_craft_qty": 64,
+        "unit_price": 24.99484375,
+        "total_cost": 15996.7
+      }
+    },
+    "totalBatchCost": 15996.7,
+    "totalGrossRev": 29997,
+    "totalTax": 337.46625,
+    "totalProfit": 13662.833749999998,
+    "unitCost": 1599.67,
+    "salePrice": 2999.7,
+    "unitProfit": 1366.2833749999998,
+    "pct": 85.41032681740607,
+    "actualProducedUnits": 10,
+    "maxExecutable": 0,
+    "isOrderBookFullyAvailable": false,
+    "volume": 3129,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "LOG",
+      "collection_name": "Oak Log",
+      "tier": 4,
+      "tier_code": "LOG_4",
+      "amount_required": 500
+    }
+  },
+  {
+    "itemId": "ENCHANTED_NETHERRACK",
+    "name": "Enchanted Netherrack",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "NETHERRACK": {
+        "item_id": "NETHERRACK",
+        "name": "Netherrack",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 0.3,
+        "total_cost": 480
+      }
+    },
+    "totalBatchCost": 480,
+    "totalGrossRev": 795,
+    "totalTax": 8.94375,
+    "totalProfit": 306.05625,
+    "unitCost": 48,
+    "salePrice": 79.5,
+    "unitProfit": 30.605624999999996,
+    "pct": 63.76171874999999,
+    "actualProducedUnits": 10,
+    "maxExecutable": 247,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1182985,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "NETHERRACK",
+      "collection_name": "Netherrack",
+      "tier": 4,
+      "tier_code": "NETHERRACK_4",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "FLAWED_PERIDOT_GEM",
+    "name": " Flawed Peridot Gemstone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ROUGH_PERIDOT_GEM": {
+        "item_id": "ROUGH_PERIDOT_GEM",
+        "name": "Rough Peridot Gemstone",
+        "qty": 800,
+        "per_craft_qty": 80,
+        "unit_price": 3.5,
+        "total_cost": 2800
+      }
+    },
+    "totalBatchCost": 2800,
+    "totalGrossRev": 4552,
+    "totalTax": 51.21,
+    "totalProfit": 1700.79,
+    "unitCost": 280,
+    "salePrice": 455.2,
+    "unitProfit": 170.079,
+    "pct": 60.7425,
+    "actualProducedUnits": 10,
+    "maxExecutable": 4945,
+    "isOrderBookFullyAvailable": true,
+    "volume": 43714872,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GEMSTONE_COLLECTION",
+      "collection_name": "Gemstone",
+      "tier": 2,
+      "tier_code": "GEMSTONE_COLLECTION_2",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "FLAWED_AMETHYST_GEM",
+    "name": " Flawed Amethyst Gemstone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ROUGH_AMETHYST_GEM": {
+        "item_id": "ROUGH_AMETHYST_GEM",
+        "name": "Rough Amethyst Gemstone",
+        "qty": 800,
+        "per_craft_qty": 80,
+        "unit_price": 3,
+        "total_cost": 2400
+      }
+    },
+    "totalBatchCost": 2400,
+    "totalGrossRev": 3533,
+    "totalTax": 39.746249999999996,
+    "totalProfit": 1093.2537499999999,
+    "unitCost": 240,
+    "salePrice": 353.3,
+    "unitProfit": 109.32537499999998,
+    "pct": 45.552239583333325,
+    "actualProducedUnits": 10,
+    "maxExecutable": 1225,
+    "isOrderBookFullyAvailable": true,
+    "volume": 20029985,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GEMSTONE_COLLECTION",
+      "collection_name": "Gemstone",
+      "tier": 2,
+      "tier_code": "GEMSTONE_COLLECTION_2",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "FLAWED_CITRINE_GEM",
+    "name": " Flawed Citrine Gemstone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ROUGH_CITRINE_GEM": {
+        "item_id": "ROUGH_CITRINE_GEM",
+        "name": "Rough Citrine Gemstone",
+        "qty": 800,
+        "per_craft_qty": 80,
+        "unit_price": 4.1,
+        "total_cost": 3279.9999999999995
+      }
+    },
+    "totalBatchCost": 3279.9999999999995,
+    "totalGrossRev": 4524,
+    "totalTax": 50.894999999999996,
+    "totalProfit": 1193.105,
+    "unitCost": 327.99999999999994,
+    "salePrice": 452.4,
+    "unitProfit": 119.3105,
+    "pct": 36.3751524390244,
+    "actualProducedUnits": 10,
+    "maxExecutable": 1073,
+    "isOrderBookFullyAvailable": true,
+    "volume": 27022103,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GEMSTONE_COLLECTION",
+      "collection_name": "Gemstone",
+      "tier": 2,
+      "tier_code": "GEMSTONE_COLLECTION_2",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "FLAWED_SAPPHIRE_GEM",
+    "name": " Flawed Sapphire Gemstone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ROUGH_SAPPHIRE_GEM": {
+        "item_id": "ROUGH_SAPPHIRE_GEM",
+        "name": "Rough Sapphire Gemstone",
+        "qty": 800,
+        "per_craft_qty": 80,
+        "unit_price": 3.6972500000000004,
+        "total_cost": 2957.8
+      }
+    },
+    "totalBatchCost": 2957.8,
+    "totalGrossRev": 4022,
+    "totalTax": 45.247499999999995,
+    "totalProfit": 1018.9524999999999,
+    "unitCost": 295.78000000000003,
+    "salePrice": 402.2,
+    "unitProfit": 101.89524999999999,
+    "pct": 34.449675434444515,
+    "actualProducedUnits": 10,
+    "maxExecutable": 1286,
+    "isOrderBookFullyAvailable": true,
+    "volume": 25239035,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GEMSTONE_COLLECTION",
+      "collection_name": "Gemstone",
+      "tier": 2,
+      "tier_code": "GEMSTONE_COLLECTION_2",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "MELON_BLOCK",
+    "name": "Melon",
+    "tier": "common",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "MELON": {
+        "item_id": "MELON",
+        "name": "Melon Slice",
+        "qty": 90,
+        "per_craft_qty": 9,
+        "unit_price": 4.5,
+        "total_cost": 405
+      }
+    },
+    "totalBatchCost": 405,
+    "totalGrossRev": 505,
+    "totalTax": 5.6812499999999995,
+    "totalProfit": 94.31875000000002,
+    "unitCost": 40.5,
+    "salePrice": 50.5,
+    "unitProfit": 9.431875000000002,
+    "pct": 23.288580246913586,
+    "actualProducedUnits": 10,
+    "maxExecutable": 204614,
+    "isOrderBookFullyAvailable": true,
+    "volume": 3042990,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": null
+  },
+  {
+    "itemId": "ENCHANTED_FIG_LOG",
+    "name": "Enchanted Fig Log",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "FIG_LOG": {
+        "item_id": "FIG_LOG",
+        "name": "Fig Log",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 15.91125,
+        "total_cost": 25458
+      }
+    },
+    "totalBatchCost": 25458,
+    "totalGrossRev": 31679,
+    "totalTax": 356.38874999999996,
+    "totalProfit": 5864.611250000002,
+    "unitCost": 2545.8,
+    "salePrice": 3167.9,
+    "unitProfit": 586.4611250000002,
+    "pct": 23.036417825437983,
+    "actualProducedUnits": 10,
+    "maxExecutable": 569,
+    "isOrderBookFullyAvailable": true,
+    "volume": 22646354,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "FIG_LOG",
+      "collection_name": "Fig Log",
+      "tier": 2,
+      "tier_code": "FIG_LOG_2",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "FLAWED_TOPAZ_GEM",
+    "name": " Flawed Topaz Gemstone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ROUGH_TOPAZ_GEM": {
+        "item_id": "ROUGH_TOPAZ_GEM",
+        "name": "Rough Topaz Gemstone",
+        "qty": 800,
+        "per_craft_qty": 80,
+        "unit_price": 4,
+        "total_cost": 3200
+      }
+    },
+    "totalBatchCost": 3200,
+    "totalGrossRev": 3886,
+    "totalTax": 43.7175,
+    "totalProfit": 642.2824999999998,
+    "unitCost": 320,
+    "salePrice": 388.6,
+    "unitProfit": 64.22824999999997,
+    "pct": 20.071328124999994,
+    "actualProducedUnits": 10,
+    "maxExecutable": 7889,
+    "isOrderBookFullyAvailable": true,
+    "volume": 34408256,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GEMSTONE_COLLECTION",
+      "collection_name": "Gemstone",
+      "tier": 2,
+      "tier_code": "GEMSTONE_COLLECTION_2",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "PRICKLY_KISS",
+    "name": "Prickly Kiss",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ENCHANTED_WILD_ROSE": {
+        "item_id": "ENCHANTED_WILD_ROSE",
+        "name": "Enchanted Wild Rose",
+        "qty": 50,
+        "per_craft_qty": 5,
+        "unit_price": 384.2,
+        "total_cost": 19210
+      }
+    },
+    "totalBatchCost": 19210,
+    "totalGrossRev": 22845,
+    "totalTax": 257.00624999999997,
+    "totalProfit": 3377.9937500000015,
+    "unitCost": 1921,
+    "salePrice": 2284.5,
+    "unitProfit": 337.79937500000017,
+    "pct": 17.58455882352942,
+    "actualProducedUnits": 10,
+    "maxExecutable": 13190,
+    "isOrderBookFullyAvailable": true,
+    "volume": 88809,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "WILD_ROSE",
+      "collection_name": "Wild Rose",
+      "tier": 8,
+      "tier_code": "WILD_ROSE_8",
+      "amount_required": 1000000
+    }
+  },
+  {
+    "itemId": "DISPLACED_LEECH",
+    "name": "Displaced Leech",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ENCHANTED_BONE": {
+        "item_id": "ENCHANTED_BONE",
+        "name": "Enchanted Bone",
+        "qty": 640,
+        "per_craft_qty": 64,
+        "unit_price": 2199.61484375,
+        "total_cost": 1407753.5
+      },
+      "HEMOGLASS": {
+        "item_id": "HEMOGLASS",
+        "name": "Hemoglass",
+        "qty": 10,
+        "per_craft_qty": 1,
+        "unit_price": 24682.4,
+        "total_cost": 246824
+      }
+    },
+    "totalBatchCost": 1654577.5,
+    "totalGrossRev": 1940044.0999999996,
+    "totalTax": 21825.496124999994,
+    "totalProfit": 263641.10387499956,
+    "unitCost": 165457.75,
+    "salePrice": 194004.40999999997,
+    "unitProfit": 26364.110387499957,
+    "pct": 15.934043819343582,
+    "actualProducedUnits": 10,
+    "maxExecutable": 311,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1870,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "HEMOVIBE",
+      "collection_name": "Hemovibe",
+      "tier": 5,
+      "tier_code": "HEMOVIBE_5",
+      "amount_required": 5000
+    }
+  },
+  {
+    "itemId": "BLESSED_BAIT",
+    "name": "Blessed Bait",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "GOLD_INGOT": {
+        "item_id": "GOLD_INGOT",
+        "name": "Gold Ingot",
+        "qty": 90,
+        "per_craft_qty": 9,
+        "unit_price": 17.7,
+        "total_cost": 1593
+      },
+      "RAW_FISH": {
+        "item_id": "RAW_FISH",
+        "name": "Raw Cod",
+        "qty": 10,
+        "per_craft_qty": 1,
+        "unit_price": 15.6,
+        "total_cost": 156
+      },
+      "PRISMARINE_CRYSTALS": {
+        "item_id": "PRISMARINE_CRYSTALS",
+        "name": "Prismarine Crystals",
+        "qty": 10,
+        "per_craft_qty": 1,
+        "unit_price": 21,
+        "total_cost": 210
+      }
+    },
+    "totalBatchCost": 1959,
+    "totalGrossRev": 2255,
+    "totalTax": 25.36875,
+    "totalProfit": 270.6312499999999,
+    "unitCost": 195.9,
+    "salePrice": 225.5,
+    "unitProfit": 27.063124999999992,
+    "pct": 13.814765186319548,
+    "actualProducedUnits": 10,
+    "maxExecutable": 121280,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1479725,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "PRISMARINE_CRYSTALS",
+      "collection_name": "Prismarine Crystals",
+      "tier": 6,
+      "tier_code": "PRISMARINE_CRYSTALS_6",
+      "amount_required": 400
+    }
+  },
+  {
+    "itemId": "ENCHANTED_PAPER",
+    "name": "Enchanted Paper",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "SUGAR_CANE": {
+        "item_id": "SUGAR_CANE",
+        "name": "Sugar Cane",
+        "qty": 1920,
+        "per_craft_qty": 192,
+        "unit_price": 9,
+        "total_cost": 17280
+      }
+    },
+    "totalBatchCost": 17280,
+    "totalGrossRev": 19338,
+    "totalTax": 217.55249999999998,
+    "totalProfit": 1840.4474999999984,
+    "unitCost": 1728,
+    "salePrice": 1933.8,
+    "unitProfit": 184.04474999999985,
+    "pct": 10.650737847222214,
+    "actualProducedUnits": 10,
+    "maxExecutable": 851,
+    "isOrderBookFullyAvailable": true,
+    "volume": 610820,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "SUGAR_CANE",
+      "collection_name": "Sugar Cane",
+      "tier": 6,
+      "tier_code": "SUGAR_CANE_6",
+      "amount_required": 5000
+    }
+  },
+  {
+    "itemId": "WATER_ORB",
+    "name": "Water Orb",
+    "tier": "epic",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ENCHANTED_COOKED_FISH": {
+        "item_id": "ENCHANTED_COOKED_FISH",
+        "name": "Enchanted Cooked Cod",
+        "qty": 10,
+        "per_craft_qty": 1,
+        "unit_price": 148693.67,
+        "total_cost": 1486936.7000000002
+      },
+      "ENCHANTED_SPONGE": {
+        "item_id": "ENCHANTED_SPONGE",
+        "name": "Enchanted Sponge",
+        "qty": 80,
+        "per_craft_qty": 8,
+        "unit_price": 26610.55,
+        "total_cost": 2128844
+      },
+      "ENCHANTED_RAW_SALMON": {
+        "item_id": "ENCHANTED_RAW_SALMON",
+        "name": "Enchanted Raw Salmon",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 2178.641875,
+        "total_cost": 348582.69999999995
+      },
+      "ENCHANTED_PRISMARINE_SHARD": {
+        "item_id": "ENCHANTED_PRISMARINE_SHARD",
+        "name": "Enchanted Prismarine Shard",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 444.541875,
+        "total_cost": 71126.7
+      },
+      "ENCHANTED_WATER_LILY": {
+        "item_id": "ENCHANTED_WATER_LILY",
+        "name": "Enchanted Lily Pad",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 7703.695,
+        "total_cost": 1232591.2
+      },
+      "ENCHANTED_PRISMARINE_CRYSTALS": {
+        "item_id": "ENCHANTED_PRISMARINE_CRYSTALS",
+        "name": "Enchanted Prismarine Crystals",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 460.245625,
+        "total_cost": 73639.3
+      },
+      "ENCHANTED_CLAY_BALL": {
+        "item_id": "ENCHANTED_CLAY_BALL",
+        "name": "Enchanted Clay Ball",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 625.30125,
+        "total_cost": 100048.2
+      },
+      "ENCHANTED_PUFFERFISH": {
+        "item_id": "ENCHANTED_PUFFERFISH",
+        "name": "Enchanted Pufferfish",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 6442.1925,
+        "total_cost": 1030750.8
+      },
+      "ENCHANTED_CLOWNFISH": {
+        "item_id": "ENCHANTED_CLOWNFISH",
+        "name": "Enchanted Tropical Fish",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 17105.7,
+        "total_cost": 2736912
+      }
+    },
+    "totalBatchCost": 9209431.600000001,
+    "totalGrossRev": 10111737,
+    "totalTax": 113757.04125,
+    "totalProfit": 788548.3587499987,
+    "unitCost": 920943.1600000001,
+    "salePrice": 1011173.7,
+    "unitProfit": 78854.83587499987,
+    "pct": 8.56239986352685,
+    "actualProducedUnits": 10,
+    "maxExecutable": 523,
+    "isOrderBookFullyAvailable": true,
+    "volume": 5732,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": null
+  },
+  {
+    "itemId": "ENCHANTED_OBSIDIAN",
+    "name": "Enchanted Obsidian",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "OBSIDIAN": {
+        "item_id": "OBSIDIAN",
+        "name": "Obsidian",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 16,
+        "total_cost": 25600
+      }
+    },
+    "totalBatchCost": 25600,
+    "totalGrossRev": 28057,
+    "totalTax": 315.64125,
+    "totalProfit": 2141.3587499999994,
+    "unitCost": 2560,
+    "salePrice": 2805.7,
+    "unitProfit": 214.13587499999994,
+    "pct": 8.364682617187498,
+    "actualProducedUnits": 10,
+    "maxExecutable": 7574,
+    "isOrderBookFullyAvailable": true,
+    "volume": 17744177,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "OBSIDIAN",
+      "collection_name": "Obsidian",
+      "tier": 4,
+      "tier_code": "OBSIDIAN_4",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "ENCHANTED_BONE",
+    "name": "Enchanted Bone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "BONE": {
+        "item_id": "BONE",
+        "name": "Bone",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 11.947249999999999,
+        "total_cost": 19115.6
+      }
+    },
+    "totalBatchCost": 19115.6,
+    "totalGrossRev": 20901,
+    "totalTax": 235.13625,
+    "totalProfit": 1550.263750000002,
+    "unitCost": 1911.56,
+    "salePrice": 2090.1,
+    "unitProfit": 155.0263750000002,
+    "pct": 8.109940310531723,
+    "actualProducedUnits": 10,
+    "maxExecutable": 4505,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1730929,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "BONE",
+      "collection_name": "Bone",
+      "tier": 5,
+      "tier_code": "BONE_5",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "MARSHROOM",
+    "name": "Marshroom",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "STRETCHING_STICKS": {
+        "item_id": "STRETCHING_STICKS",
+        "name": "Stretching Sticks",
+        "qty": 640,
+        "per_craft_qty": 64,
+        "unit_price": 885.73734375,
+        "total_cost": 566871.9
+      },
+      "ENCHANTED_VINESAP": {
+        "item_id": "ENCHANTED_VINESAP",
+        "name": "Enchanted Vinesap",
+        "qty": 40,
+        "per_craft_qty": 4,
+        "unit_price": 191542.475,
+        "total_cost": 7661699
+      },
+      "WET_WATER": {
+        "item_id": "WET_WATER",
+        "name": "Wet Water",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 17366.6,
+        "total_cost": 2778656
+      }
+    },
+    "totalBatchCost": 11007226.9,
+    "totalGrossRev": 12000005.2,
+    "totalTax": 135000.05849999998,
+    "totalProfit": 857778.2414999995,
+    "unitCost": 1100722.69,
+    "salePrice": 1200000.52,
+    "unitProfit": 85777.82414999996,
+    "pct": 7.792864172719102,
+    "actualProducedUnits": 10,
+    "maxExecutable": 83,
+    "isOrderBookFullyAvailable": true,
+    "volume": 3329,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "VINESAP",
+      "collection_name": "Vinesap",
+      "tier": 8,
+      "tier_code": "VINESAP_8",
+      "amount_required": 800
+    }
+  },
+  {
+    "itemId": "ENCHANTED_SPIDER_EYE",
+    "name": "Enchanted Spider Eye",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "SPIDER_EYE": {
+        "item_id": "SPIDER_EYE",
+        "name": "Spider Eye",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 4.991375,
+        "total_cost": 7986.2
+      }
+    },
+    "totalBatchCost": 7986.2,
+    "totalGrossRev": 8643,
+    "totalTax": 97.23375,
+    "totalProfit": 559.5662500000008,
+    "unitCost": 798.62,
+    "salePrice": 864.3,
+    "unitProfit": 55.956625000000074,
+    "pct": 7.006664621472049,
+    "actualProducedUnits": 10,
+    "maxExecutable": 436,
+    "isOrderBookFullyAvailable": true,
+    "volume": 7932224,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "SPIDER_EYE",
+      "collection_name": "Spider Eye",
+      "tier": 3,
+      "tier_code": "SPIDER_EYE_3",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "ENCHANTED_COAL",
+    "name": "Enchanted Coal",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "COAL": {
+        "item_id": "COAL",
+        "name": "Coal",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 7.8,
+        "total_cost": 12480
+      }
+    },
+    "totalBatchCost": 12480,
+    "totalGrossRev": 13270,
+    "totalTax": 149.2875,
+    "totalProfit": 640.7124999999996,
+    "unitCost": 1248,
+    "salePrice": 1327,
+    "unitProfit": 64.07124999999996,
+    "pct": 5.133914262820509,
+    "actualProducedUnits": 10,
+    "maxExecutable": 2156,
+    "isOrderBookFullyAvailable": true,
+    "volume": 92958247,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "COAL",
+      "collection_name": "Coal",
+      "tier": 3,
+      "tier_code": "COAL_3",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "VEILSHROOM_BUNCH",
+    "name": "Veilshroom Bunch",
+    "tier": "rare",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ENCHANTED_RUBY_VEILSHROOM": {
+        "item_id": "ENCHANTED_RUBY_VEILSHROOM",
+        "name": "Enchanted Ruby Veilshroom",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 10981.180062500001,
+        "total_cost": 17569888.1
+      }
+    },
+    "totalBatchCost": 17569888.1,
+    "totalGrossRev": 18680221.2,
+    "totalTax": 210152.48849999998,
+    "totalProfit": 900180.6114999987,
+    "unitCost": 1756988.81,
+    "salePrice": 1868022.1199999999,
+    "unitProfit": 90018.06114999988,
+    "pct": 5.123428256210684,
+    "actualProducedUnits": 10,
+    "maxExecutable": 109,
+    "isOrderBookFullyAvailable": true,
+    "volume": 4863,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "RUBY_VEILSHROOM",
+      "collection_name": "Ruby Veilshroom",
+      "tier": 6,
+      "tier_code": "RUBY_VEILSHROOM_6",
+      "amount_required": 2500
+    }
+  },
+  {
+    "itemId": "REVENANT_VISCERA",
+    "name": "Revenant Viscera",
+    "tier": "rare",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "REVENANT_FLESH": {
+        "item_id": "REVENANT_FLESH",
+        "name": "Revenant Flesh",
+        "qty": 1280,
+        "per_craft_qty": 128,
+        "unit_price": 28.6,
+        "total_cost": 36608
+      },
+      "ENCHANTED_STRING": {
+        "item_id": "ENCHANTED_STRING",
+        "name": "Enchanted String",
+        "qty": 320,
+        "per_craft_qty": 32,
+        "unit_price": 845.7,
+        "total_cost": 270624
+      }
+    },
+    "totalBatchCost": 307232,
+    "totalGrossRev": 320465,
+    "totalTax": 3605.23125,
+    "totalProfit": 9627.768749999988,
+    "unitCost": 30723.2,
+    "salePrice": 32046.5,
+    "unitProfit": 962.7768749999989,
+    "pct": 3.1337128782158072,
+    "actualProducedUnits": 10,
+    "maxExecutable": 235,
+    "isOrderBookFullyAvailable": true,
+    "volume": 603144,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "slayer",
+      "slayer_type": "zombie",
+      "level": 2,
+      "name": "Zombie Slayer 2"
+    }
+  },
+  {
+    "itemId": "ENCHANTED_GLACITE",
+    "name": "Enchanted Glacite",
+    "tier": "rare",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "GLACITE": {
+        "item_id": "GLACITE",
+        "name": "Glacite",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 10.7,
+        "total_cost": 17120
+      }
+    },
+    "totalBatchCost": 17120,
+    "totalGrossRev": 17840,
+    "totalTax": 200.7,
+    "totalProfit": 519.2999999999993,
+    "unitCost": 1712,
+    "salePrice": 1784,
+    "unitProfit": 51.92999999999993,
+    "pct": 3.03329439252336,
+    "actualProducedUnits": 10,
+    "maxExecutable": 3826,
+    "isOrderBookFullyAvailable": true,
+    "volume": 19620375,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GLACITE",
+      "collection_name": "Glacite",
+      "tier": 2,
+      "tier_code": "GLACITE_2",
+      "amount_required": 1000
+    }
+  },
+  {
+    "itemId": "ENCHANTED_TITANIUM",
+    "name": "Enchanted Titanium",
+    "tier": "epic",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "TITANIUM_ORE": {
+        "item_id": "TITANIUM_ORE",
+        "name": "Titanium",
+        "qty": 1600,
+        "per_craft_qty": 160,
+        "unit_price": 126.392125,
+        "total_cost": 202227.4
+      }
+    },
+    "totalBatchCost": 202227.4,
+    "totalGrossRev": 209495,
+    "totalTax": 2356.81875,
+    "totalProfit": 4910.78125,
+    "unitCost": 20222.739999999998,
+    "salePrice": 20949.5,
+    "unitProfit": 491.078125,
+    "pct": 2.4283461341044785,
+    "actualProducedUnits": 10,
+    "maxExecutable": 10684,
+    "isOrderBookFullyAvailable": true,
+    "volume": 3730454,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": null
+  },
+  {
+    "itemId": "TARANTULA_SILK",
+    "name": "Tarantula Silk",
+    "tier": "rare",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "TARANTULA_WEB": {
+        "item_id": "TARANTULA_WEB",
+        "name": "Tarantula Web",
+        "qty": 1280,
+        "per_craft_qty": 128,
+        "unit_price": 924.877734375,
+        "total_cost": 1183843.5
+      },
+      "ENCHANTED_FLINT": {
+        "item_id": "ENCHANTED_FLINT",
+        "name": "Enchanted Flint",
+        "qty": 320,
+        "per_craft_qty": 32,
+        "unit_price": 2853.125,
+        "total_cost": 913000
+      }
+    },
+    "totalBatchCost": 2096843.5,
+    "totalGrossRev": 2164278,
+    "totalTax": 24348.1275,
+    "totalProfit": 43086.372500000056,
+    "unitCost": 209684.35,
+    "salePrice": 216427.8,
+    "unitProfit": 4308.637250000005,
+    "pct": 2.0548206148909087,
+    "actualProducedUnits": 10,
+    "maxExecutable": 412,
+    "isOrderBookFullyAvailable": true,
+    "volume": 698961,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "slayer",
+      "slayer_type": "spider",
+      "level": 2,
+      "name": "Spider Slayer 2"
+    }
+  },
+  {
+    "itemId": "FLAWED_AMBER_GEM",
+    "name": " Flawed Amber Gemstone",
+    "tier": "uncommon",
+    "outputPerCraft": 1,
+    "totalCraftsNeeded": 10,
+    "materials": {
+      "ROUGH_AMBER_GEM": {
+        "item_id": "ROUGH_AMBER_GEM",
+        "name": "Rough Amber Gemstone",
+        "qty": 800,
+        "per_craft_qty": 80,
+        "unit_price": 5.176375,
+        "total_cost": 4141.1
+      }
+    },
+    "totalBatchCost": 4141.1,
+    "totalGrossRev": 4195,
+    "totalTax": 47.19375,
+    "totalProfit": 6.706249999999272,
+    "unitCost": 414.11,
+    "salePrice": 419.5,
+    "unitProfit": 0.6706249999999272,
+    "pct": 0.1619436864601017,
+    "actualProducedUnits": 10,
+    "maxExecutable": 2103,
+    "isOrderBookFullyAvailable": true,
+    "volume": 30246515,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "GEMSTONE_COLLECTION",
+      "collection_name": "Gemstone",
+      "tier": 2,
+      "tier_code": "GEMSTONE_COLLECTION_2",
+      "amount_required": 250
+    }
+  },
+  {
+    "itemId": "HOTSPOT_BAIT",
+    "name": "Hotspot Bait",
+    "tier": "rare",
+    "outputPerCraft": 32,
+    "totalCraftsNeeded": 1,
+    "materials": {
+      "ENCHANTED_PUFFERFISH": {
+        "item_id": "ENCHANTED_PUFFERFISH",
+        "name": "Enchanted Pufferfish",
+        "qty": 1,
+        "per_craft_qty": 1,
+        "unit_price": 6442,
+        "total_cost": 6442
+      },
+      "SCORCHED_CRAB_STICK": {
+        "item_id": "SCORCHED_CRAB_STICK",
+        "name": "Scorched Crab Stick",
+        "qty": 1,
+        "per_craft_qty": 1,
+        "unit_price": 96538.8,
+        "total_cost": 96538.8
+      }
+    },
+    "totalBatchCost": 102980.8,
+    "totalGrossRev": 104188.8,
+    "totalTax": 1172.124,
+    "totalProfit": 35.87600000000384,
+    "unitCost": 3218.15,
+    "salePrice": 3255.9,
+    "unitProfit": 1.12112500000012,
+    "pct": 0.03483756195329988,
+    "actualProducedUnits": 32,
+    "maxExecutable": 3475,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1499700,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": {
+      "type": "collection",
+      "collection_id": "RAW_FISH:3",
+      "collection_name": "Pufferfish",
+      "tier": 8,
+      "tier_code": "RAW_FISH:3_8",
+      "amount_required": 4800
+    }
+  },
+  {
+    "itemId": "WHEAT",
+    "name": "Wheat",
+    "tier": "common",
+    "outputPerCraft": 9,
+    "totalCraftsNeeded": 2,
+    "materials": {
+      "HAY_BLOCK": {
+        "item_id": "HAY_BLOCK",
+        "name": "Hay Bale",
+        "qty": 2,
+        "per_craft_qty": 1,
+        "unit_price": 0,
+        "total_cost": 0
+      }
+    },
+    "totalBatchCost": 0,
+    "totalGrossRev": 14.4,
+    "totalTax": 0.162,
+    "totalProfit": 14.238,
+    "unitCost": 0,
+    "salePrice": 0.8,
+    "unitProfit": 0.7909999999999999,
+    "pct": 0,
+    "actualProducedUnits": 18,
+    "maxExecutable": 0,
+    "isOrderBookFullyAvailable": false,
+    "volume": 76411133,
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    },
+    "requirement": null
+  }
+]

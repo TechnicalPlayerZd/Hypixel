@@ -1,0 +1,21 @@
+<!-- Replace the old app.js <script> tag with these, in this order -->
+<script src="./js/config.js"></script>
+<script src="./js/state.js"></script>
+<script src="./js/utils/format.js"></script>
+<script src="./js/utils/parsing.js"></script>
+<script src="./js/utils/clipboard.js"></script>
+<script src="./js/market/orderBook.js"></script>
+<script src="./js/market/durations.js"></script>
+<script src="./js/features/apiKey.js"></script>
+<script src="./js/features/starPopup.js"></script>
+<script src="./js/features/playerProfile.js"></script>
+<script src="./js/features/dataStatus.js"></script>
+<script src="./js/features/shards.js"></script>
+<script src="./js/features/books.js"></script>
+<script src="./js/features/portfolio.js"></script>
+<script src="./js/features/crafts.js"></script>
+<script src="./js/features/essence.js"></script>
+<script src="./js/ui/navigation.js"></script>
+<script src="./js/ui/controls.js"></script>
+<script src="./js/ui/status.js"></script>
+<script src="./js/main.js"></script>

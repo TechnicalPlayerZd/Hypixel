@@ -1,0 +1,2394 @@
+[
+  {
+    "enchantKey": "ultimate_bank",
+    "name": "Ultimate Bank",
+    "level": 5,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 2035,
+    "totalBatchCost": 135.20000000000002,
+    "totalGrossRev": 284309.7,
+    "totalTax": 3198.484125,
+    "totalProfit": 280976.015875,
+    "unitCost": 13.520000000000001,
+    "avgSalePrice": 28430.97,
+    "unitProfit": 28097.601587499998,
+    "pct": 207822.49694896446,
+    "totalCombines": 70,
+    "combineBreakdownStr": "40x L3 + 20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 1,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_bank",
+      "name": "Ultimate Bank",
+      "level": 5,
+      "unit_cost": 10.4,
+      "pid": "ENCHANTMENT_ULTIMATE_BANK_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_bank",
+          "name": "Ultimate Bank",
+          "level": 4,
+          "unit_cost": 5.2,
+          "pid": "ENCHANTMENT_ULTIMATE_BANK_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 3,
+              "unit_cost": 2.6,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 3,
+              "unit_cost": 2.6,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_bank",
+          "name": "Ultimate Bank",
+          "level": 4,
+          "unit_cost": 5.2,
+          "pid": "ENCHANTMENT_ULTIMATE_BANK_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 3,
+              "unit_cost": 2.6,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 3,
+              "unit_cost": 2.6,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_bank",
+                  "name": "Ultimate Bank",
+                  "level": 2,
+                  "unit_cost": 1.3,
+                  "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "2": {
+        "level": 2,
+        "name": "Ultimate Bank 2",
+        "total_qty": 80,
+        "unit_price": 1.3,
+        "avg_unit_price": 1.6900000000000002,
+        "total_cost": 135.20000000000002,
+        "filled_qty": 10,
+        "total_avail": 10
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_jerry",
+    "name": "Ultimate Jerry",
+    "level": 4,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 33,
+    "totalBatchCost": 80,
+    "totalGrossRev": 80000,
+    "totalTax": 900,
+    "totalProfit": 79020,
+    "unitCost": 8,
+    "avgSalePrice": 8000,
+    "unitProfit": 7902,
+    "pct": 98775,
+    "totalCombines": 10,
+    "combineBreakdownStr": "",
+    "actualProducedUnits": 10,
+    "maxExecutable": 0,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_jerry",
+      "name": "Ultimate Jerry",
+      "level": 4,
+      "unit_cost": 8,
+      "pid": "ENCHANTMENT_ULTIMATE_JERRY_4",
+      "children": [
+        {
+          "type": "insta",
+          "enchant": "ultimate_jerry",
+          "name": "Ultimate Jerry",
+          "level": 3,
+          "unit_cost": 4,
+          "pid": "ENCHANTMENT_ULTIMATE_JERRY_3",
+          "children": []
+        },
+        {
+          "type": "insta",
+          "enchant": "ultimate_jerry",
+          "name": "Ultimate Jerry",
+          "level": 3,
+          "unit_cost": 4,
+          "pid": "ENCHANTMENT_ULTIMATE_JERRY_3",
+          "children": []
+        }
+      ]
+    },
+    "baseMats": {
+      "3": {
+        "level": 3,
+        "name": "Ultimate Jerry 3",
+        "total_qty": 20,
+        "unit_price": 4,
+        "avg_unit_price": 4,
+        "total_cost": 80,
+        "filled_qty": 1,
+        "total_avail": 1
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_jerry",
+    "name": "Ultimate Jerry",
+    "level": 5,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 90,
+    "totalBatchCost": 160,
+    "totalGrossRev": 100000,
+    "totalTax": 1125,
+    "totalProfit": 98715,
+    "unitCost": 16,
+    "avgSalePrice": 10000,
+    "unitProfit": 9871.5,
+    "pct": 61696.875,
+    "totalCombines": 30,
+    "combineBreakdownStr": "20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 0,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_jerry",
+      "name": "Ultimate Jerry",
+      "level": 5,
+      "unit_cost": 16,
+      "pid": "ENCHANTMENT_ULTIMATE_JERRY_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_jerry",
+          "name": "Ultimate Jerry",
+          "level": 4,
+          "unit_cost": 8,
+          "pid": "ENCHANTMENT_ULTIMATE_JERRY_4",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "ultimate_jerry",
+              "name": "Ultimate Jerry",
+              "level": 3,
+              "unit_cost": 4,
+              "pid": "ENCHANTMENT_ULTIMATE_JERRY_3",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "ultimate_jerry",
+              "name": "Ultimate Jerry",
+              "level": 3,
+              "unit_cost": 4,
+              "pid": "ENCHANTMENT_ULTIMATE_JERRY_3",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_jerry",
+          "name": "Ultimate Jerry",
+          "level": 4,
+          "unit_cost": 8,
+          "pid": "ENCHANTMENT_ULTIMATE_JERRY_4",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "ultimate_jerry",
+              "name": "Ultimate Jerry",
+              "level": 3,
+              "unit_cost": 4,
+              "pid": "ENCHANTMENT_ULTIMATE_JERRY_3",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "ultimate_jerry",
+              "name": "Ultimate Jerry",
+              "level": 3,
+              "unit_cost": 4,
+              "pid": "ENCHANTMENT_ULTIMATE_JERRY_3",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "3": {
+        "level": 3,
+        "name": "Ultimate Jerry 3",
+        "total_qty": 40,
+        "unit_price": 4,
+        "avg_unit_price": 4,
+        "total_cost": 160,
+        "filled_qty": 1,
+        "total_avail": 1
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_bank",
+    "name": "Ultimate Bank",
+    "level": 4,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 77,
+    "totalBatchCost": 67.60000000000001,
+    "totalGrossRev": 40000,
+    "totalTax": 450,
+    "totalProfit": 39482.4,
+    "unitCost": 6.760000000000001,
+    "avgSalePrice": 4000,
+    "unitProfit": 3948.2400000000002,
+    "pct": 58405.9171597633,
+    "totalCombines": 30,
+    "combineBreakdownStr": "20x L3 + 10x L4",
+    "actualProducedUnits": 10,
+    "maxExecutable": 2,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_bank",
+      "name": "Ultimate Bank",
+      "level": 4,
+      "unit_cost": 5.2,
+      "pid": "ENCHANTMENT_ULTIMATE_BANK_4",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_bank",
+          "name": "Ultimate Bank",
+          "level": 3,
+          "unit_cost": 2.6,
+          "pid": "ENCHANTMENT_ULTIMATE_BANK_3",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 2,
+              "unit_cost": 1.3,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 2,
+              "unit_cost": 1.3,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_bank",
+          "name": "Ultimate Bank",
+          "level": 3,
+          "unit_cost": 2.6,
+          "pid": "ENCHANTMENT_ULTIMATE_BANK_3",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 2,
+              "unit_cost": 1.3,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "ultimate_bank",
+              "name": "Ultimate Bank",
+              "level": 2,
+              "unit_cost": 1.3,
+              "pid": "ENCHANTMENT_ULTIMATE_BANK_2",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "2": {
+        "level": 2,
+        "name": "Ultimate Bank 2",
+        "total_qty": 40,
+        "unit_price": 1.3,
+        "avg_unit_price": 1.6900000000000002,
+        "total_cost": 67.60000000000001,
+        "filled_qty": 10,
+        "total_avail": 10
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "looting_new",
+    "name": "Looting New",
+    "level": 7,
+    "category": "regular",
+    "baseLevel": 6,
+    "combinableLimit": 7,
+    "volume": 6478,
+    "totalBatchCost": 735008.5,
+    "totalGrossRev": 291162324.1,
+    "totalTax": 3275576.146125,
+    "totalProfit": 287151739.453875,
+    "unitCost": 73500.85,
+    "avgSalePrice": 29116232.410000004,
+    "unitProfit": 28715173.9453875,
+    "pct": 39067.81206664617,
+    "totalCombines": 10,
+    "combineBreakdownStr": "",
+    "actualProducedUnits": 10,
+    "maxExecutable": 304,
+    "isOrderBookFullyAvailable": true,
+    "tree": {
+      "type": "combine",
+      "enchant": "looting_new",
+      "name": "Looting New",
+      "level": 7,
+      "unit_cost": 73500.6,
+      "pid": "ENCHANTMENT_LOOTING_NEW_7",
+      "children": [
+        {
+          "type": "insta",
+          "enchant": "looting_new",
+          "name": "Looting New",
+          "level": 6,
+          "unit_cost": 36750.3,
+          "pid": "ENCHANTMENT_LOOTING_NEW_6",
+          "children": []
+        },
+        {
+          "type": "insta",
+          "enchant": "looting_new",
+          "name": "Looting New",
+          "level": 6,
+          "unit_cost": 36750.3,
+          "pid": "ENCHANTMENT_LOOTING_NEW_6",
+          "children": []
+        }
+      ]
+    },
+    "baseMats": {
+      "6": {
+        "level": 6,
+        "name": "Looting New 6",
+        "total_qty": 20,
+        "unit_price": 36750.3,
+        "avg_unit_price": 36750.425,
+        "total_cost": 735008.5,
+        "filled_qty": 20,
+        "total_avail": 675
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_missile",
+    "name": "Ultimate Missile",
+    "level": 5,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 526,
+    "totalBatchCost": 88,
+    "totalGrossRev": 10000,
+    "totalTax": 112.5,
+    "totalProfit": 9799.5,
+    "unitCost": 8.8,
+    "avgSalePrice": 1000,
+    "unitProfit": 979.95,
+    "pct": 11135.795454545454,
+    "totalCombines": 150,
+    "combineBreakdownStr": "80x L2 + 40x L3 + 20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 0,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_missile",
+      "name": "Ultimate Missile",
+      "level": 5,
+      "unit_cost": 1.6,
+      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_missile",
+          "name": "Ultimate Missile",
+          "level": 4,
+          "unit_cost": 0.8,
+          "pid": "ENCHANTMENT_ULTIMATE_MISSILE_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_missile",
+              "name": "Ultimate Missile",
+              "level": 3,
+              "unit_cost": 0.4,
+              "pid": "ENCHANTMENT_ULTIMATE_MISSILE_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_missile",
+              "name": "Ultimate Missile",
+              "level": 3,
+              "unit_cost": 0.4,
+              "pid": "ENCHANTMENT_ULTIMATE_MISSILE_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_missile",
+          "name": "Ultimate Missile",
+          "level": 4,
+          "unit_cost": 0.8,
+          "pid": "ENCHANTMENT_ULTIMATE_MISSILE_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_missile",
+              "name": "Ultimate Missile",
+              "level": 3,
+              "unit_cost": 0.4,
+              "pid": "ENCHANTMENT_ULTIMATE_MISSILE_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_missile",
+              "name": "Ultimate Missile",
+              "level": 3,
+              "unit_cost": 0.4,
+              "pid": "ENCHANTMENT_ULTIMATE_MISSILE_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_missile",
+                  "name": "Ultimate Missile",
+                  "level": 2,
+                  "unit_cost": 0.2,
+                  "pid": "ENCHANTMENT_ULTIMATE_MISSILE_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_missile",
+                      "name": "Ultimate Missile",
+                      "level": 1,
+                      "unit_cost": 0.1,
+                      "pid": "ENCHANTMENT_ULTIMATE_MISSILE_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Ultimate Missile 1",
+        "total_qty": 160,
+        "unit_price": 0.1,
+        "avg_unit_price": 0.55,
+        "total_cost": 88,
+        "filled_qty": 8,
+        "total_avail": 8
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_no_pain_no_gain",
+    "name": "Ultimate No Pain No Gain",
+    "level": 5,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 48,
+    "totalBatchCost": 69.5,
+    "totalGrossRev": 514,
+    "totalTax": 5.7825,
+    "totalProfit": 438.7175,
+    "unitCost": 6.95,
+    "avgSalePrice": 51.4,
+    "unitProfit": 43.87175,
+    "pct": 631.2482014388489,
+    "totalCombines": 70,
+    "combineBreakdownStr": "40x L3 + 20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 2,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_no_pain_no_gain",
+      "name": "Ultimate No Pain No Gain",
+      "level": 5,
+      "unit_cost": 0.8,
+      "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_no_pain_no_gain",
+          "name": "Ultimate No Pain No Gain",
+          "level": 4,
+          "unit_cost": 0.4,
+          "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_no_pain_no_gain",
+              "name": "Ultimate No Pain No Gain",
+              "level": 3,
+              "unit_cost": 0.2,
+              "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_no_pain_no_gain",
+              "name": "Ultimate No Pain No Gain",
+              "level": 3,
+              "unit_cost": 0.2,
+              "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_no_pain_no_gain",
+          "name": "Ultimate No Pain No Gain",
+          "level": 4,
+          "unit_cost": 0.4,
+          "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_no_pain_no_gain",
+              "name": "Ultimate No Pain No Gain",
+              "level": 3,
+              "unit_cost": 0.2,
+              "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_no_pain_no_gain",
+              "name": "Ultimate No Pain No Gain",
+              "level": 3,
+              "unit_cost": 0.2,
+              "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_3",
+              "children": [
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                },
+                {
+                  "type": "insta",
+                  "enchant": "ultimate_no_pain_no_gain",
+                  "name": "Ultimate No Pain No Gain",
+                  "level": 2,
+                  "unit_cost": 0.1,
+                  "pid": "ENCHANTMENT_ULTIMATE_NO_PAIN_NO_GAIN_2",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "2": {
+        "level": 2,
+        "name": "Ultimate No Pain No Gain 2",
+        "total_qty": 80,
+        "unit_price": 0.1,
+        "avg_unit_price": 0.86875,
+        "total_cost": 69.5,
+        "filled_qty": 16,
+        "total_avail": 16
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_first_impression",
+    "name": "Ultimate First Impression",
+    "level": 5,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 2095,
+    "totalBatchCost": 108976.41739130435,
+    "totalGrossRev": 256101,
+    "totalTax": 2881.13625,
+    "totalProfit": 144243.44635869563,
+    "unitCost": 10897.641739130435,
+    "avgSalePrice": 25610.1,
+    "unitProfit": 14424.344635869562,
+    "pct": 132.36207411807004,
+    "totalCombines": 150,
+    "combineBreakdownStr": "80x L2 + 40x L3 + 20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 7,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_first_impression",
+      "name": "Ultimate First Impression",
+      "level": 5,
+      "unit_cost": 9864,
+      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_first_impression",
+          "name": "Ultimate First Impression",
+          "level": 4,
+          "unit_cost": 4932,
+          "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_first_impression",
+              "name": "Ultimate First Impression",
+              "level": 3,
+              "unit_cost": 2466,
+              "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_first_impression",
+              "name": "Ultimate First Impression",
+              "level": 3,
+              "unit_cost": 2466,
+              "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_first_impression",
+          "name": "Ultimate First Impression",
+          "level": 4,
+          "unit_cost": 4932,
+          "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "ultimate_first_impression",
+              "name": "Ultimate First Impression",
+              "level": 3,
+              "unit_cost": 2466,
+              "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "ultimate_first_impression",
+              "name": "Ultimate First Impression",
+              "level": 3,
+              "unit_cost": 2466,
+              "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "ultimate_first_impression",
+                  "name": "Ultimate First Impression",
+                  "level": 2,
+                  "unit_cost": 1233,
+                  "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "ultimate_first_impression",
+                      "name": "Ultimate First Impression",
+                      "level": 1,
+                      "unit_cost": 616.5,
+                      "pid": "ENCHANTMENT_ULTIMATE_FIRST_IMPRESSION_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Ultimate First Impression 1",
+        "total_qty": 160,
+        "unit_price": 616.5,
+        "avg_unit_price": 681.1026086956522,
+        "total_cost": 108976.41739130435,
+        "filled_qty": 115,
+        "total_avail": 115
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "pesterminator",
+    "name": "Pesterminator",
+    "level": 5,
+    "category": "regular",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 2768,
+    "totalBatchCost": 1819942.9743589743,
+    "totalGrossRev": 3519556.6000000006,
+    "totalTax": 39595.011750000005,
+    "totalProfit": 1660018.6138910262,
+    "unitCost": 181994.29743589743,
+    "avgSalePrice": 351955.66000000003,
+    "unitProfit": 166001.86138910262,
+    "pct": 91.21267189570722,
+    "totalCombines": 150,
+    "combineBreakdownStr": "80x L2 + 40x L3 + 20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 9,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "pesterminator",
+      "name": "Pesterminator",
+      "level": 5,
+      "unit_cost": 171001.6,
+      "pid": "ENCHANTMENT_PESTERMINATOR_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "pesterminator",
+          "name": "Pesterminator",
+          "level": 4,
+          "unit_cost": 85500.8,
+          "pid": "ENCHANTMENT_PESTERMINATOR_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "pesterminator",
+              "name": "Pesterminator",
+              "level": 3,
+              "unit_cost": 42750.4,
+              "pid": "ENCHANTMENT_PESTERMINATOR_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "pesterminator",
+              "name": "Pesterminator",
+              "level": 3,
+              "unit_cost": 42750.4,
+              "pid": "ENCHANTMENT_PESTERMINATOR_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "pesterminator",
+          "name": "Pesterminator",
+          "level": 4,
+          "unit_cost": 85500.8,
+          "pid": "ENCHANTMENT_PESTERMINATOR_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "pesterminator",
+              "name": "Pesterminator",
+              "level": 3,
+              "unit_cost": 42750.4,
+              "pid": "ENCHANTMENT_PESTERMINATOR_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "pesterminator",
+              "name": "Pesterminator",
+              "level": 3,
+              "unit_cost": 42750.4,
+              "pid": "ENCHANTMENT_PESTERMINATOR_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "pesterminator",
+                  "name": "Pesterminator",
+                  "level": 2,
+                  "unit_cost": 21375.2,
+                  "pid": "ENCHANTMENT_PESTERMINATOR_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "pesterminator",
+                      "name": "Pesterminator",
+                      "level": 1,
+                      "unit_cost": 10687.6,
+                      "pid": "ENCHANTMENT_PESTERMINATOR_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Pesterminator 1",
+        "total_qty": 160,
+        "unit_price": 10687.6,
+        "avg_unit_price": 11374.64358974359,
+        "total_cost": 1819942.9743589743,
+        "filled_qty": 156,
+        "total_avail": 156
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "respite",
+    "name": "Respite",
+    "level": 3,
+    "category": "regular",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 2560,
+    "totalBatchCost": 64046.6,
+    "totalGrossRev": 114321,
+    "totalTax": 1286.11125,
+    "totalProfit": 48988.28875,
+    "unitCost": 6404.66,
+    "avgSalePrice": 11432.1,
+    "unitProfit": 4898.828875,
+    "pct": 76.48850797700425,
+    "totalCombines": 30,
+    "combineBreakdownStr": "20x L2 + 10x L3",
+    "actualProducedUnits": 10,
+    "maxExecutable": 19,
+    "isOrderBookFullyAvailable": true,
+    "tree": {
+      "type": "combine",
+      "enchant": "respite",
+      "name": "Respite",
+      "level": 3,
+      "unit_cost": 5674.8,
+      "pid": "ENCHANTMENT_RESPITE_3",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "respite",
+          "name": "Respite",
+          "level": 2,
+          "unit_cost": 2837.4,
+          "pid": "ENCHANTMENT_RESPITE_2",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "respite",
+              "name": "Respite",
+              "level": 1,
+              "unit_cost": 1418.7,
+              "pid": "ENCHANTMENT_RESPITE_1",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "respite",
+              "name": "Respite",
+              "level": 1,
+              "unit_cost": 1418.7,
+              "pid": "ENCHANTMENT_RESPITE_1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "respite",
+          "name": "Respite",
+          "level": 2,
+          "unit_cost": 2837.4,
+          "pid": "ENCHANTMENT_RESPITE_2",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "respite",
+              "name": "Respite",
+              "level": 1,
+              "unit_cost": 1418.7,
+              "pid": "ENCHANTMENT_RESPITE_1",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "respite",
+              "name": "Respite",
+              "level": 1,
+              "unit_cost": 1418.7,
+              "pid": "ENCHANTMENT_RESPITE_1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Respite 1",
+        "total_qty": 40,
+        "unit_price": 1418.7,
+        "avg_unit_price": 1601.165,
+        "total_cost": 64046.6,
+        "filled_qty": 40,
+        "total_avail": 78
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "ultimate_flowstate",
+    "name": "Ultimate Flowstate",
+    "level": 3,
+    "category": "ultimate",
+    "baseLevel": 1,
+    "combinableLimit": 3,
+    "volume": 4356,
+    "totalBatchCost": 373989,
+    "totalGrossRev": 484403.39999999997,
+    "totalTax": 5449.53825,
+    "totalProfit": 104964.86174999998,
+    "unitCost": 37398.9,
+    "avgSalePrice": 48440.34,
+    "unitProfit": 10496.486174999998,
+    "pct": 28.066296535459596,
+    "totalCombines": 30,
+    "combineBreakdownStr": "20x L2 + 10x L3",
+    "actualProducedUnits": 10,
+    "maxExecutable": 25,
+    "isOrderBookFullyAvailable": true,
+    "tree": {
+      "type": "combine",
+      "enchant": "ultimate_flowstate",
+      "name": "Ultimate Flowstate",
+      "level": 3,
+      "unit_cost": 31995.2,
+      "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_3",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "ultimate_flowstate",
+          "name": "Ultimate Flowstate",
+          "level": 2,
+          "unit_cost": 15997.6,
+          "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_2",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "ultimate_flowstate",
+              "name": "Ultimate Flowstate",
+              "level": 1,
+              "unit_cost": 7998.8,
+              "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_1",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "ultimate_flowstate",
+              "name": "Ultimate Flowstate",
+              "level": 1,
+              "unit_cost": 7998.8,
+              "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "ultimate_flowstate",
+          "name": "Ultimate Flowstate",
+          "level": 2,
+          "unit_cost": 15997.6,
+          "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_2",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "ultimate_flowstate",
+              "name": "Ultimate Flowstate",
+              "level": 1,
+              "unit_cost": 7998.8,
+              "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_1",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "ultimate_flowstate",
+              "name": "Ultimate Flowstate",
+              "level": 1,
+              "unit_cost": 7998.8,
+              "pid": "ENCHANTMENT_ULTIMATE_FLOWSTATE_1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Ultimate Flowstate 1",
+        "total_qty": 40,
+        "unit_price": 7998.8,
+        "avg_unit_price": 9349.725,
+        "total_cost": 373989,
+        "filled_qty": 40,
+        "total_avail": 100
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "lapidary",
+    "name": "Lapidary",
+    "level": 5,
+    "category": "regular",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 1563,
+    "totalBatchCost": 16960727.520000007,
+    "totalGrossRev": 19595708.3,
+    "totalTax": 220451.718375,
+    "totalProfit": 2414529.0616249926,
+    "unitCost": 1696072.7520000008,
+    "avgSalePrice": 1959570.83,
+    "unitProfit": 241452.90616249928,
+    "pct": 14.235999362514326,
+    "totalCombines": 150,
+    "combineBreakdownStr": "80x L2 + 40x L3 + 20x L4 + 10x L5",
+    "actualProducedUnits": 10,
+    "maxExecutable": 6,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "lapidary",
+      "name": "Lapidary",
+      "level": 5,
+      "unit_cost": 1696043.2,
+      "pid": "ENCHANTMENT_LAPIDARY_5",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "lapidary",
+          "name": "Lapidary",
+          "level": 4,
+          "unit_cost": 848021.6,
+          "pid": "ENCHANTMENT_LAPIDARY_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "lapidary",
+              "name": "Lapidary",
+              "level": 3,
+              "unit_cost": 424010.8,
+              "pid": "ENCHANTMENT_LAPIDARY_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "lapidary",
+              "name": "Lapidary",
+              "level": 3,
+              "unit_cost": 424010.8,
+              "pid": "ENCHANTMENT_LAPIDARY_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "lapidary",
+          "name": "Lapidary",
+          "level": 4,
+          "unit_cost": 848021.6,
+          "pid": "ENCHANTMENT_LAPIDARY_4",
+          "children": [
+            {
+              "type": "combine",
+              "enchant": "lapidary",
+              "name": "Lapidary",
+              "level": 3,
+              "unit_cost": 424010.8,
+              "pid": "ENCHANTMENT_LAPIDARY_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "combine",
+              "enchant": "lapidary",
+              "name": "Lapidary",
+              "level": 3,
+              "unit_cost": 424010.8,
+              "pid": "ENCHANTMENT_LAPIDARY_3",
+              "children": [
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "combine",
+                  "enchant": "lapidary",
+                  "name": "Lapidary",
+                  "level": 2,
+                  "unit_cost": 212005.4,
+                  "pid": "ENCHANTMENT_LAPIDARY_2",
+                  "children": [
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    },
+                    {
+                      "type": "insta",
+                      "enchant": "lapidary",
+                      "name": "Lapidary",
+                      "level": 1,
+                      "unit_cost": 106002.7,
+                      "pid": "ENCHANTMENT_LAPIDARY_1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Lapidary 1",
+        "total_qty": 160,
+        "unit_price": 106002.7,
+        "avg_unit_price": 106004.54700000004,
+        "total_cost": 16960727.520000007,
+        "filled_qty": 100,
+        "total_avail": 100
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  },
+  {
+    "enchantKey": "turbo_carrot",
+    "name": "Turbo Carrot",
+    "level": 3,
+    "category": "turbo",
+    "baseLevel": 1,
+    "combinableLimit": 5,
+    "volume": 47,
+    "totalBatchCost": 479974.19999999995,
+    "totalGrossRev": 500000,
+    "totalTax": 5625,
+    "totalProfit": 14400.800000000047,
+    "unitCost": 47997.42,
+    "avgSalePrice": 50000,
+    "unitProfit": 1440.0800000000047,
+    "pct": 3.0003279342931446,
+    "totalCombines": 30,
+    "combineBreakdownStr": "20x L2 + 10x L3",
+    "actualProducedUnits": 10,
+    "maxExecutable": 3,
+    "isOrderBookFullyAvailable": false,
+    "tree": {
+      "type": "combine",
+      "enchant": "turbo_carrot",
+      "name": "Turbo Carrot",
+      "level": 3,
+      "unit_cost": 47997.2,
+      "pid": "ENCHANTMENT_TURBO_CARROT_3",
+      "children": [
+        {
+          "type": "combine",
+          "enchant": "turbo_carrot",
+          "name": "Turbo Carrot",
+          "level": 2,
+          "unit_cost": 23998.6,
+          "pid": "ENCHANTMENT_TURBO_CARROT_2",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "turbo_carrot",
+              "name": "Turbo Carrot",
+              "level": 1,
+              "unit_cost": 11999.3,
+              "pid": "ENCHANTMENT_TURBO_CARROT_1",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "turbo_carrot",
+              "name": "Turbo Carrot",
+              "level": 1,
+              "unit_cost": 11999.3,
+              "pid": "ENCHANTMENT_TURBO_CARROT_1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "combine",
+          "enchant": "turbo_carrot",
+          "name": "Turbo Carrot",
+          "level": 2,
+          "unit_cost": 23998.6,
+          "pid": "ENCHANTMENT_TURBO_CARROT_2",
+          "children": [
+            {
+              "type": "insta",
+              "enchant": "turbo_carrot",
+              "name": "Turbo Carrot",
+              "level": 1,
+              "unit_cost": 11999.3,
+              "pid": "ENCHANTMENT_TURBO_CARROT_1",
+              "children": []
+            },
+            {
+              "type": "insta",
+              "enchant": "turbo_carrot",
+              "name": "Turbo Carrot",
+              "level": 1,
+              "unit_cost": 11999.3,
+              "pid": "ENCHANTMENT_TURBO_CARROT_1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "baseMats": {
+      "1": {
+        "level": 1,
+        "name": "Turbo Carrot 1",
+        "total_qty": 40,
+        "unit_price": 11999.3,
+        "avg_unit_price": 11999.355,
+        "total_cost": 479974.19999999995,
+        "filled_qty": 40,
+        "total_avail": 246
+      }
+    },
+    "durations": {
+      "buyHours": 0,
+      "sellHours": 0,
+      "totalHours": 0,
+      "buyStr": "Instant",
+      "sellStr": "Instant",
+      "totalStr": "< 5s"
+    }
+  }
+]

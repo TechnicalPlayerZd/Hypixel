@@ -1,12 +1,11 @@
-
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.api.calculations import router as calculations_router
 from app.api.market import router as market_router
 from app.api.shards import router as shards_router
-from app.api.calculations import router as calculations_router
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,7 +15,7 @@ DATA_DIR = ROOT / "data"
 
 app = FastAPI(
     title="SkyBlock Market API",
-    version="0.3.0",
+    version="0.4.0",
 )
 
 app.include_router(market_router)

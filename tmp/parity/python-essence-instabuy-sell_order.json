@@ -1,0 +1,190 @@
+[
+  {
+    "itemId": "HUNTING_WISDOM_BOOSTER_COMMON",
+    "name": "Common Hunting Wisdom Booster",
+    "category": "forest",
+    "shop": "Rosemary",
+    "materials": {
+      "ESSENCE_FOREST": {
+        "item_id": "ESSENCE_FOREST",
+        "name": "Forest Essence",
+        "qty": 2500.0,
+        "per_craft_qty": 250.0,
+        "unit_price": 205.9,
+        "total_cost": 514750.0
+      }
+    },
+    "totalBatchCost": 514750.0,
+    "totalGrossRev": 699994.0,
+    "totalTax": 7874.9325,
+    "totalProfit": 177369.0675,
+    "unitCost": 51475.0,
+    "salePrice": 69999.4,
+    "unitProfit": 17736.906750000002,
+    "pct": 34.457322486644,
+    "actualProducedUnits": 10.0,
+    "maxExecutable": 5142,
+    "isOrderBookFullyAvailable": true,
+    "volume": 5111.0,
+    "durations": {
+      "buyHours": 0.0,
+      "sellHours": 8.261607588617075,
+      "totalHours": 8.261607588617075,
+      "buyStr": "< 5s",
+      "sellStr": "~8.3 hrs",
+      "totalStr": "~8.3 hrs"
+    }
+  },
+  {
+    "itemId": "MORNING_DEW",
+    "name": "Morning Dew",
+    "category": "safari",
+    "shop": "Archie",
+    "materials": {
+      "ESSENCE_SAFARI": {
+        "item_id": "ESSENCE_SAFARI",
+        "name": "Safari Essence",
+        "qty": 25000.0,
+        "per_craft_qty": 2500.0,
+        "unit_price": 3697.0,
+        "total_cost": 92425000.0
+      }
+    },
+    "totalBatchCost": 92425000.0,
+    "totalGrossRev": 115000000.0,
+    "totalTax": 1293750.0,
+    "totalProfit": 21281250.0,
+    "unitCost": 9242500.0,
+    "salePrice": 11500000.0,
+    "unitProfit": 2128125.0,
+    "pct": 23.025426021098188,
+    "actualProducedUnits": 10.0,
+    "maxExecutable": 215,
+    "isOrderBookFullyAvailable": true,
+    "volume": 249.0,
+    "durations": {
+      "buyHours": 0.0,
+      "sellHours": 27.23444976076555,
+      "totalHours": 27.23444976076555,
+      "buyStr": "< 5s",
+      "sellStr": "~1.1 days (27h)",
+      "totalStr": "~1.1 days (27h)"
+    }
+  },
+  {
+    "itemId": "FROGS_SPIRIT_SCROLL",
+    "name": "Frog's Spirit",
+    "category": "forest",
+    "shop": "Rosemary",
+    "materials": {
+      "ESSENCE_FOREST": {
+        "item_id": "ESSENCE_FOREST",
+        "name": "Forest Essence",
+        "qty": 50000.0,
+        "per_craft_qty": 5000.0,
+        "unit_price": 205.96472200000002,
+        "total_cost": 10298236.100000001
+      }
+    },
+    "totalBatchCost": 10298236.100000001,
+    "totalGrossRev": 11923032.0,
+    "totalTax": 134134.11,
+    "totalProfit": 1490661.789999999,
+    "unitCost": 1029823.6100000001,
+    "salePrice": 1192303.2,
+    "unitProfit": 149066.17899999992,
+    "pct": 14.47492342887729,
+    "actualProducedUnits": 10.0,
+    "maxExecutable": 257,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1011.0,
+    "durations": {
+      "buyHours": 0.0,
+      "sellHours": 20.152466367713004,
+      "totalHours": 20.152466367713004,
+      "buyStr": "< 5s",
+      "sellStr": "~20.2 hrs",
+      "totalStr": "~20.2 hrs"
+    }
+  },
+  {
+    "itemId": "WOODEN_BAIT",
+    "name": "Wooden Bait",
+    "category": "forest",
+    "shop": "Rosemary",
+    "materials": {
+      "ESSENCE_FOREST": {
+        "item_id": "ESSENCE_FOREST",
+        "name": "Forest Essence",
+        "qty": 1000.0,
+        "per_craft_qty": 100.0,
+        "unit_price": 205.9,
+        "total_cost": 205900.0
+      }
+    },
+    "totalBatchCost": 205900.0,
+    "totalGrossRev": 231634.0,
+    "totalTax": 2605.8824999999997,
+    "totalProfit": 23128.117499999993,
+    "unitCost": 20590.0,
+    "salePrice": 23163.4,
+    "unitProfit": 2312.8117499999994,
+    "pct": 11.232694269062648,
+    "actualProducedUnits": 10.0,
+    "maxExecutable": 12856,
+    "isOrderBookFullyAvailable": true,
+    "volume": 123033.0,
+    "durations": {
+      "buyHours": 0.0,
+      "sellHours": 6.885175202156335,
+      "totalHours": 6.885175202156335,
+      "buyStr": "< 5s",
+      "sellStr": "~6.9 hrs",
+      "totalStr": "~6.9 hrs"
+    }
+  },
+  {
+    "itemId": "ENCHANTMENT_GROWTH_7",
+    "name": "Growth VII",
+    "category": "safari",
+    "shop": "Archie",
+    "materials": {
+      "ESSENCE_SAFARI": {
+        "item_id": "ESSENCE_SAFARI",
+        "name": "Safari Essence",
+        "qty": 100000.0,
+        "per_craft_qty": 10000.0,
+        "unit_price": 3724.6818470000003,
+        "total_cost": 372468184.70000005
+      },
+      "HELIXIS": {
+        "item_id": "HELIXIS",
+        "name": "Helixis",
+        "qty": 160.0,
+        "per_craft_qty": 16.0,
+        "unit_price": 523735.75687499996,
+        "total_cost": 83797721.1
+      }
+    },
+    "totalBatchCost": 456265905.8000001,
+    "totalGrossRev": 489999992.0,
+    "totalTax": 5512499.91,
+    "totalProfit": 28221586.289999902,
+    "unitCost": 45626590.580000006,
+    "salePrice": 48999999.2,
+    "unitProfit": 2822158.6289999904,
+    "pct": 6.185337526045738,
+    "actualProducedUnits": 10.0,
+    "maxExecutable": 53,
+    "isOrderBookFullyAvailable": true,
+    "volume": 644.0,
+    "durations": {
+      "buyHours": 0.0,
+      "sellHours": 23.140186915887853,
+      "totalHours": 23.140186915887853,
+      "buyStr": "< 5s",
+      "sellStr": "~23.1 hrs",
+      "totalStr": "~23.1 hrs"
+    }
+  }
+]

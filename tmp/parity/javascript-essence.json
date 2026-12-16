@@ -1,0 +1,226 @@
+[
+  {
+    "itemId": "MORNING_DEW",
+    "name": "Morning Dew",
+    "category": "safari",
+    "shop": "Archie",
+    "materials": {
+      "ESSENCE_SAFARI": {
+        "item_id": "ESSENCE_SAFARI",
+        "name": "Safari Essence",
+        "qty": 25000,
+        "per_craft_qty": 2500,
+        "unit_price": 2422.9,
+        "total_cost": 60572500
+      }
+    },
+    "totalBatchCost": 60572500,
+    "totalGrossRev": 115000000,
+    "totalTax": 1293750,
+    "totalProfit": 53133750,
+    "unitCost": 6057250,
+    "salePrice": 11500000,
+    "unitProfit": 5313375,
+    "pct": 87.7192620413554,
+    "actualProducedUnits": 10,
+    "maxExecutable": 999,
+    "isOrderBookFullyAvailable": true,
+    "volume": 249,
+    "durations": {
+      "buyHours": 5.665007363004989,
+      "sellHours": 27.23444976076555,
+      "totalHours": 32.89945712377054,
+      "buyStr": "~5.7 hrs",
+      "sellStr": "~1.1 days (27h)",
+      "totalStr": "~1.4 days (33h)"
+    }
+  },
+  {
+    "itemId": "HUNTING_WISDOM_BOOSTER_COMMON",
+    "name": "Common Hunting Wisdom Booster",
+    "category": "forest",
+    "shop": "Rosemary",
+    "materials": {
+      "ESSENCE_FOREST": {
+        "item_id": "ESSENCE_FOREST",
+        "name": "Forest Essence",
+        "qty": 2500,
+        "per_craft_qty": 250,
+        "unit_price": 177.5,
+        "total_cost": 443750
+      }
+    },
+    "totalBatchCost": 443750,
+    "totalGrossRev": 699994,
+    "totalTax": 7874.9325,
+    "totalProfit": 248369.0675,
+    "unitCost": 44375,
+    "salePrice": 69999.4,
+    "unitProfit": 24836.906750000002,
+    "pct": 55.97049408450704,
+    "actualProducedUnits": 10,
+    "maxExecutable": 999,
+    "isOrderBookFullyAvailable": true,
+    "volume": 5111,
+    "durations": {
+      "buyHours": 0.2585548835437177,
+      "sellHours": 8.261607588617075,
+      "totalHours": 8.520162472160793,
+      "buyStr": "~16 mins",
+      "sellStr": "~8.3 hrs",
+      "totalStr": "~8.5 hrs"
+    }
+  },
+  {
+    "itemId": "ENCHANTMENT_GROWTH_7",
+    "name": "Growth VII",
+    "category": "safari",
+    "shop": "Archie",
+    "materials": {
+      "ESSENCE_SAFARI": {
+        "item_id": "ESSENCE_SAFARI",
+        "name": "Safari Essence",
+        "qty": 100000,
+        "per_craft_qty": 10000,
+        "unit_price": 2422.9,
+        "total_cost": 242290000
+      },
+      "HELIXIS": {
+        "item_id": "HELIXIS",
+        "name": "Helixis",
+        "qty": 160,
+        "per_craft_qty": 16,
+        "unit_price": 512591.3,
+        "total_cost": 82014608
+      }
+    },
+    "totalBatchCost": 324304608,
+    "totalGrossRev": 489999992,
+    "totalTax": 5512499.91,
+    "totalProfit": 160182884.08999997,
+    "unitCost": 32430460.8,
+    "salePrice": 48999999.2,
+    "unitProfit": 16018288.408999998,
+    "pct": 49.392725276971696,
+    "actualProducedUnits": 10,
+    "maxExecutable": 999,
+    "isOrderBookFullyAvailable": true,
+    "volume": 644,
+    "durations": {
+      "buyHours": 21.033824204398435,
+      "sellHours": 23.140186915887853,
+      "totalHours": 44.17401112028629,
+      "buyStr": "~21.0 hrs",
+      "sellStr": "~23.1 hrs",
+      "totalStr": "~1.8 days (44h)"
+    }
+  },
+  {
+    "itemId": "FROGS_SPIRIT_SCROLL",
+    "name": "Frog's Spirit",
+    "category": "forest",
+    "shop": "Rosemary",
+    "materials": {
+      "ESSENCE_FOREST": {
+        "item_id": "ESSENCE_FOREST",
+        "name": "Forest Essence",
+        "qty": 50000,
+        "per_craft_qty": 5000,
+        "unit_price": 177.5,
+        "total_cost": 8875000
+      }
+    },
+    "totalBatchCost": 8875000,
+    "totalGrossRev": 11923032,
+    "totalTax": 134134.11,
+    "totalProfit": 2913897.8900000006,
+    "unitCost": 887500,
+    "salePrice": 1192303.2,
+    "unitProfit": 291389.78900000005,
+    "pct": 32.83265228169015,
+    "actualProducedUnits": 10,
+    "maxExecutable": 999,
+    "isOrderBookFullyAvailable": true,
+    "volume": 1011,
+    "durations": {
+      "buyHours": 1.1565512106712212,
+      "sellHours": 20.152466367713004,
+      "totalHours": 21.309017578384225,
+      "buyStr": "~1.2 hrs",
+      "sellStr": "~20.2 hrs",
+      "totalStr": "~21.3 hrs"
+    }
+  },
+  {
+    "itemId": "WOODEN_BAIT",
+    "name": "Wooden Bait",
+    "category": "forest",
+    "shop": "Rosemary",
+    "materials": {
+      "ESSENCE_FOREST": {
+        "item_id": "ESSENCE_FOREST",
+        "name": "Forest Essence",
+        "qty": 1000,
+        "per_craft_qty": 100,
+        "unit_price": 177.5,
+        "total_cost": 177500
+      }
+    },
+    "totalBatchCost": 177500,
+    "totalGrossRev": 231634,
+    "totalTax": 2605.8824999999997,
+    "totalProfit": 51528.11749999999,
+    "unitCost": 17750,
+    "salePrice": 23163.4,
+    "unitProfit": 5152.811749999999,
+    "pct": 29.029925352112674,
+    "actualProducedUnits": 10,
+    "maxExecutable": 999,
+    "isOrderBookFullyAvailable": true,
+    "volume": 123033,
+    "durations": {
+      "buyHours": 0.23019710479232283,
+      "sellHours": 6.885175202156335,
+      "totalHours": 7.115372306948657,
+      "buyStr": "~14 mins",
+      "sellStr": "~6.9 hrs",
+      "totalStr": "~7.1 hrs"
+    }
+  },
+  {
+    "itemId": "ENCHANTMENT_EXPERIENCE_5",
+    "name": "Experience V",
+    "category": "ice",
+    "shop": "Frozen Alex",
+    "materials": {
+      "ESSENCE_ICE": {
+        "item_id": "ESSENCE_ICE",
+        "name": "Ice Essence",
+        "qty": 150000,
+        "per_craft_qty": 15000,
+        "unit_price": 885,
+        "total_cost": 132750000
+      }
+    },
+    "totalBatchCost": 132750000,
+    "totalGrossRev": 157348584,
+    "totalTax": 1770171.5699999998,
+    "totalProfit": 22828412.430000007,
+    "unitCost": 13275000,
+    "salePrice": 15734858.4,
+    "unitProfit": 2282841.2430000007,
+    "pct": 17.196544203389834,
+    "actualProducedUnits": 10,
+    "maxExecutable": 999,
+    "isOrderBookFullyAvailable": true,
+    "volume": 797,
+    "durations": {
+      "buyHours": 12.939423714405805,
+      "sellHours": 26.857142857142858,
+      "totalHours": 39.79656657154867,
+      "buyStr": "~12.9 hrs",
+      "sellStr": "~1.1 days (27h)",
+      "totalStr": "~1.7 days (40h)"
+    }
+  }
+]
