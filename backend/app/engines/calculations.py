@@ -11,11 +11,12 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 FRONTEND = ROOT / "frontend"
+DATA = ROOT / "data"
 BAZAAR_TAX_DEFAULT = 0.01125
 
 
 def load_json(name: str) -> dict:
-    path = FRONTEND / name
+    path = DATA / name
     if not path.exists():
         raise FileNotFoundError(f"Missing data file: {path}")
     with path.open("r", encoding="utf-8") as f:

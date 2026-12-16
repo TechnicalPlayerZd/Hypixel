@@ -282,11 +282,11 @@
             setStatus('Loading fusion-data.json, enchants.json, and craft-recipes.json...');
             try {
                 const [fResp, eResp, cResp, gResp, mResp] = await Promise.all([
-                    fetch('./fusion-data.json'),
-                    fetch('./enchants.json'),
-                    fetch('./craft-recipes.json'),
-                    fetch('./game-data.json'),
-                    fetch('./data-manifest.json')
+                    fetch('./data/fusion-data.json'),
+                    fetch('./data/enchants.json'),
+                    fetch('./data/craft-recipes.json'),
+                    fetch('./data/game-data.json'),
+                    fetch('./data/data-manifest.json')
                 ]);
 
                 if (!fResp.ok) throw new Error('Could not load fusion-data.json');
